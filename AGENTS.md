@@ -1,6 +1,6 @@
 # Native C consumer session
 
-This checkout owns diegoami/better-borg-c: adoption/testing of native C Borg and
+This checkout owns diegoami/patched-borg-c: adoption/testing of native C Borg and
 Angband fixes. Read RULES.md, PLAN.md, UPSTREAM.md, session.json and checkpoint
 #1's latest comments before work. Run `git status --short`, inspect open PRs
 and source/consumer issue ownership. Work in isolated task worktrees.
@@ -44,9 +44,9 @@ Delivery is our Angband build tracking official angband/angband. Check official
 master during active integration; use normal verified upstream-import PRs and
 patch-retirement audits, preserving old baselines/death versions. See UPSTREAM.md
 for the separately owned later borg-rs adoption path; no Rust implementation now.
-Every natural death must be recorded under docs/deaths with its actual version/
+Every natural death must be recorded in Borg Cemetery with its actual version/
 build, curated native logs/snapshots, evaluation/diagnosis/actions and index.
-Use tools/record-death.py and tools/aggregate-deaths.py; repeated replays are not
+Stage local evidence with tools/record-death.py and tools/aggregate-deaths.py; repeated replays are not
 new independent deaths. Full raw runs/saves/builds remain outside Git. Bugs first.
 
 Weekly donor inventory is explicitly scheduled by the owner: fork-review.yml,

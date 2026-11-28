@@ -32,6 +32,6 @@ TypeScript, Rust or private lab ownership. Current scope is bugs, not new strate
 
 Read [AGENTS.md](../AGENTS.md), [RULES.md](../RULES.md), [PLAN.md](../PLAN.md),
 [session.json](../session.json) and the latest comments on
-[checkpoint #1](https://github.com/diegoami/better-borg-c/issues/1).
+[checkpoint #1](https://github.com/diegoami/patched-borg-c/issues/1).
 [UPSTREAM.md](../UPSTREAM.md) records the baseline; [patches/README.md](../patches/README.md)
 explains the carry ledger. Issues are authoritative for live status.

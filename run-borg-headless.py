@@ -186,7 +186,7 @@ def main():
     parser.add_argument('--stall-timeout', type=int, default=30)
     parser.add_argument('--from-backup', type=int, choices=range(1, 6), nargs='?', const=1,
                         help='explicitly restore rolling backup slot 1 (or 1..5); preserve the current save first')
-    parser.add_argument('--death-issue', default='https://github.com/diegoami/better-borg-c/issues/111',
+    parser.add_argument('--death-issue', default='https://github.com/diegoami/patched-borg-c/issues/111',
                         help='discussion/work issue linked from any newly exported death dossier')
     args = parser.parse_args()
     if (not args.character or args.character[0] in '.-' or '/' in args.character

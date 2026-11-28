@@ -16,7 +16,7 @@ mutation. Zoo pin/merge and exact-head gate receipts belong on220/checkpoint1.
 
 ## Owner-directed zoo stall investigation (2026-11-07/08)
 
-Bug-first [consumer204](https://github.com/diegoami/better-borg-c/issues/204)
+Bug-first [consumer204](https://github.com/diegoami/patched-borg-c/issues/204)
 pre-empts queued carries: M4 and M3 munchkin seed1045 reproduce the successful
 stair cycle at engine59893. Pristine loaded-state proof routes the original-C
 mechanism to [source403](https://github.com/diegoami/neo-angband-tracker/issues/403).
@@ -48,7 +48,7 @@ Use it to understand the mechanisms behind death evidence and candidate changes.
 ### Redesign: a tunable, better Borg
 
 - [Tunable Borg Plan, revision3](https://github.com/diegoami/neo-angband-tracker/blob/master/docs/c-borg/TUNABLE-BORG-PLAN.md):
-  shared evaluation/roadmap for better-borg-c and borg-rs. Keep the working Borg,
+  shared evaluation/roadmap for patched-borg-c and borg-rs. Keep the working Borg,
   expose a justified parameter surface with defaults identical to a frozen carry
   baseline, compare profiles, and replace decision modules only on evidence.
 - [Owner's private rendered copy](https://claude.ai/artifact/V3PXru2tuwtBdcUt9TMNKR):
@@ -92,7 +92,7 @@ decisions; this reference task starts no Rust adoption, tuning or new strategy.
 | --- | --- | --- |
 | [368: existing borg.txt switches](https://github.com/diegoami/neo-angband-tracker/issues/368) | Screen existing settings on frozen seeds before new code | Candidate experiment, not a default change; current general runner does not expose arbitrary Borg configuration via CLI |
 | [369: formula identity before tuning](https://github.com/diegoami/neo-angband-tracker/issues/369) | Compare dynamic formulas with built-in calculations, then consider text tuning | Identity and prerequisite carry/branch coverage checks come first; formulas do not replace every power/preparedness gate |
-| [370: early Phase Door and cure reserve](https://github.com/diegoami/neo-angband-tracker/issues/370) | Early-dive/restock policy and its town/progress costs | Local [154](https://github.com/diegoami/better-borg-c/issues/154); distinct from reserve-priority41 and escape-choice158/159 |
+| [370: early Phase Door and cure reserve](https://github.com/diegoami/neo-angband-tracker/issues/370) | Early-dive/restock policy and its town/progress costs | Local [154](https://github.com/diegoami/patched-borg-c/issues/154); distinct from reserve-priority41 and escape-choice158/159 |
 | [371: character-level/depth ratio](https://github.com/diegoami/neo-angband-tracker/issues/371) | Tunable dive gate with identity at its default | Text-only route depends on369; compare survival AND progress, not depth alone |
 | [376: experiment toolkit](https://github.com/diegoami/neo-angband-tracker/issues/376) | Early-death corpus, activation checks, replay, branching, shadow evaluation and paired confirmation | Reuse current dossier/replay tools; exact state branching, safe shadow evaluation and a general population experiment toolkit are not delivered by the death collector |
 
@@ -106,9 +106,9 @@ Use [death brainstorming and overall assessment](docs/deaths/REVIEW-TEMPLATE.md)
 and the [two-stage improvement workflow](docs/measurement/DEATH-IMPROVEMENT-WORKFLOW.md)
 to turn evidence into focused local investigations/enhancements, then a separately
 scoped prospective implementation experiment. Existing examples: [41 stock
-priority](https://github.com/diegoami/better-borg-c/issues/41), [154 early
-reserves](https://github.com/diegoami/better-borg-c/issues/154), [158 theft danger](https://github.com/diegoami/better-borg-c/issues/158)
-and [159 attempted walking retreat](https://github.com/diegoami/better-borg-c/issues/159).
+priority](https://github.com/diegoami/patched-borg-c/issues/41), [154 early
+reserves](https://github.com/diegoami/patched-borg-c/issues/154), [158 theft danger](https://github.com/diegoami/patched-borg-c/issues/158)
+and [159 attempted walking retreat](https://github.com/diegoami/patched-borg-c/issues/159).
 
 [Native measurement](docs/measurement/README.md), [recorded replay](docs/measurement/RECORD-REPLAY.md)
 and the [owner replay queue/bounded collector](docs/measurement/DEATH-QUEUE.md)
@@ -335,7 +335,7 @@ receipt; no worktree is removed until that evidence copy is verified.
 ## Milestone 4 review package: eight carries since impact v3 (2026-11-07)
 
 The owner authorized the accumulated review package. Milestone4 and
-[review issue184](https://github.com/diegoami/better-borg-c/issues/184)
+[review issue184](https://github.com/diegoami/patched-borg-c/issues/184)
 collect the eight verified carries after the reviewed v3 snapshot
 702f091f6 (patches 0035-0042: brand-240, stairtrack-232, acidarc-252,
 outoflight-229, mapwall-212, enlightenment-81, stairreturn-230,

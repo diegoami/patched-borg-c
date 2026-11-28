@@ -28,7 +28,7 @@ workflow = load('producer_helpers', 'death-workflow.py')
 measurement = load('producer_measurement', 'measure-native.py')
 reports = load('producer_reports', 'run-report.py')
 BUILD_TOOLS = ('measure-native.py', 'native-observer.c', 'native-observer.h')
-DEFAULT_ISSUE = 'https://github.com/diegoami/better-borg-c/issues/163'
+DEFAULT_ISSUE = 'https://github.com/diegoami/patched-borg-c/issues/163'
 
 
 def styled(text, code, stream=None):

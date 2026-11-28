@@ -1,7 +1,7 @@
 # M4 munchkin seed1045 stall investigation
 
 Canonical original-C finding: [source403](https://github.com/diegoami/neo-angband-tracker/issues/403).
-Tracking: [consumer204](https://github.com/diegoami/better-borg-c/issues/204).
+Tracking: [consumer204](https://github.com/diegoami/patched-borg-c/issues/204).
 Read-only origin: [borg-zoo workflow42416417481](https://github.com/diegoami/borg-zoo/actions/runs/42416417481),
 results branch `results/dive-styles-early/42416417481-1/cells.jsonl`.
 This is a liveness investigation, not a survival comparison or a gameplay fix.

@@ -155,7 +155,7 @@ def run(character, seed):
         measurement.write(out / 'result.json', result)
     print(f"{result['outcome']}; evidence: {out}", flush=True)
     if result['outcome'] == 'death' and result['cause'] not in ('Quitting', 'Retiring'):
-        named.record_natural_death(out, 'https://github.com/diegoami/better-borg-c/issues/134')
+        named.record_natural_death(out, 'https://github.com/diegoami/patched-borg-c/issues/134')
     return 0 if result['publication'] == 'published' else 1
 
 

@@ -77,3 +77,7 @@ build*/
 __pycache__/
 *.pyc
 /.worktrees
+# Local death exports and their generated aggregate
+/docs/deaths/D[0-9]*/
+/docs/deaths/index.json
+/docs/deaths/local-index.md

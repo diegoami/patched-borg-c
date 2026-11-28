@@ -16,7 +16,7 @@ issues and the PR bodies, is the implementer's account. Treat it as a set of cla
 | Runtime surface | `src/`: 16 files, +155/-124 across 19 carry units |
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git log --first-parent --oneline 4.2.6-impact-v12..9ccb2aaee
 git log --oneline 4.2.6-impact-v12..9ccb2aaee -- src/
@@ -76,7 +76,7 @@ pending); the five behaviour-flavored classifications are the implementer's, not
 ## 4. Review prompt
 
 ```
-Review milestone 13 of diegoami/better-borg-c: the diff from tag 4.2.6-impact-v12 to head 9ccb2aaee.
+Review milestone 13 of diegoami/patched-borg-c: the diff from tag 4.2.6-impact-v12 to head 9ccb2aaee.
 Read docs/measurement/IMPACT-MILESTONE13.md and docs/review/MILESTONE13.md first. Treat every statement
 in them as a claim to verify, not as evidence. Check sections 2.1-2.8 of the review map. Reproduce what
 you can (three verifiers including the header-touching and stacked ones, verify-native.py,

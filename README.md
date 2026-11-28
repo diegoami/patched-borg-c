@@ -1,87 +1,78 @@
-# better-borg-c
+# patched-borg-c
 
-A native C Angband/Borg consumer: adoption and testing of verified bug fixes
-in a playable derivative of official Angband. Clone this repository, build
-it, and you get Angband with the Borg compiled in and those fixes already
-applied — there is no separate Borg package or install step.
+Play Angband with the original C Borg, verified bug fixes, and a small set of
+local Borg improvements. The Borg is built into Angband.
 
-Source reports, native reproductions and reusable C fix proposals belong to
-[neo-angband-tracker](https://github.com/diegoami/neo-angband-tracker/issues);
-this repository owns adoption, integration and testing of those fixes. See
-[docs/ADOPTION.md](docs/ADOPTION.md) for the full scope, status labels
-(carried/fixed/partial) and the boundaries with the TypeScript and Rust
-sibling projects, and [UPSTREAM.md](UPSTREAM.md) for the Angband baseline
-and source remotes this is built from.
+## Patch your Angband checkout
 
-## Download a release
-
-If you only want to play or build the game, take the
-[latest release](https://github.com/diegoami/better-borg-c/releases/latest)
-instead of cloning this repository. Each release has a Linux binary, a plain
-patched Angband source package and a patch for your own angband/angband
-checkout, without the tooling and evidence kept here. See
-[docs/RELEASE-INSTALL.md](docs/RELEASE-INSTALL.md). The current release,
-`4.2.6-impact-v15`, is milestone 15: the milestone-14 fixes on official
-Angband master `574b618c3`.
-`tools/make-release.py --ref TAG --version TAG --out DIR` rebuilds a
-release's assets. Releases are published by the manual `release` workflow
-(Actions, `release`, Run workflow, with the tag), which builds and checks the
-assets with the tag's own tooling and takes its notes from
-`docs/releases/<tag>.md`.
-
-## Installing from this repository
-
-**Prerequisites** (Debian/Ubuntu): `git python3 cmake build-essential
-libx11-dev perl util-linux`. Python 3.9+ and CMake 3.7+ (a current CMake 3.x
-is the tested setup).
-
-**Build and verify**, from the repository root:
+Download the **patch archive** and **SHA256SUMS** from the release you want.
+Each release targets a specific official Angband commit. Use the commit listed
+in its release notes or in `RELEASE.txt` inside the archive. The following
+commands use [release 4.2.6-impact-v15](https://github.com/diegoami/patched-borg-c/releases/tag/4.2.6-impact-v15)
+and assume both downloads are in `~/Downloads`. Use the published filename
+shown on the release page.
 
 ```sh
-flock /tmp/angband-validation.lock python3 tools/verify-native.py
+# Run this line if you need an Angband clone.
+git clone https://github.com/angband/angband.git
+# Otherwise, set this to your existing Angband clone.
+angband="$PWD/angband"
+
+downloads="$HOME/Downloads"
+archive=better-borg-c-4.2.6-impact-v15-patch.tar.gz
+base=574b618c3bfec595f3503a58f8e488b1c4ae3a46
+work=$(mktemp -d)
+
+(cd "$downloads" && sha256sum --check --ignore-missing SHA256SUMS)
+git -C "$angband" fetch https://github.com/angband/angband.git master
+git -C "$angband" worktree add --detach "$work/angband" "$base"
+tar -xzf "$downloads/$archive" -C "$work"
+sh "$work/${archive%.tar.gz}/apply.sh" "$work/angband"
+cd "$work/angband"
 ```
 
-This configures, builds and runs Angband's own test suite as a sanity check
-before you play. See [docs/VERIFICATION.md](docs/VERIFICATION.md) for what
-it checks and for the CI schedule. For a plain CMake build, other front ends,
-or installing system-wide instead, see
-[original build documentation](docs/hacking/compiling.rst) — the resulting
-binary already has the Borg built in (`ALLOW_BORG`).
+Proceed after the checksum and patch application succeed. The linked worktree
+keeps the patched files separate from your current Angband branch and edits.
+Use the exact base even if the release's installer accepts other revisions.
 
-## Playing
+### Build and start on Linux
 
-Run `./start-borg.sh BorgPlay` from the repository root for an interactive
-X11 game. Omit the name to be prompted, or give another name for a different
-character; existing saves resume, missing saves enter character creation.
-Once in-game, press **Ctrl-Z**, then **z** to activate the Borg; any key
-stops it. **Ctrl-X** saves and exits. Run `./start-borg.sh --help` for
-options (including restoring a rolling save backup with `--from-backup`), or
-run `./angband` directly from `build/native/game/`. Use disposable
-characters — no saves, scores or profiles are imported by bootstrap.
+On Debian or Ubuntu, install the build and X11 packages, then run the following
+from the patched worktree.
 
-For a Borg that plays unattended without a window, use
-`./run-borg-headless.py BorgPlay --turns 10000` (`--help` for options).
+```sh
+sudo apt install build-essential cmake libx11-dev xfonts-base
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSUPPORT_BORG=ON \
+  -DSUPPORT_X11_FRONTEND=ON -DSC_INSTALL=ON \
+  -DCMAKE_INSTALL_PREFIX="$HOME/games/patched-borg-c"
+cmake --build build --parallel
+cmake --install build
+mkdir -p "$HOME/games/patched-borg-c/user"
+"$HOME/games/patched-borg-c/angband" -duser="$HOME/games/patched-borg-c/user" -mx11
+```
 
-See [docs/hacking/borg.rst](docs/hacking/borg.rst) for the full in-game Borg
-command reference, and
-[docs/measurement/REPLAY-TOOLKIT.md](docs/measurement/REPLAY-TOOLKIT.md) for
-save backups/restore, headless play, recording and verified replay of past
-sessions, death collection, and the rest of the tooling in this repository.
+The final command keeps Borg settings and saves in a dedicated user directory.
+For other front ends or platforms, see [Angband's compiling guide](docs/hacking/compiling.rst)
+and keep `SUPPORT_BORG=ON` when building with CMake.
 
-## Tools
+## Download a ready-to-run or source build
 
-- [`start-borg.sh`](start-borg.sh) / [`run-borg-headless.py`](run-borg-headless.py) —
-  interactive and unattended play, covered above.
-- [`replay-borg.py`](replay-borg.py) — verify and watch a recorded session.
-- [`produce_death.py`](produce_death.py) / [`tools/record-death.py`](tools/record-death.py) —
-  collect games and curate [death records](docs/deaths/README.md).
+The [latest release](https://github.com/diegoami/patched-borg-c/releases/latest)
+also includes an x86-64 Linux archive and a prepatched source archive. For the
+Linux binary, extract the archive and run `./play.sh` inside it. For the source
+archive, extract it and use the build commands above. See the
+[release installation guide](docs/RELEASE-INSTALL.md) for platform requirements.
 
-[docs/measurement/REPLAY-TOOLKIT.md](docs/measurement/REPLAY-TOOLKIT.md) is
-the entry point for all of the above, with every command's full options.
+## Let the Borg play
 
-## Project status and policy
+1. Start a disposable character.
+2. Press **Ctrl-Z**, dismiss the warnings with **Space**, and answer **y**.
+3. Press **z** to activate the Borg. Press any key to stop it.
+4. Press **Ctrl-X** to save and exit.
 
-[AGENTS.md](AGENTS.md), [RULES.md](RULES.md), [PLAN.md](PLAN.md) and
-[session.json](session.json) govern how this repository is worked on;
-[checkpoint #1](https://github.com/diegoami/better-borg-c/issues/1) and the
-other GitHub issues are authoritative for live status.
+Edit `borg.txt` in the game's user directory to adjust Borg settings. See the
+[Borg command reference](docs/hacking/borg.rst) for more controls.
+
+Report problems with your release, platform and steps to reproduce in
+[GitHub issues](https://github.com/diegoami/patched-borg-c/issues). For patch
+development and native verification, see [DEVELOPER.md](DEVELOPER.md).

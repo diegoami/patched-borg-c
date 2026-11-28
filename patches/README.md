@@ -38,6 +38,10 @@ live adoption state is the issue board. The fourth carry reads temporary cold
 protection for cold melee (consumer #17/source #26); its native HP/mana
 counterexample remains part of the verification.
 
+The `c14fa18b0` import also retires `0100` (stair escape) and `0123`
+(reincarnation menu keys). The local backup-ring prompt guard is
+`0146`. See [import verification](../docs/measurement/IMPORT-C14FA18.md).
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

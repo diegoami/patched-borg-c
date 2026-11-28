@@ -1883,11 +1883,13 @@
         "293c0d71d3f89935c65c9703bf2f0f811b2b31e7"
       ],
       "patch": "patches/0100-stairphase-escape.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "1cb472f2e6fa72069346298a0e2baf27dfe863f2",
       "verification": "docs/measurement/STAIRPHASE-34.md",
       "credit": "Diego Amicabile (native proposal/evidence)",
-      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; upstair/antisummon flip with controls byte-identical; unrestricted frozen-v1 cohort (seeds 11/29/47, 20k turns) byte-identical before/after, i.e. neutral in that configuration; the munchkin/Lunal and normal arms are not measured (borg-zoo issue 54); carried/open+patch-active after merge"
+      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; upstair/antisummon flip with controls byte-identical; unrestricted frozen-v1 cohort (seeds 11/29/47, 20k turns) byte-identical before/after, i.e. neutral in that configuration; the munchkin/Lunal and normal arms are not measured (borg-zoo issue 54); carried/open+patch-active after merge; RETIRED: official 186b37d5 (import at c14fa18b0) preserves all five unchanged fixture logs",
+      "retired_by_upstream": "angband/angband c14fa18b0c94c29904ce834f243a5d2af1152935",
+      "retirement_verification": "docs/measurement/IMPORT-C14FA18.md"
     },
     {
       "id": "LUNALTAKE-73",
@@ -2313,11 +2315,13 @@
         "7a76e7a20"
       ],
       "patch": "patches/0123-rebirth-menu-letters.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "374cea77bf134ee73020a3e4ddda2c2b3631cfb9",
       "verification": "docs/measurement/REBIRTHKEY-52.md",
       "credit": "Diego Amicabile (native proposal/evidence)",
-      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; the race8, class8 and race7 modes now create the wanted character (right_character=1), and the dwarfpriest and humanwarrior controls (indices below 7) are byte-identical. Mode attribution (2026-11-10 rule): the path has no Lunal/munchkin gate and runs only when the Borg respawns (game option cheat_live on with borg_cheat_death off, or borg_respawn_winners on), so it is mode-independent: reachable in unrestricted, munchkin/Lunal-only and normal-only configurations once a respawn happens, unreachable where respawn is off (the default). Per-configuration cohort effect not measured: the zoo class grid ends a run at death and never respawns; owed to the batch (borg-zoo issue 54). carried/open+patch-active after merge"
+      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; the race8, class8 and race7 modes now create the wanted character (right_character=1), and the dwarfpriest and humanwarrior controls (indices below 7) are byte-identical. Mode attribution (2026-11-10 rule): the path has no Lunal/munchkin gate and runs only when the Borg respawns (game option cheat_live on with borg_cheat_death off, or borg_respawn_winners on), so it is mode-independent: reachable in unrestricted, munchkin/Lunal-only and normal-only configurations once a respawn happens, unreachable where respawn is off (the default). Per-configuration cohort effect not measured: the zoo class grid ends a run at death and never respawns; owed to the batch (borg-zoo issue 54). carried/open+patch-active after merge; RETIRED: official 894e9741 (import at c14fa18b0) passes the same five race/class cases; built-in random naming changes the key count",
+      "retired_by_upstream": "angband/angband c14fa18b0c94c29904ce834f243a5d2af1152935",
+      "retirement_verification": "docs/measurement/IMPORT-C14FA18.md"
     },
     {
       "id": "DANGERFULL-69",
@@ -2680,11 +2684,29 @@
       "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; the scrolls mode fails before (the landing check refused, Scrolls of Destruction read next to the danger) and passes after (landing zone checked, no Destruction read), the has-both control byte-identical (the landing-zone gate now matches its callers' either-kind question). Mode attribution (2026-11-10 rule): the landing-zone check runs in the defence paths in every configuration; per-mode cohort effect not measured, owed to borg-zoo issue 87. carried/open+patch-active after merge; RETIRED: retired by official 95387b06f (imported at 574b618c3; byte-identical to the carry); source593 fixture: scrolls fail-before/pass-after with the upstream hunk reversed, has-both control identical, carry and upstream logs byte-identical",
       "retired_by_upstream": "angband/angband 574b618c3bfec595f3503a58f8e488b1c4ae3a46",
       "retirement_verification": "tools/verify-retire-574b618.py"
+    },
+    {
+      "id": "BACKUPRING-683",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/553",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/683",
+      "source_head": "fd411b29504aa18ba646438ea0c20510e4de05e6",
+      "source_commits": [
+        "fd411b29504aa18ba646438ea0c20510e4de05e6"
+      ],
+      "applied_commits": [
+        "293cb7ebcdc68c357d984d3e27da38bd40725a7d"
+      ],
+      "patch": "patches/0146-backup-ring-prompt.patch",
+      "patch_active": true,
+      "evidence_ref": "7e0106dd62a7d03dcb8166cfb43f5c7ee6a7c500",
+      "verification": "docs/measurement/IMPORT-C14FA18.md",
+      "credit": "Adam Goodman (official backup-ring fix); Diego Amicabile (consumer prompt adaptation and evidence)",
+      "verification_status": "Verified official import with local prompt guard. All 12 cases pass across unrestricted, munchkin-only, Lunal-only and normal-only. The pre-import two-ring case and unguarded open-slot cases fail as expected; complementary controls pass. Whole-run effect not measured."
     }
   ],
   "upstream_import": {
-    "official_head": "574b618c3bfec595f3503a58f8e488b1c4ae3a46",
-    "previous_import": "42cd156ac9f95ddf4311e88dd7ad462292d6d1d6",
+    "official_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
+    "previous_import": "574b618c3bfec595f3503a58f8e488b1c4ae3a46",
     "previous_baseline": "e473720ed88a0f0c7ca66815cef3000eb4a38bc3"
   }
 }

@@ -64,3 +64,27 @@ Supply a fresh `--output` directory.
 
 The corrected core at `293cb7ebc` passed 966/966 native unit tests and
 5/5 frontend checks.
+
+The mode audit uses the same fixture source on the imported core and
+overlays the original pre-fix or pre-import Borg module for its other two
+phases. It ran all five cases per fixture across unrestricted,
+munchkin-only, Lunal-only and normal-only profiles. The stair name
+compatibility mapping follows the upstream function rename. The pre-fix
+stair cases replayed an extra scroll command after climbing and the
+pre-fix reincarnation cases chose the wrong race or class. The carried
+and imported results match across these profiles apart from the
+declared reincarnation key counts. This checks staged execution of the
+affected paths. Reincarnation requires respawn to be enabled.
+
+```sh
+flock /tmp/angband-validation.lock python3 tools/verify-retire-c14fa18.py \
+  --output artifacts/verify-retire-c14fa18
+flock /tmp/angband-validation.lock python3 tools/regression-matrix.py \
+  --output artifacts/c14fa18-matrix
+```
+
+The full matrix passed 371 cases in 121 groups. Compared with
+[the milestone 15 receipt](impact-v15/regression-summary.json), 366
+case logs and outcomes are identical. The five affected reincarnation
+cases differ only in the naming-related output and key counts. No
+population or survival-rate comparison was run.

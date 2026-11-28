@@ -6,6 +6,9 @@ and [borg-rs reproduction handoff](BORG-RS-TOOLKIT-PROMPT.md).
 Owner clarification: `replay_next_death` opens a death the owner has not reviewed.
 It does not automatically diagnose, brainstorm or close technical investigations.
 
+To include the migrated C cases, set `BORG_CEMETERY_HOME` to the absolute path
+to your Borg Cemetery checkout. Local staged exports are included automatically.
+
 From the repository root:
 
 ```sh

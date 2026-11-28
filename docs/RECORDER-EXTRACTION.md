@@ -12,7 +12,7 @@ to the Rust consumers; curated runs belong to diegoami/borg-cemetery.
 This removes tools/native-replay.c and .h, disposable recording instrumentation
 and observer recording calls. It changes no engine/Borg policy, milestone tag,
 canonical carry or historical evidence. The standalone project retains the
-original better-borg-c adaptation credits.
+original patched-borg-c adaptation credits.
 
 The visible launcher uses start-native-borg.py and observer-only session
 evidence, retaining locks, rolling save backups, final-save publication and

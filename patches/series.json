@@ -4,7 +4,7 @@
   "patches": [
     {
       "id": "CBUG-0066",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/4",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/4",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/82",
       "source_head": "ebcd255ba9064fc44a35d693f42f9df3dc00bd88",
       "source_commits": [
@@ -28,7 +28,7 @@
     },
     {
       "id": "CBUG-0002",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/7",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/7",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/14",
       "source_head": "6f463d01d753089ab695537495ab27f3bc928dfa",
       "source_commits": [
@@ -50,7 +50,7 @@
     },
     {
       "id": "CBUG-0094",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/15",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/15",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/110",
       "source_head": "31a042d00581ed914d30f17cca1ed0e70e99d21f",
       "source_commits": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "CBUG-0004",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/17",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/17",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/26",
       "source_head": "d504eb3d272ce96c0de2c00eba757a251b551334",
       "source_commits": [
@@ -88,7 +88,7 @@
     },
     {
       "id": "CBUG-0062",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/20",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/20",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/78",
       "source_head": "46c14b2828ed751ff8be7ac67df93b28cdc15f87",
       "source_commits": [
@@ -107,7 +107,7 @@
     },
     {
       "id": "CBUG-0061",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/31",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/31",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/77",
       "source_head": "cedf25eb790f2ff7c7c161cd1612b18ed99fb35e",
       "source_commits": [
@@ -126,7 +126,7 @@
     },
     {
       "id": "CBUG-0086",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/36",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/36",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/102",
       "source_head": "cad765806eed6431642ab02b53240d7938470c21",
       "source_commits": [
@@ -145,7 +145,7 @@
     },
     {
       "id": "native-shot-path-279",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/40",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/40",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/279",
       "source_head": "1bce07d8080b520589c292c793cc0b95ef9df182",
       "source_commits": [
@@ -164,7 +164,7 @@
     },
     {
       "id": "CBUG-0048",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/44",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/44",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/64",
       "source_head": "b223c4f18622883549682f9f997b76fe1f06fc73",
       "source_commits": [
@@ -183,7 +183,7 @@
     },
     {
       "id": "CBUG-0102",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/48",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/48",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/118",
       "source_head": "ec172531ec38fdd3ac2783d21e3faf6dc1e2b3f3",
       "source_commits": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "CBUG-0254",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/51",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/51",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/254",
       "source_head": "405e4fd4880e7bef27d6a6328765a904638c8257",
       "source_commits": [
@@ -221,7 +221,7 @@
     },
     {
       "id": "CBUG-0051",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/54",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/54",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/67",
       "source_head": "25f8a43828204dd1226d5bf5c3b36547b4a07a40",
       "source_commits": [
@@ -239,7 +239,7 @@
       "merge_commit": "cfaff7be719971e81d91b6c05533aadd29045078",
       "also_adopts": [
         {
-          "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/200",
+          "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/200",
           "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/250",
           "source_commit": "e890819a6b5ac6e7f7135dcc2b234fcc520b9752",
           "verification": "docs/measurement/TP-OTHER-READER.md",
@@ -249,7 +249,7 @@
     },
     {
       "id": "CBUG-0248",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/57",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/57",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/248",
       "source_head": "6912b85cb7b902616ad786dfc20afe3b4cf28b10",
       "source_commits": [
@@ -268,7 +268,7 @@
     },
     {
       "id": "CBUG-0253",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/60",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/60",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/253",
       "source_head": "7f33e9fbf83059a0a1ed5e530f463124ce1e4be0",
       "source_commits": [
@@ -287,7 +287,7 @@
     },
     {
       "id": "CBUG-0244",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/63",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/63",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/244",
       "source_head": "5b31e13d1023a64bf4f8613352e738757b5f56ec",
       "source_commits": [
@@ -306,7 +306,7 @@
     },
     {
       "id": "CBUG-0257",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/66",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/66",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/257",
       "source_head": "0119d5daee9b8a07a8096331eea78dbbb6c26050",
       "source_commits": [
@@ -325,7 +325,7 @@
     },
     {
       "id": "CBUG-0239",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/69",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/69",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/239",
       "source_head": "9ab78ae605ca4463268a669121d69b216285c2f1",
       "source_commits": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "CBUG-0290",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/72",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/72",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/290",
       "source_head": "02fb00af6abdb165fc1b445c42dc85d2263a3cdd",
       "source_commits": [
@@ -365,7 +365,7 @@
     },
     {
       "id": "CBUG-0260",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/75",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/75",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/260",
       "source_head": "891d0cb9cc9057a2004dfeba7b21b19913f5a2b6",
       "source_commits": [
@@ -384,7 +384,7 @@
     },
     {
       "id": "CBUG-0258",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/78",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/78",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/258",
       "source_head": "7b4ecd6b888a1d87b526f273c769449eb013ad9b",
       "source_commits": [
@@ -403,7 +403,7 @@
     },
     {
       "id": "CBUG-0259",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/81",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/81",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/259",
       "source_head": "e5da34177368960c9707df6c7b8d55e6c4ab081a",
       "source_commits": [
@@ -422,7 +422,7 @@
     },
     {
       "id": "CBUG-0326",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/84",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/84",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/326",
       "source_head": "53ef84c743768fdde9abaebc27bd8526b4423de9",
       "source_commits": [
@@ -441,7 +441,7 @@
     },
     {
       "id": "CBUG-0262",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/87",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/87",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/262",
       "source_head": "fe34f38d0c998cf34ace02d09bf97774f38e65df",
       "source_commits": [
@@ -460,7 +460,7 @@
     },
     {
       "id": "CBUG-0261",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/90",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/90",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/261",
       "source_head": "a49b7a6c15f6353cd427af28903355fe258af4d5",
       "source_commits": [
@@ -479,7 +479,7 @@
     },
     {
       "id": "CBUG-0287",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/93",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/93",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/287",
       "source_head": "3e7fe8a8399352c4fe67f5de2d8d48b5e0bd04c1",
       "source_commits": [
@@ -498,7 +498,7 @@
     },
     {
       "id": "CBUG-0325",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/96",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/96",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/325",
       "source_head": "253ab11468bd91f47f2a458ecc3f333a00eaa677",
       "source_commits": [
@@ -517,7 +517,7 @@
     },
     {
       "id": "CBUG-0322",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/99",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/99",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/322",
       "source_head": "1ab30ef0bc9a12caa5b1cf48e60c204ef564e9de",
       "source_commits": [
@@ -536,7 +536,7 @@
     },
     {
       "id": "CBUG-0311",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/102",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/102",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/311",
       "source_head": "d4dcb983c9623757b523a7fae861b624d858e23d",
       "source_commits": [
@@ -555,7 +555,7 @@
     },
     {
       "id": "CBUG-0238",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/105",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/105",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/238",
       "source_head": "66b183340a567811051a5745c8d3a53792963860",
       "source_commits": [
@@ -574,7 +574,7 @@
     },
     {
       "id": "CBUG-0312",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/109",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/109",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/312",
       "source_head": "d366ef4e75e40f17fb293135c05fa74524f2e184",
       "source_commits": [
@@ -593,7 +593,7 @@
     },
     {
       "id": "CBUG-0313",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/113",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/113",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/313",
       "source_head": "d7b42db02cc74473bc175d2c37dd6feba1a77811",
       "source_commits": [
@@ -612,7 +612,7 @@
     },
     {
       "id": "CBUG-0314",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/117",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/117",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/314",
       "source_head": "a26da54d61be83236c2c5859141b801521d6c6d5",
       "source_commits": [
@@ -631,7 +631,7 @@
     },
     {
       "id": "CBUG-0324",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/121",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/121",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/324",
       "source_head": "02be7739db306897f2441562ee8d27dddc15d36c",
       "source_commits": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "CBUG-0323",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/124",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/124",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/323",
       "source_head": "2b98c831ba7b3f53b05ddcf620b8b2c54f5ed6a3",
       "source_commits": [
@@ -669,7 +669,7 @@
     },
     {
       "id": "CBUG-0240",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/133",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/133",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/240",
       "source_head": "b30afa1a67436d59b070e3509a7e92b932d01f75",
       "source_commits": [
@@ -688,7 +688,7 @@
     },
     {
       "id": "CBUG-0232",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/137",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/137",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/232",
       "source_head": "8310e9cc9fe90a82f93609f542d5f057b835fbcf",
       "source_commits": [
@@ -707,7 +707,7 @@
     },
     {
       "id": "CBUG-0252",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/141",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/141",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/252",
       "source_head": "2a4125e44f8bcb30e7170416c68f8713cc271994",
       "source_commits": [
@@ -726,7 +726,7 @@
     },
     {
       "id": "CBUG-0229",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/144",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/144",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/229",
       "source_head": "54a26b3b3fe4e12ed4d8fc3380219727b48eda2b",
       "source_commits": [
@@ -745,7 +745,7 @@
     },
     {
       "id": "CBUG-0212",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/148",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/148",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/212",
       "source_head": "5bd789ee0ff0a471162d7e3ebefb1ac4d501803c",
       "source_commits": [
@@ -764,7 +764,7 @@
     },
     {
       "id": "CBUG-0065",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/157",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/157",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/81",
       "source_head": "526906c0f367cd690bdd92b99ac1e114fd84b1a2",
       "source_commits": [
@@ -783,7 +783,7 @@
     },
     {
       "id": "CBUG-0230",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/167",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/167",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/230",
       "source_head": "db0d342ecf9fae2e129740d50d3bb42498f7ac0e",
       "source_commits": [
@@ -802,7 +802,7 @@
     },
     {
       "id": "CBUG-0247",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/176",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/176",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/247",
       "source_head": "541e03b1e6e0bed42e0b71ec520cb6ced8f29d65",
       "source_commits": [
@@ -821,7 +821,7 @@
     },
     {
       "id": "CBUG-0236",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/188",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/188",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/236",
       "source_head": "8e0f8448e9ebc6d164e4e621840acb0005094f81",
       "source_commits": [
@@ -840,7 +840,7 @@
     },
     {
       "id": "CBUG-0231",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/196",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/196",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/231",
       "source_head": "cda4fb662cabee8a49fbdbcaf4383dc7be1fff1c",
       "source_commits": [
@@ -859,7 +859,7 @@
     },
     {
       "id": "CBUG-0205",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/201",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/201",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/205",
       "source_head": "c52527eed3cf272cb62a16a773f25ed09f6cac36",
       "source_commits": [
@@ -878,7 +878,7 @@
     },
     {
       "id": "CBUG-0219",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/205",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/205",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/219",
       "source_head": "3d104a8b82aafeb421869c62736c8046b6272d82",
       "source_commits": [
@@ -897,7 +897,7 @@
     },
     {
       "id": "CBUG-0256",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/214",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/214",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/256",
       "source_head": "91822d82ab394afc70d2640d1c2cc735af328056",
       "source_commits": [
@@ -916,7 +916,7 @@
     },
     {
       "id": "CBUG-0310",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/216",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/216",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/310",
       "source_head": "9609e2c8682c7f55fe1ae4bf9701ae74e2718ce0",
       "source_commits": [
@@ -935,7 +935,7 @@
     },
     {
       "id": "FLOWCACHE-404",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/212",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/212",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/404",
       "source_head": "b71b32c152e272886cb46bb8f253e8c4f5130711",
       "source_commits": [
@@ -955,7 +955,7 @@
     },
     {
       "id": "CBUG-0213",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/224",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/224",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/213",
       "source_head": "da9934216eb15d421220050b374c72b65b9cd680",
       "source_commits": [
@@ -974,7 +974,7 @@
     },
     {
       "id": "CBUG-0245",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/242",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/242",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/245",
       "source_head": "c16b3e9d14470dd19ef884f37f9eca2f7cc7d37f",
       "source_commits": [
@@ -993,7 +993,7 @@
     },
     {
       "id": "CBUG-0246",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/245",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/245",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/246",
       "source_head": "7cc0ebbd2016afeaaf57c5e976251b67f7c0e147",
       "source_commits": [
@@ -1012,7 +1012,7 @@
     },
     {
       "id": "CBUG-0140",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/247",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/247",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/156",
       "source_head": "007d45483832b2792ddde1b2c368b67975365496",
       "source_commits": [
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "CBUG-0141",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/250",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/250",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/157",
       "source_head": "57d0df0633d12064602993f39fe6a5ee5f62524c",
       "source_commits": [
@@ -1050,7 +1050,7 @@
     },
     {
       "id": "CBUG-0137",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/252",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/252",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/153",
       "source_head": "62768100602b693ed5845f0e5749830563d7e3b3",
       "source_commits": [
@@ -1069,7 +1069,7 @@
     },
     {
       "id": "CBUG-0139",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/254",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/254",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/155",
       "source_head": "df5361ad5cc3977c75a86061ad0d944568885d77",
       "source_commits": [
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "CBUG-0125",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/257",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/257",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/141",
       "source_head": "45dfc9b1f4930b28841d0c38b73cc4cd3171aab0",
       "source_commits": [
@@ -1107,7 +1107,7 @@
     },
     {
       "id": "CBUG-0126",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/258",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/258",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/142",
       "source_head": "6bc43e71a4b36189ba7246abe53f114d6259469c",
       "source_commits": [
@@ -1126,7 +1126,7 @@
     },
     {
       "id": "CBUG-0128",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/259",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/259",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/144",
       "source_head": "8cbee69447cda2526b4810fd6ea74677921ff1d1",
       "source_commits": [
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "CBUG-0118",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/261",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/261",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/134",
       "source_head": "026a42d3fcdfcbedaaef12c6f39200e38ecbd2ed",
       "source_commits": [
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "CBUG-0235",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/263",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/263",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/235",
       "source_head": "6d909bf5216c1e6c5ed199595d9ed3e5baf4b0d8",
       "source_commits": [
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "RESPOIS-184",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/266",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/266",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/184",
       "source_head": "5e8d4c5e6c1006ce4c90e21a973b0f95bb9fa0db",
       "source_commits": [
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "RESPOISWAR-185",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/267",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/267",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/185",
       "source_head": "c056daabf55e6a1713e68381ef4a72ec6fd349b9",
       "source_commits": [
@@ -1221,7 +1221,7 @@
     },
     {
       "id": "CBUG-0130",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/268",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/268",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/146",
       "source_head": "f97311e5d52de4dda8d75058114c52acbdac2674",
       "source_commits": [
@@ -1240,7 +1240,7 @@
     },
     {
       "id": "GLYPHFLOW-345",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/269",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/269",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/345",
       "source_head": "f618381294dcf5bff1f0bc95f0fbe259412a53b9",
       "source_commits": [
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "SWAPACID-199",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/270",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/270",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/199",
       "source_head": "eddbf5b82293ea70a76fae960bc9f8debf1579c6",
       "source_commits": [
@@ -1278,7 +1278,7 @@
     },
     {
       "id": "STAIRCYCLE-403",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/280",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/280",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/403",
       "source_head": "d92e06c3f964e4bba19642288ded1b331a327109",
       "source_commits": [
@@ -1297,7 +1297,7 @@
     },
     {
       "id": "TEXT-287-BUFSIZE",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/93",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/93",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/287",
       "source_head": "e7f670fa4d4f0672dc346637fc7be20c814a4b62",
       "source_commits": [
@@ -1316,7 +1316,7 @@
     },
     {
       "id": "GLOWISGLOW-213",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/224",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/224",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/213",
       "source_head": "c316a65b248c4372ff3b686eafaa0477c3117eeb",
       "source_commits": [
@@ -1335,7 +1335,7 @@
     },
     {
       "id": "ISWARDED-198",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/286",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/286",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/198",
       "source_head": "62242ac26bab4f128793d767f0f502bf4ca4d820",
       "source_commits": [
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "PAINMSG-197",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/287",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/287",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/197",
       "source_head": "8a0c13f7127642da8222c84380b4e6b8f9f96eff",
       "source_commits": [
@@ -1373,7 +1373,7 @@
     },
     {
       "id": "TROLLSWAP-201",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/289",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/289",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/201",
       "source_head": "4fe83bc81a2208e76481e09fa66a66481052cd44",
       "source_commits": [
@@ -1392,7 +1392,7 @@
     },
     {
       "id": "DROPHOLE-136",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/290",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/290",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/136",
       "source_head": "ca904787777ca8fed7e113f52f1a6ae4fa02daeb",
       "source_commits": [
@@ -1411,7 +1411,7 @@
     },
     {
       "id": "WEARSKIP-85",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/294",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/294",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/85",
       "source_head": "5d73e0c2120b450428f2417db325041c1b6d3da9",
       "source_commits": [
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "LANTERN-90",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/296",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/296",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/90",
       "source_head": "bd4698a850e9fb926d74c9a26be298716a33e5ba",
       "source_commits": [
@@ -1449,7 +1449,7 @@
     },
     {
       "id": "HOMEBANISH-54",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/298",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/298",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/54",
       "source_head": "e49ab94809d6f18d0b1d155ff2b1bc6ba8d3db78",
       "source_commits": [
@@ -1468,7 +1468,7 @@
     },
     {
       "id": "BANISHARTE-37",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/305",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/305",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/37",
       "source_head": "caa6c6acc70c35ced4bfaaf2781036d99b5d32e5",
       "source_commits": [
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "RESTMULT-149",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/306",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/306",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/149",
       "source_head": "e66740cc4563224ca5dddab5d7bd543d8c8f1342",
       "source_commits": [
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "SHOPLINE-125",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/307",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/307",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/125",
       "source_head": "9d35babe8bd8e38b2d522e00ce159d740919718f",
       "source_commits": [
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "LIGHTWEST-40",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/309",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/309",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/40",
       "source_head": "6dd5874b444b00b8185fce58c823002ab6c544ad",
       "source_commits": [
@@ -1540,7 +1540,7 @@
     },
     {
       "id": "MODCREDIT-70",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/311",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/311",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/70",
       "source_head": "46c6188eccb54bd0571e0a527145f7fd7ed756c3",
       "source_commits": [
@@ -1558,7 +1558,7 @@
     },
     {
       "id": "NECKDEAD-47",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/312",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/312",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/47",
       "source_head": "e9080f35f1d2e8c8166116d0025d2e61e499899e",
       "source_commits": [
@@ -1576,7 +1576,7 @@
     },
     {
       "id": "LIGHTBEAM-88",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/316",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/316",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/88",
       "source_head": "828318ab58cbedc3f90cfe1a343ebd314257933b",
       "source_commits": [
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "HURTSTUN-62",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/329",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/329",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/62",
       "source_head": "f1aca2e9a3d4e6ffe7e301c9aa750173dd3883bd",
       "source_commits": [
@@ -1612,7 +1612,7 @@
     },
     {
       "id": "DIMDOOR-21",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/335",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/335",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/21",
       "source_head": "4b7a9f414bec7b23aa3453dfb7e54ba2e85c871b",
       "source_commits": [
@@ -1630,7 +1630,7 @@
     },
     {
       "id": "URGENTSHOP-23",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/336",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/336",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/23",
       "source_head": "09c28cd59c948fa03fb49349d30e7236b6d067ed",
       "source_commits": [
@@ -1648,7 +1648,7 @@
     },
     {
       "id": "DEADTAKE-72",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/338",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/338",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/72",
       "source_head": "9492d74ce57ae63fca41866113bc7f35463c5704",
       "source_commits": [
@@ -1666,7 +1666,7 @@
     },
     {
       "id": "SPASTICSCORE-147",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/288",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/288",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/147",
       "source_head": "6e54def846e04ee7a6a203bfcb1623128fc7d696",
       "source_commits": [
@@ -1684,7 +1684,7 @@
     },
     {
       "id": "STARVEALCH-18",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/359",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/359",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/18",
       "source_head": "0fd9bc4bd6f069e0cbab664e7541e3202764a9a4",
       "source_commits": [
@@ -1702,7 +1702,7 @@
     },
     {
       "id": "TORODVALUE-549",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/361",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/361",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/549",
       "source_head": "d4071b06e2d298a17e1a55559daceccf9663f9f3",
       "source_commits": [
@@ -1720,7 +1720,7 @@
     },
     {
       "id": "HEALCHANCE-364",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/363",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/363",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/364",
       "source_head": "b366550f776d4d7a6ac52031529f3254a5914d38",
       "source_commits": [
@@ -1740,7 +1740,7 @@
     },
     {
       "id": "HOMEBUYQTY-19",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/365",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/365",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/19",
       "source_head": "e075f0ac7c618fdd32eb5bd4b49d1936e8738da4",
       "source_commits": [
@@ -1758,7 +1758,7 @@
     },
     {
       "id": "TRADEHIST-20",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/367",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/367",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/20",
       "source_head": "9ae5e4585599aa4f3c5dce7c2259fe7e2604cea1",
       "source_commits": [
@@ -1776,7 +1776,7 @@
     },
     {
       "id": "TORODPOWER-560",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/369",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/369",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/560",
       "source_head": "fc444ab17e8dee8ccdbb908f4e3bb760114089b8",
       "source_commits": [
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "TPOROD-17",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/371",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/371",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/17",
       "source_head": "d752bad27185ee7a709459b0e83186d9b0d16d7f",
       "source_commits": [
@@ -1812,7 +1812,7 @@
     },
     {
       "id": "PANELROWS-348",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/373",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/373",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/348",
       "source_head": "82702575b2179cb27cb7eac24272515dfea0830e",
       "source_commits": [
@@ -1830,7 +1830,7 @@
     },
     {
       "id": "RUNEGLYPH-295",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/375",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/375",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/295",
       "source_head": "50e64a37a837c3ce4563e9ade452ce28db5cee82",
       "source_commits": [
@@ -1848,7 +1848,7 @@
     },
     {
       "id": "NECROLIGHT-296",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/377",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/377",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/296",
       "source_head": "ea838de6782149c83300dccdfc06d15c099fbd86",
       "source_commits": [
@@ -1873,7 +1873,7 @@
     },
     {
       "id": "STAIRPHASE-34",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/427",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/427",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/34",
       "source_head": "2176cf71cebb4b2922e67a3516e3c82c283ed426",
       "source_commits": [
@@ -1891,7 +1891,7 @@
     },
     {
       "id": "LUNALTAKE-73",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/429",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/429",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/73",
       "source_head": "45423c1c8d99bc7846dc8503fa0a2be0e5c7e149",
       "source_commits": [
@@ -1923,7 +1923,7 @@
     },
     {
       "id": "FLOWKILLHALL-98",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/431",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/431",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/98",
       "source_head": "69862d0f5e2a860d63281df9157d77951875adf3",
       "source_commits": [
@@ -1941,7 +1941,7 @@
     },
     {
       "id": "HITCHANCE-63",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/437",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/437",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/63",
       "source_head": "fa5b7e15a8995c969a0f9e103b65644c83de356b",
       "source_commits": [
@@ -1961,7 +1961,7 @@
     },
     {
       "id": "TAKESTAIR-71",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/440",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/440",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/71",
       "source_head": "97c42489220d39e029568717686acf488c5ad56a",
       "source_commits": [
@@ -1979,7 +1979,7 @@
     },
     {
       "id": "RESTPREP-108",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/443",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/443",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/108",
       "source_head": "9d1a7f1d2a9b14a60261ce01381e79d940ef7532",
       "source_commits": [
@@ -1997,7 +1997,7 @@
     },
     {
       "id": "PREPREASON-234",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/446",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/446",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/234",
       "source_head": "52792d3e51f76efeb7c649905a6de7fa9d626162",
       "source_commits": [
@@ -2015,7 +2015,7 @@
     },
     {
       "id": "LOSECON-61",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/448",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/448",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/61",
       "source_head": "0ea55f39b583c1e3d113c7834e8e9f237f5cbf7d",
       "source_commits": [
@@ -2033,7 +2033,7 @@
     },
     {
       "id": "CRUSHV2-66",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/450",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/450",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/66",
       "source_head": "9757b161717b68d6c2d9911c46632a817856af51",
       "source_commits": [
@@ -2051,7 +2051,7 @@
     },
     {
       "id": "GRANITESIM-68",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/452",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/452",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/68",
       "source_head": "f1b39e2050e2e9061da1f46dd546e80597d5ac45",
       "source_commits": [
@@ -2069,7 +2069,7 @@
     },
     {
       "id": "SCOOTIDX-100",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/454",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/454",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/100",
       "source_head": "dbafd291a3d4d1ff2b4338ba1ee0cc8c65224277",
       "source_commits": [
@@ -2087,7 +2087,7 @@
     },
     {
       "id": "EMPTYSLOT-60",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/457",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/457",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/60",
       "source_head": "adcb53459ca9fabaa0c457231cd56dbd8b789698",
       "source_commits": [
@@ -2105,7 +2105,7 @@
     },
     {
       "id": "EATHURT-80",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/459",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/459",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/80",
       "source_head": "8ae589ac5719e647ecc6c4da887268f64b8bcb46",
       "source_commits": [
@@ -2123,7 +2123,7 @@
     },
     {
       "id": "RINGSLOT-86",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/461",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/461",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/86",
       "source_head": "aa3bf51c9dec12cf55ca2e7e8f3e38e07a55baf7",
       "source_commits": [
@@ -2141,7 +2141,7 @@
     },
     {
       "id": "SWAPTRIAL-31",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/462",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/462",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/31",
       "source_head": "571380b3d4724a37a639dc96f2a9a16782f33d94",
       "source_commits": [
@@ -2159,7 +2159,7 @@
     },
     {
       "id": "HOMESKIP-29",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/464",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/464",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/29",
       "source_head": "3f35efd71787a00293d5f14e65c94abbdb760942",
       "source_commits": [
@@ -2177,7 +2177,7 @@
     },
     {
       "id": "SELLCHARGES-132",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/466",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/466",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/132",
       "source_head": "58a2638c7acc7c684fc7e6fca6df3921e93b0d9a",
       "source_commits": [
@@ -2195,7 +2195,7 @@
     },
     {
       "id": "EGOSELL-133",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/468",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/468",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/133",
       "source_head": "8b5ab27a81e46d95a87f4aca100cf2beca213171",
       "source_commits": [
@@ -2213,7 +2213,7 @@
     },
     {
       "id": "NEWKILL-95",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/475",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/475",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/95",
       "source_head": "1a220cb2db15c4d142f2ee8a97fa111b42d7d806",
       "source_commits": [
@@ -2231,7 +2231,7 @@
     },
     {
       "id": "GLYPHTRACK-116",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/482",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/482",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/116",
       "source_head": "d0164206a3c1111f386f9d9c13ed72850400a939",
       "source_commits": [
@@ -2249,7 +2249,7 @@
     },
     {
       "id": "LUNALTELE-193",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/484",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/484",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/193",
       "source_head": "4ee9a38f305d0e44624efdd45c5358d784852754",
       "source_commits": [
@@ -2267,7 +2267,7 @@
     },
     {
       "id": "DEADUNIQ-101",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/486",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/486",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/101",
       "source_head": "35d4ff3f43ad839952466d7d8580320adba95b8c",
       "source_commits": [
@@ -2285,7 +2285,7 @@
     },
     {
       "id": "UNIQUEDEAD-94",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/488",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/488",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/94",
       "source_head": "ea3e7213955bfa1125b84ded987b0adee56c0ee3",
       "source_commits": [
@@ -2303,7 +2303,7 @@
     },
     {
       "id": "REBIRTHKEY-52",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/490",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/490",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/52",
       "source_head": "85e7ce6c689e05bc209feda6d30a3bba51c533c6",
       "source_commits": [
@@ -2321,7 +2321,7 @@
     },
     {
       "id": "DANGERFULL-69",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/492",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/492",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/69",
       "source_head": "8af23504525b7577ddc74205c7aec03263cc001e",
       "source_commits": [
@@ -2339,7 +2339,7 @@
     },
     {
       "id": "VENOMCOST-111",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/494",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/494",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/111",
       "source_head": "65aa5a6d4cc047559b9e633b91534ee5fa920310",
       "source_commits": [
@@ -2357,7 +2357,7 @@
     },
     {
       "id": "GLYPHTERM-115",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/496",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/496",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/115",
       "source_head": "87323a76f8e2aa75524482a6f2668673fc174ad9",
       "source_commits": [
@@ -2375,7 +2375,7 @@
     },
     {
       "id": "TRAPDEAD-122",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/498",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/498",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/122",
       "source_head": "b53fa471a59305abf4061ca5b3dc8ea3f812cc7a",
       "source_commits": [
@@ -2393,7 +2393,7 @@
     },
     {
       "id": "DOORCAP-126",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/500",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/500",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/126",
       "source_head": "f6f0d37cd6173f88b3132f5c038a222a2a449f1a",
       "source_commits": [
@@ -2411,7 +2411,7 @@
     },
     {
       "id": "TELEOTIER-176",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/502",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/502",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/176",
       "source_head": "841cd99eebbe47ef6175b1ed2300548a2bfe0c2b",
       "source_commits": [
@@ -2429,7 +2429,7 @@
     },
     {
       "id": "RESTCOMMENT-486",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/504",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/504",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/486",
       "source_head": "622f62ddfcc27f04eed3cdee92321fdee74a1ea3",
       "source_commits": [
@@ -2447,7 +2447,7 @@
     },
     {
       "id": "WANDNAMES-38",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/506",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/506",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/38",
       "source_head": "f9f0384a6dec8cc3a1e78d8210df8b004f594e8a",
       "source_commits": [
@@ -2465,7 +2465,7 @@
     },
     {
       "id": "SWAPFEAR-202",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/508",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/508",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/202",
       "source_head": "c5eae07cbcc6fb458ec15d04c234e5faf66ea6f1",
       "source_commits": [
@@ -2483,7 +2483,7 @@
     },
     {
       "id": "HEALAMOUNT-592",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/510",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/510",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/592",
       "source_head": "65151df9e89079471faf18e7501e116f175238c3",
       "source_commits": [
@@ -2501,7 +2501,7 @@
     },
     {
       "id": "CURELIST-596",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/512",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/512",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/596",
       "source_head": "ac214e76bc9560ce21d2e1c9479d20436544226a",
       "source_commits": [
@@ -2519,7 +2519,7 @@
     },
     {
       "id": "STUNPROT-589",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/514",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/514",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/589",
       "source_head": "3088b91d965ca483917377e4e1553329b7e292e8",
       "source_commits": [
@@ -2537,7 +2537,7 @@
     },
     {
       "id": "VULNRES-594",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/516",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/516",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/594",
       "source_head": "82fd25a5477054a0727ab920701b7555898586b2",
       "source_commits": [
@@ -2555,7 +2555,7 @@
     },
     {
       "id": "VULNMOD-610",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/518",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/518",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/610",
       "source_head": "16a8ac653bc4f6e9564f7b914358a1ebe8a16e1f",
       "source_commits": [
@@ -2573,7 +2573,7 @@
     },
     {
       "id": "RETREATADJ-154",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/523",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/523",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/154",
       "source_head": "3b0a9467344b461a1d0177877dc190b17aee08e4",
       "source_commits": [
@@ -2591,7 +2591,7 @@
     },
     {
       "id": "DEEPDESCENT-590",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/525",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/525",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/590",
       "source_head": "e8c8cae0df448c04259264e6427d28abf65605a1",
       "source_commits": [
@@ -2609,7 +2609,7 @@
     },
     {
       "id": "MINDBLAST-591",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/527",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/527",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/591",
       "source_head": "9a9fb3ce8fbfe2b01725e92a9ec04e5facb64af1",
       "source_commits": [
@@ -2627,7 +2627,7 @@
     },
     {
       "id": "RUBBLEMARK-192",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/534",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/534",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/192",
       "source_head": "1abc778496e01d97cd40720cd72ec2759b6d3586",
       "source_commits": [
@@ -2645,7 +2645,7 @@
     },
     {
       "id": "RESIELEC-174",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/536",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/536",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/174",
       "source_head": "d7e2377dcf9c4e6d690872e55db9e6138028a362",
       "source_commits": [
@@ -2663,7 +2663,7 @@
     },
     {
       "id": "TPORTCHECK-593",
-      "consumer_issue": "https://github.com/diegoami/better-borg-c/issues/538",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/538",
       "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/593",
       "source_head": "edc4dcb3ff4c869b1fd366dd87330751a0de4d9c",
       "source_commits": [

@@ -1,6 +1,6 @@
 # Milestone 11 review: the diff from impact v10 to the v11 head
 
-Review input for [milestone 11](https://github.com/diegoami/better-borg-c/milestone/11).
+Review input for [milestone 11](https://github.com/diegoami/patched-borg-c/milestone/11).
 This document maps the diff and gives the exact checks a reviewer can run; the prompt at the end
 is written for any model the owner chooses.
 
@@ -18,14 +18,14 @@ dispositions. The runtime snapshot under review is unchanged (`39268ca8a`).
 | Base | tag `4.2.6-impact-v10` on runtime snapshot `6944d88e8` (tag object `fa0f6639`) |
 | Head | `39268ca8a` (PR 470, current `origin/main` when this package was written) |
 | Size | 28 first-parent merges, 610 files, +77973/-171 |
-| Compare view | https://github.com/diegoami/better-borg-c/compare/4.2.6-impact-v10...39268ca8a |
+| Compare view | https://github.com/diegoami/patched-borg-c/compare/4.2.6-impact-v10...39268ca8a |
 | Runtime surface | 18 units, 11 files, **+102/-75 lines** - the whole gameplay change |
 
 If the head has moved since, review the commit you actually inspected and name it; the behaviour
 claims are anchored to the 20 `src/` commits, not to the head.
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git log --first-parent --oneline 4.2.6-impact-v10..39268ca8a
 git diff --stat 4.2.6-impact-v10..39268ca8a
@@ -143,7 +143,7 @@ Each is checkable from the clone unless marked otherwise.
 ## 5. Build and run
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review && git checkout 39268ca8a
 cmake -S . -B build/native -DSUPPORT_BORG=ON -DSUPPORT_TEST_FRONTEND=ON \
       -DSUPPORT_X11_FRONTEND=ON
@@ -163,11 +163,11 @@ summary is `docs/measurement/impact-v11/regression-summary.json`.
 Paste this into any model the owner chooses. It is deliberately model-agnostic.
 
 ```text
-Review milestone 11 of diegoami/better-borg-c: the whole diff from the impact v10 baseline
+Review milestone 11 of diegoami/patched-borg-c: the whole diff from the impact v10 baseline
 (tag 4.2.6-impact-v10, snapshot 6944d88e8) to the v11 head 39268ca8a. READ-ONLY: do not modify,
 commit, push or post anything; return findings as text.
 
-Compare view: https://github.com/diegoami/better-borg-c/compare/4.2.6-impact-v10...39268ca8a
+Compare view: https://github.com/diegoami/patched-borg-c/compare/4.2.6-impact-v10...39268ca8a
 Package: docs/measurement/IMPACT-MILESTONE11.md. Review map: docs/review/MILESTONE11.md.
 This repo is a native C consumer fork of Angband with a C Borg. The cycle claims exactly 18
 runtime units (18 adoption PRs, 19 patch files because 0101a is a correction of 0101) and no other

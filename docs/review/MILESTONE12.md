@@ -16,7 +16,7 @@ and the PR bodies, is the implementer's account. Treat it as a set of claims to 
 | Runtime surface | `src/`: 32 files, +674/-128 (carry 0118: 1 file; official import: the rest) |
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git log --first-parent --oneline 4.2.6-impact-v11..4e1b912cb
 git log --oneline 4.2.6-impact-v11..4e1b912cb -- src/
@@ -53,7 +53,7 @@ cohort run in this window. The 7 non-Borg official commits are covered only by t
 ## 4. Review prompt
 
 ```
-Review milestone 12 of diegoami/better-borg-c: the diff from tag 4.2.6-impact-v11 to head 4e1b912cb.
+Review milestone 12 of diegoami/patched-borg-c: the diff from tag 4.2.6-impact-v11 to head 4e1b912cb.
 Read docs/measurement/IMPACT-MILESTONE12.md and docs/review/MILESTONE12.md first. Treat every statement
 in them as a claim to verify, not as evidence. Check sections 2.1-2.7 of the review map. Reproduce what
 you can (verify-newkill95.py, the before-tree recipe in UPSTREAM.md with verify-swap.py and

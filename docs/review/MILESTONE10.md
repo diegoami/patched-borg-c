@@ -1,6 +1,6 @@
 # Milestone 10 review: the diff from impact v9 to the v10 head
 
-Review input for [milestone 10](https://github.com/diegoami/better-borg-c/milestone/10).
+Review input for [milestone 10](https://github.com/diegoami/patched-borg-c/milestone/10).
 This document is the map of the diff and the exact checks a reviewer can run; the review
 prompt at the end is written for any model the owner chooses.
 
@@ -16,7 +16,7 @@ and everything this document says, as a claim to verify.
 | Base | tag `4.2.6-impact-v9` on runtime snapshot `33207fbee` (milestone 9) |
 | Head | `4f837667a` (PR 418, current `origin/main` when this package was written) |
 | Size | 65 commits, 25 merged PRs (first-parent), 662 files changed |
-| Compare view | https://github.com/diegoami/better-borg-c/compare/4.2.6-impact-v9...4f837667a |
+| Compare view | https://github.com/diegoami/patched-borg-c/compare/4.2.6-impact-v9...4f837667a |
 | Runtime surface | 3 commits, 4 files, +53/-3 lines at the reviewed head (+54/-3 after the M10-R-06 comment fix, section 8) - the whole gameplay change |
 
 If the head has moved since, review the commit you actually inspected and name it; the
@@ -31,7 +31,7 @@ above rather than as a PR's own "Files changed" tab. Everything else (evidence, 
 findings) is here.
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git log --first-parent --oneline 4.2.6-impact-v9..4f837667a
 git diff --stat 4.2.6-impact-v9..4f837667a
@@ -143,7 +143,7 @@ Each is checkable from the clone unless marked otherwise. C8's byte-identity hal
 ## 5. Build and run
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review && git checkout 4f837667a
 cmake -S . -B build/native -DSUPPORT_BORG=ON -DSUPPORT_TEST_FRONTEND=ON \
       -DSUPPORT_X11_FRONTEND=ON
@@ -172,11 +172,11 @@ gate is `cmake --build build/native --target allunittests`: expect 965/965 and 5
 Paste this into any model the owner chooses. It is deliberately model-agnostic.
 
 ```text
-Review milestone 10 of diegoami/better-borg-c: the whole diff from the impact v9 baseline
+Review milestone 10 of diegoami/patched-borg-c: the whole diff from the impact v9 baseline
 (tag 4.2.6-impact-v9, snapshot 33207fbee) to the v10 head 4f837667a. READ-ONLY: do not modify,
 commit, push or post anything; return findings as text.
 
-Compare view: https://github.com/diegoami/better-borg-c/compare/4.2.6-impact-v9...4f837667a
+Compare view: https://github.com/diegoami/patched-borg-c/compare/4.2.6-impact-v9...4f837667a
 Package: docs/measurement/IMPACT-MILESTONE10.md. Review map: docs/review/MILESTONE10.md.
 This repo is a native C consumer fork of Angband with a C Borg. The cycle claims exactly three
 runtime units - I-001 (fe205198d), I-002 (dfecabb59), the 0099 crash correction (dbc2bed77) -
@@ -228,7 +228,7 @@ recorded as not applied, exactly as milestone 9 did in PR 381. The tag `4.2.6-im
 unplaced until that verdict exists and the owner authorises it; as with v8 and v9 it would go on
 the runtime snapshot, not on a package commit.
 
-The milestone 10 review was posted on [issue 420](https://github.com/diegoami/better-borg-c/issues/420)
+The milestone 10 review was posted on [issue 420](https://github.com/diegoami/patched-borg-c/issues/420)
 on 2026-11-10: **approve with corrections**, findings `M10-R-01..07`, no blocking or major ones.
 All seven are applied in `6944d88e8`, and a same-issue re-review at `46057bc4a` returned
 **approve**; see section 8. With that disposition in, the owner authorized the tag, and

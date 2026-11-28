@@ -16,7 +16,7 @@ issues and the PR bodies, is the implementer's account. Treat it as a set of cla
 | Runtime surface | `src/`: 15 files, +713/-199, all from official master `574b618c3`; `src/borg/`: `borg-trait.c` only |
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git remote add angband https://github.com/angband/angband.git && git fetch angband master
 git log --first-parent --oneline 4.2.6-impact-v14..b684b95b4
@@ -76,7 +76,7 @@ on the source lane. D0020-D0030 assessments owed (issue 163).
 ## 4. Review prompt
 
 ```
-Review milestone 15 of diegoami/better-borg-c: the diff from tag 4.2.6-impact-v14 to runtime snapshot
+Review milestone 15 of diegoami/patched-borg-c: the diff from tag 4.2.6-impact-v14 to runtime snapshot
 b684b95b4, and release tag 4.2.6-impact-v15. Read docs/measurement/IMPACT-MILESTONE15.md,
 docs/review/MILESTONE15.md and the "Import of official master 574b618c3" section of UPSTREAM.md first.
 Treat every statement in them as a claim to verify, not as evidence. Check sections 2.1-2.8 of the

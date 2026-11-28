@@ -18,7 +18,7 @@ class Review(unittest.TestCase):
             if path.startswith('search/repositories'):
                 return {'items': [
                     {'full_name': 'diegoami/borg-rs', 'default_branch': 'main'},
-                    {'full_name': 'diegoami/better-borg-c', 'default_branch': 'main'},
+                    {'full_name': 'diegoami/patched-borg-c', 'default_branch': 'main'},
                     {'full_name': 'candidate/game', 'default_branch': 'main', 'pushed_at': 'date'}]}
             if path == 'repos/agoodman00/angband':
                 return {'default_branch': 'do_not_use', 'pushed_at': 'date'}
@@ -50,7 +50,7 @@ class Review(unittest.TestCase):
         self.assertEqual(len(r['candidates']), 3)
         self.assertTrue(all(not c['changed_borg_files'] for c in r['candidates']))
         self.assertFalse(any('repos/diegoami/borg-rs' in x for x in calls))
-        self.assertFalse(any('repos/diegoami/better-borg-c' in x for x in calls))
+        self.assertFalse(any('repos/diegoami/patched-borg-c' in x for x in calls))
         self.assertIn('do not prove better play', review.markdown(r))
 
     def test_different_file_is_a_lead_not_a_ready_fix(self):

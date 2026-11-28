@@ -11,7 +11,7 @@ import subprocess
 from urllib.parse import quote, urlencode
 
 OFFICIAL = 'angband/angband'
-OWN = 'diegoami/better-borg-c'
+OWN = 'diegoami/patched-borg-c'
 EXCLUDED = {OFFICIAL, OWN, 'diegoami/borg-rs', 'diegoami/neo-angband-tracker'}
 COLLECTOR_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 

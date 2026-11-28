@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       title:
-        description: 'Release title (default: better-borg-c <tag>)'
+        description: 'Release title (default: patched-borg-c <tag>)'
         required: false
         type: string
         default: ''
@@ -57,20 +57,30 @@ jobs:
           fi
       - name: Build the assets with the tag's own release tool
         run: python3 tools/make-release.py --ref "$TAG^{commit}" --version "$TAG" --out "$RUNNER_TEMP/out" --jobs 4
+      - name: Detect the asset prefix emitted by the tagged tool
+        run: |
+          out="$RUNNER_TEMP/out"
+          assets=("$out/"*-"$TAG"-patch.tar.gz)
+          if [[ ${#assets[@]} -ne 1 || ! -f ${assets[0]} ]]; then
+            echo "Expected exactly one patch archive for $TAG" >&2
+            exit 1
+          fi
+          name=${assets[0]##*/}
+          echo "ASSET_PREFIX=${name%-"$TAG"-patch.tar.gz}" >> "$GITHUB_ENV"
       - name: Check the patch reproduces the tag on its base
         run: |
           out="$RUNNER_TEMP/out"
           base=$(git show "$TAG^{commit}:patches/series.json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("upstream_import", {}).get("official_head", d["baseline"]))')
           git worktree add --detach "$RUNNER_TEMP/base" "$base"
-          tar xzf "$out/better-borg-c-$TAG-patch.tar.gz" -C "$RUNNER_TEMP"
-          sh "$RUNNER_TEMP/better-borg-c-$TAG-patch/apply.sh" "$RUNNER_TEMP/base"
+          tar xzf "$out/${ASSET_PREFIX}-$TAG-patch.tar.gz" -C "$RUNNER_TEMP"
+          sh "$RUNNER_TEMP/${ASSET_PREFIX}-$TAG-patch/apply.sh" "$RUNNER_TEMP/base"
           git -C "$RUNNER_TEMP/base" add -A
           git -C "$RUNNER_TEMP/base" diff --cached --exit-code "$TAG^{commit}" -- src lib CMakeLists.txt configure.ac Makefile.src
       - name: Check the source asset builds and passes the test gate
         run: |
           mkdir "$RUNNER_TEMP/src"
-          tar xzf "$RUNNER_TEMP/out/better-borg-c-$TAG-src.tar.gz" -C "$RUNNER_TEMP/src"
-          cd "$RUNNER_TEMP/src/better-borg-c-$TAG-src"
+          tar xzf "$RUNNER_TEMP/out/${ASSET_PREFIX}-$TAG-src.tar.gz" -C "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src/${ASSET_PREFIX}-$TAG-src"
           cmake -S . -B build -DSUPPORT_BORG=ON -DSUPPORT_TEST_FRONTEND=ON -DSUPPORT_X11_FRONTEND=ON
           cmake --build build --parallel 4
           cmake --build build --target alltests --parallel 4 2>&1 | tee "$RUNNER_TEMP/alltests.log"
@@ -85,8 +95,8 @@ jobs:
       - name: Check the Linux binary starts under Xvfb
         run: |
           mkdir "$RUNNER_TEMP/bin"
-          tar xzf "$RUNNER_TEMP/out/better-borg-c-$TAG-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/bin"
-          cd "$RUNNER_TEMP/bin/better-borg-c-$TAG-linux-x86_64"
+          tar xzf "$RUNNER_TEMP/out/${ASSET_PREFIX}-$TAG-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin/${ASSET_PREFIX}-$TAG-linux-x86_64"
           set +e
           xvfb-run -a timeout 10 ./play.sh -n > "$RUNNER_TEMP/smoke.log" 2>&1
           rc=$?
@@ -97,7 +107,7 @@ jobs:
       - name: Add build facts to the notes
         run: |
           out="$RUNNER_TEMP/out"
-          glibc=$(objdump -T "$out/work/better-borg-c-$TAG-linux-x86_64/angband" | grep -o 'GLIBC_[0-9.]*' | sort -V -u | tail -1)
+          glibc=$(objdump -T "$out/work/${ASSET_PREFIX}-$TAG-linux-x86_64/angband" | grep -o 'GLIBC_[0-9.]*' | sort -V -u | tail -1)
           {
             echo
             echo "## Build facts"
@@ -122,11 +132,11 @@ jobs:
       - name: Publish the release
         run: |
           out="$RUNNER_TEMP/out"
-          title="${TITLE:-better-borg-c $TAG}"
+          title="${TITLE:-patched-borg-c $TAG}"
           draft=()
           if [ "$DRAFT" = "true" ]; then draft=(--draft); fi
           gh release create "$TAG" --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md" "${draft[@]}" \
-            "$out/better-borg-c-$TAG-linux-x86_64.tar.gz" \
-            "$out/better-borg-c-$TAG-src.tar.gz" \
-            "$out/better-borg-c-$TAG-patch.tar.gz" \
+            "$out/${ASSET_PREFIX}-$TAG-linux-x86_64.tar.gz" \
+            "$out/${ASSET_PREFIX}-$TAG-src.tar.gz" \
+            "$out/${ASSET_PREFIX}-$TAG-patch.tar.gz" \
             "$out/SHA256SUMS"

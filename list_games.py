@@ -61,7 +61,7 @@ def games_from_file(path):
 def dossiers(docs):
     """Map a raw game directory to its dossier record and assessment."""
     found = {}
-    for record_path in sorted(docs.glob('D[0-9][0-9][0-9][0-9]-*/record.json')):
+    for record_path in workflow.registry_records(docs):
         record = read(record_path)
         if not record:
             continue

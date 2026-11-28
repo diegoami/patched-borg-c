@@ -5,8 +5,8 @@ a comment on its linked GitHub investigation. Each report also has a
 **Discuss this death** link. This is the durable discussion outside chat; a
 comment does not need to be a code review or a new issue.
 
-- [D0001: stegocentipede — discussion22](https://github.com/diegoami/better-borg-c/issues/22)
-- [D0002: gallant — discussion34](https://github.com/diegoami/better-borg-c/issues/34)
+- [D0001: stegocentipede — discussion22](https://github.com/diegoami/patched-borg-c/issues/22)
+- [D0002: gallant — discussion34](https://github.com/diegoami/patched-borg-c/issues/34)
 
 Useful comment format (plain language is fine):
 
@@ -85,13 +85,13 @@ assessment evolves. Bug corrections always take priority.
 
 D0001: prioritize usable escape/healing/survival stock over spare gear. Its
 terminal pack had19occupied/23slots (four free), and Phase Door was carried and
-consumed earlier. [Proposal41](https://github.com/diegoami/better-borg-c/issues/41)
-tracks reserve/retention/restock priorities; [22](https://github.com/diegoami/better-borg-c/issues/22)
+consumed earlier. [Proposal41](https://github.com/diegoami/patched-borg-c/issues/41)
+tracks reserve/retention/restock priorities; [22](https://github.com/diegoami/patched-borg-c/issues/22)
 tracks the actual stock/retreat/Speed decisions. Slot pressure or departure
 with zero scrolls is not established from the terminal dump.
 
 D0002: exposure to too many enemies too early for level3/resources.
-[Action on34](https://github.com/diegoami/better-borg-c/issues/34#issuecomment-6685824152)
+[Action on34](https://github.com/diegoami/patched-borg-c/issues/34#issuecomment-6685824152)
 reconstructs first known danger and walk/flow/descent/teleport entry. A recorded
 Phase Door precedes the critical crowd; intentional walking into it is not
 assumed. No new crowd threshold or claimed rescue is implemented from one case.
@@ -110,7 +110,7 @@ valuation, exposure, escape and recovery rather than discuss only the final blow
 List competing mechanisms, candidate fit/costs, confidence and next evidence.
 Explicitly assess attempted walking retreat, especially with no Phase Door;
 a guaranteed-safe route is not required to consider the attempt.
-The [gallant family assessment](D0004-named-headless/overall-assessment.md) links
+The [gallant family assessment](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0004-named-headless/overall-assessment.md) links
 the theft-weight158 and room-retreat159 analysis candidates under investigation34.
 
 ## Owner replay queue
@@ -122,23 +122,23 @@ investigations. `./produce_death.py` collects fresh disposable recorded games
 within declared bounds; it cannot guarantee a natural death. See
 [queue/collector usage](../measurement/DEATH-QUEUE.md).
 
-D0006 owner review is on [177](https://github.com/diegoami/better-borg-c/issues/177):
+D0006 owner review is on [177](https://github.com/diegoami/patched-borg-c/issues/177):
 identification180, ammunition/melee readiness181, Recall/Home and two delayed
 DeepDescent jumps183, shared walking-retreat159 and heal-eligibility34.
-[Overall picture](D0006-collected/overall-assessment.md) distinguishes verified
+[Overall picture](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0006-collected/overall-assessment.md) distinguishes verified
 trajectory from untested rescues. HP mismatch178 is stale sidebar rendering
 during successful rest regeneration; original recording/state stays intact.
 
-D0007 owner review remains on [163](https://github.com/diegoami/better-borg-c/issues/163#issuecomment-6712916845):
-[overall picture](D0007-collected/overall-assessment.md) qualifies early room loot,
+D0007 owner review remains on [163](https://github.com/diegoami/patched-borg-c/issues/163#issuecomment-6712916845):
+[overall picture](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0007-collected/overall-assessment.md) qualifies early room loot,
 first Phase spell, actual stair-return attempts and the jelly/soldier finish.
-[193](https://github.com/diegoami/better-borg-c/issues/193) investigates native-ready
+[193](https://github.com/diegoami/patched-borg-c/issues/193) investigates native-ready
 Phase Door versus Borg admission; shared159 covers retreat/loot priority and34
 healing eligibility. Five known cures and2MP remain late; no safe rescue proved.
 
-D0008 owner review is on [163](https://github.com/diegoami/better-borg-c/issues/163#issuecomment-6714388294),
-with focused [212](https://github.com/diegoami/better-borg-c/issues/212) and an
-[overall assessment](D0008-collected/overall-assessment.md). Exact original and
+D0008 owner review is on [163](https://github.com/diegoami/patched-borg-c/issues/163#issuecomment-6714388294),
+with focused [212](https://github.com/diegoami/patched-borg-c/issues/212) and an
+[overall assessment](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0008-collected/overall-assessment.md). Exact original and
 stderr-only diagnostic replays establish repeated upstairs retreat/re-exposure,
 three CLW consumed, two Phase left and no melee. Qualified C cache transitions
 match the owner's linked [Rust report5](https://github.com/diegoami/borg-rs/issues/5)
@@ -146,9 +146,9 @@ while retaining separate actual lives. Canonical [source404](https://github.com/
 tracks unchecked emergency-flow cache reuse; source156 and shared159 remain
 separate guard/escape-intent actions. No fix or successful rescue is claimed.
 
-D0009 chat feedback is recorded on [163](https://github.com/diegoami/better-borg-c/issues/163#issuecomment-6717711058),
-with focused [235](https://github.com/diegoami/better-borg-c/issues/235) and
-[overall picture](D0009-collected/overall-assessment.md). Qualified original replay
+D0009 chat feedback is recorded on [163](https://github.com/diegoami/patched-borg-c/issues/163#issuecomment-6717711058),
+with focused [235](https://github.com/diegoami/patched-borg-c/issues/235) and
+[overall picture](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0009-collected/overall-assessment.md). Qualified original replay
 and native messages show full-pack pickup retries before food exhaustion, then
 unsuccessful D5/D6 escape cycling. Canonical [source419](https://github.com/diegoami/neo-angband-tracker/issues/419)
 tracks quiver-aware capacity; shared41/180/183/159 remain separate food,
@@ -156,15 +156,15 @@ identification,Recall and return investigations. Five unidentified edible
 mushrooms remain at death; no food/Recall spell exists. No correction/rescue
 claimed, and owner-review completion is not inferred from this feedback alone.
 
-D0010 owner feedback is recorded on [163](https://github.com/diegoami/better-borg-c/issues/163#issuecomment-6718075726):
-[overall picture](D0010-collected/overall-assessment.md) qualifies the normal-mode
+D0010 owner feedback is recorded on [163](https://github.com/diegoami/patched-borg-c/issues/163#issuecomment-6718075726):
+[overall picture](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0010-collected/overall-assessment.md) qualifies the normal-mode
 ranger's Phase, repeated desperate stair retreat and three kobold hits8/6/2.
-Usable bow/eleven arrows remained; [239](https://github.com/diegoami/better-borg-c/issues/239)
+Usable bow/eleven arrows remained; [239](https://github.com/diegoami/patched-borg-c/issues/239)
 examines legal archery/route admission without assuming a safe route or a bug.
 The owner's saved manual alternative is fully verified, alive7303/CL2/HP12;
 six confirmed arrow hits and a melee yeek finish killed both enemies. This is a
 save/load diagnostic, not an independent Borg life or a population benefit.
-[240](https://github.com/diegoami/better-borg-c/pull/240) supplies the qualified
+[240](https://github.com/diegoami/patched-borg-c/pull/240) supplies the qualified
 native fighting log and valid wide-window reader. Saving did not mark review done.
 
 ## Lessons for a redesign

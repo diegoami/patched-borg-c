@@ -16,7 +16,7 @@ issues and the PR bodies, is the implementer's account. Treat it as a set of cla
 | Runtime surface | `src/`: 5 files, +37/-17 — one file per carried unit |
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git bbc-review
+git clone https://github.com/diegoami/patched-borg-c.git bbc-review
 cd bbc-review
 git log --first-parent --oneline 4.2.6-impact-v13..cdfb6d477
 git log --oneline 4.2.6-impact-v13..cdfb6d477 -- src/
@@ -78,7 +78,7 @@ the two gaining lines from 0144 join the next re-point sweep.
 ## 4. Review prompt
 
 ```
-Review milestone 14 of diegoami/better-borg-c: the diff from tag 4.2.6-impact-v13 to head cdfb6d477.
+Review milestone 14 of diegoami/patched-borg-c: the diff from tag 4.2.6-impact-v13 to head cdfb6d477.
 Read docs/measurement/IMPACT-MILESTONE14.md and docs/review/MILESTONE14.md first. Treat every statement
 in them as a claim to verify, not as evidence. Check sections 2.1-2.7 of the review map. Reproduce what
 you can (at least two unit verifiers, the 0145 deskstair isolation, the 0141 matrix rejection,

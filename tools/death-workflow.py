@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import uuid
@@ -35,10 +36,22 @@ def artifacts():
     return primary_root() / 'artifacts/death-workflow'
 
 
+def registry_records(local):
+    """Read local staging and optionally the retained C cases in Borg Cemetery."""
+    pattern = 'D[0-9][0-9][0-9][0-9]-*/record.json'
+    records = {path.parent.name: path for path in local.glob(pattern)}
+    cemetery = os.environ.get('BORG_CEMETERY_HOME')
+    if cemetery:
+        for path in (Path(cemetery).expanduser() / 'deaths').glob(pattern):
+            if path.parent.name not in records and read(path).get('schema') == 'better-borg-c/death-record@1':
+                records[path.parent.name] = path
+    return [records[name] for name in sorted(records)]
+
+
 def recorded_cases():
     """Map each recording bundle directory to its death case id."""
     found = {}
-    for path in sorted((ROOT / 'docs/deaths').glob('D[0-9][0-9][0-9][0-9]-*/record.json')):
+    for path in registry_records(ROOT / 'docs/deaths'):
         record = read(path)
         recording = record.get('recording')
         if recording:
@@ -96,7 +109,7 @@ def reviews():
 
 def cases():
     result = []
-    for path in sorted((ROOT / 'docs/deaths').glob('D[0-9][0-9][0-9][0-9]-*/record.json')):
+    for path in registry_records(ROOT / 'docs/deaths'):
         record = read(path)
         assessment = read(path.with_name('assessment.json'))
         recording = record.get('recording')

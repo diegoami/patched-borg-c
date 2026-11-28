@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the release assets for one better-borg-c ref: a patch for an upstream
+"""Build the release assets for one patched-borg-c ref: a patch for an upstream
 checkout, a patched plain-Angband source package and a Linux x86_64 binary."""
 import argparse
 import gzip
@@ -103,7 +103,7 @@ def main():
     subprocess.run(['git', 'merge-base', '--is-ancestor', base, ref], cwd=ROOT, check=True)
     mtime = int(git('show', '-s', '--format=%ct', ref).strip())
     install = git('show', f'{ref}:docs/RELEASE-INSTALL.md')
-    notes = (f"better-borg-c {args.version}\n\nRelease commit: {ref}\n"
+    notes = (f"patched-borg-c {args.version}\n\nRelease commit: {ref}\n"
              f"Upstream base (angband/angband): {base}\n\n")
     args.out.mkdir(parents=True, exist_ok=True)
     log = args.out / 'build.log'
@@ -117,9 +117,9 @@ def main():
     diff = subprocess.run(['git', 'diff', '--binary', '--full-index', '--no-renames', base, ref, '--',
                            *GAME_PATHS], cwd=ROOT, check=True, capture_output=True).stdout
 
-    patch_dir = work / f'better-borg-c-{args.version}-patch'
+    patch_dir = work / f'patched-borg-c-{args.version}-patch'
     (patch_dir / 'provenance' / 'patches').mkdir(parents=True)
-    (patch_dir / f'better-borg-c-{args.version}.diff').write_bytes(diff)
+    (patch_dir / f'patched-borg-c-{args.version}.diff').write_bytes(diff)
     (patch_dir / 'apply.sh').write_text(APPLY.format(base=base, version=args.version))
     (patch_dir / 'apply.sh').chmod(0o755)
     (patch_dir / 'INSTALL.md').write_text(install)
@@ -135,7 +135,7 @@ def main():
     assets.append(args.out / f'{patch_dir.name}.tar.gz')
     deterministic_tar(patch_dir, assets[-1], mtime)
 
-    src_dir = work / f'better-borg-c-{args.version}-src'
+    src_dir = work / f'patched-borg-c-{args.version}-src'
     source_tree(base, ref, src_dir)
     (src_dir / 'BETTER-BORG-INSTALL.md').write_text(install)
     (src_dir / 'BETTER-BORG-RELEASE.txt').write_text(notes)
@@ -145,7 +145,7 @@ def main():
 
     if not args.skip_binary:
         build = work / 'build'
-        prefix = work / f'better-borg-c-{args.version}-linux-x86_64'
+        prefix = work / f'patched-borg-c-{args.version}-linux-x86_64'
         run(['cmake', '-S', src_dir, '-B', build, '-DCMAKE_BUILD_TYPE=Release', '-DSUPPORT_BORG=ON',
              '-DSUPPORT_X11_FRONTEND=ON', '-DSC_INSTALL=ON', f'-DCMAKE_INSTALL_PREFIX={prefix}'], work, log)
         run(['cmake', '--build', build, '--parallel', str(args.jobs)], work, log)
@@ -168,7 +168,7 @@ def main():
 
 
 APPLY = """#!/bin/sh
-# Apply better-borg-c {version} to an angband/angband checkout at {base}.
+# Apply patched-borg-c {version} to an angband/angband checkout at {base}.
 # Usage: apply.sh [--force] [checkout-dir]
 #
 # The patch carries only this project's changes on top of {base}. Fixes that
@@ -198,9 +198,9 @@ if [ "$head" != "{base}" ]; then
         exit 1
     fi
 fi
-git apply --check "$here/better-borg-c-{version}.diff"
-git apply "$here/better-borg-c-{version}.diff"
-echo "applied better-borg-c {version}; build as described in INSTALL.md"
+git apply --check "$here/patched-borg-c-{version}.diff"
+git apply "$here/patched-borg-c-{version}.diff"
+echo "applied patched-borg-c {version}; build as described in INSTALL.md"
 """
 
 PLAY = """#!/bin/sh
@@ -216,7 +216,7 @@ PROVENANCE = """# Carried units
 The cumulative diff is authoritative. It equals the active carried patches
 listed below, applied in order to the upstream base, plus later changes that
 are not separate patch files: the munchkin-start-by-class default
-(better-borg-c PR #302, `borg_munchkin_by_class` in borg.txt), the crash
+(patched-borg-c PR #302, `borg_munchkin_by_class` in borg.txt), the crash
 correction to 0099 (PR #398) and the local improvement units recorded in
 `patches/improvements.json` of the release commit. Carries that official
 Angband has since incorporated are retired and are not listed. The individual

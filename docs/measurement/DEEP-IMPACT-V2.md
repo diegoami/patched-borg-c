@@ -43,13 +43,13 @@ can coexist with shallower maximum depth; there is no single proven fitness win.
 ## Deaths, replay and diagnoses
 
 The five-carry seed11 death has exactly the full trace/start save/final RNG of
-[D0001](../deaths/D0001-stegocentipede/report.md), now appended as a versioned
+[D0001](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0001-stegocentipede/report.md), now appended as a versioned
 reference. The original D0001 source337e50eb is immutable. The fixed seed11 full
 repeat survives400000 with byte-identical trace/start save; that replay is a
 control, not another independent survivor. No assertion that healing rescued
 the same stegocentipede encounter is justified.
 
-[D0002](../deaths/D0002-gallant/report.md) records the seed29 gallant death at
+[D0002](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0002-gallant/report.md) records the seed29 gallant death at
 20445, both versions and pristine reference, exact binary/build identities,
 native logs/inventory/maps, assessment and issue34 actions. The unchanged fixed
 repeat matches the entire trace/start save/terminal RNG. Four original-start

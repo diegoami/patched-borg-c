@@ -57,4 +57,4 @@ if __name__ == '__main__':
     args = p.parse_args()
     summary, text = aggregate(args.root)
     (args.root / 'index.json').write_text(json.dumps(summary, indent=2, sort_keys=True) + '\n')
-    (args.root / 'README.md').write_text(text)
+    (args.root / ('local-index.md' if args.root.resolve() == ROOT / 'docs/deaths' else 'README.md')).write_text(text)

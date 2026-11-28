@@ -5,7 +5,7 @@
 - Current checked upstream master at bootstrap: the same commit.
 - Source reports/proposals: https://github.com/diegoami/neo-angband-tracker
 - Source C reference: `c-borg-reference`, not that fork's Neo `master`.
-- Consumer checkpoint: https://github.com/diegoami/better-borg-c/issues/1
+- Consumer checkpoint: https://github.com/diegoami/patched-borg-c/issues/1
 
 The bootstrap preserves Angband ancestry and all runtime source/data. Its
 changes are session documentation, build-verification tooling and contained CI.

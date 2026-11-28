@@ -6,7 +6,7 @@
       "issue": 324,
       "title": "Do not retreat from a lone adjacent monster that one blow would kill",
       "date": "2026-11-09",
-      "contract": "https://github.com/diegoami/better-borg-c/issues/324#issuecomment-6749373608",
+      "contract": "https://github.com/diegoami/patched-borg-c/issues/324#issuecomment-6749373608",
       "files": [
         "src/borg/borg-caution.c",
         "src/borg/borg-fight-attack.c",
@@ -30,7 +30,7 @@
       "issue": 408,
       "title": "Let borg_caution heal while fleeing at survivable danger",
       "date": "2026-11-10",
-      "contract": "https://github.com/diegoami/better-borg-c/issues/408#issuecomment-6756334861",
+      "contract": "https://github.com/diegoami/patched-borg-c/issues/408#issuecomment-6756334861",
       "files": [
         "src/borg/borg-caution.c",
         "tools/fleeing-heal-scenario.c",

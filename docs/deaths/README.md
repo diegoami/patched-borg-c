@@ -8,6 +8,7 @@ preserves the original aggregate, source revisions and discussion links.
 The C launchers stage local death exports under this path for compatibility.
 Submit curated evidence to Borg Cemetery through its
 [registration workflow](https://github.com/diegoami/borg-cemetery/blob/main/docs/native-death-tools.md).
-Case IDs from local C tooling are legacy labels. Cemetery uses canonical IDs
+Set `BORG_CEMETERY_HOME` to your Cemetery checkout to include the migrated
+C cases in the legacy replay queue. Case IDs from local C tooling are legacy labels. Cemetery uses canonical IDs
 derived from the evidence. [Feedback](FEEDBACK.md) explains investigation
 and reporting responsibilities.

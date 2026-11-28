@@ -134,6 +134,16 @@ the references for old measurements and death records. The per-mode effect
 (unrestricted, Lunal-only, normal-only) of the merged hunks is not measured:
 on their fixtures the product behaves exactly as it did with the carries.
 
+## Import of official master c14fa18b0 (2026-11-28)
+
+Imported 17 commits after `574b618c3` in the integration tracked by
+[consumer #553](https://github.com/diegoami/patched-borg-c/issues/553).
+The import retires `0100` and `0123` after testing their upstream
+replacements. The upstream emergency ring fix also gets a local prompt
+guard (`0146`) so an open ring slot leaves no stray keys in the queue.
+See [the import verification](docs/measurement/IMPORT-C14FA18.md) for
+the native gate, ring layouts and carry replacement evidence.
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

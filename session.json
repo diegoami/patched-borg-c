@@ -27,8 +27,8 @@
   "upstreams": {
     "angband": "angband/angband",
     "source-tracker": "diegoami/neo-angband-tracker",
-    "imported_head": "574b618c3bfec595f3503a58f8e488b1c4ae3a46",
-    "last_checked_note": "Imported on claude/gifted-cori-5o6h5i (merge of angband/master 42cd156ac..574b618c3, 10 commits: 3 Borg, 7 non-Borg). One conflict in borg_notice_equipment() resolved to the upstream form (largest slay multiplier instead of OR); carries 0017 (CBUG-0239), 0092 (HEALCHANCE-364) and 0144 (TPORTCHECK-593) retired after unchanged fixtures failed before and passed after, with carry and upstream logs byte-identical (tools/verify-retire-574b618.py). Previous import 42cd156ac retired 0001/0002. Per-mode (unrestricted/Lunal/normal) effect of the merge is not measured."
+    "imported_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
+    "last_checked_note": "Imported official c14fa18b0 in consumer #553 (17 commits, three Borg). Retired 0100 and 0123 after fixture checks. Active 0146 guards the upstream backup ring selection key when one slot is empty. See docs/measurement/IMPORT-C14FA18.md."
   },
   "verification": "python3 tools/verify-native.py",
   "automatic_deployment": false,
@@ -51,10 +51,10 @@
     "branch": "master",
     "remote": "angband (push disabled)",
     "cadence": "Each active integration cycle and before importing/delivering game changes",
-    "last_checked_date": "2026-11-19",
-    "last_checked_head": "574b618c3bfec595f3503a58f8e488b1c4ae3a46",
+    "last_checked_date": "2026-11-28",
+    "last_checked_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
     "historical_records": "Immutable original source/build/binary/data identities",
-    "last_checked_note": "Fetched through the push-disabled angband remote: 10 commits past the imported 42cd156ac, three of them Borg commits (borg-escape.c 95387b06f, borg-caution.c b5747369b, borg-trait.c 007bea95c), the upstream versions of carries 0144, 0092 and 0017. Imported in the same cycle; see upstreams.last_checked_note and UPSTREAM.md."
+    "last_checked_note": "Fetched official master c14fa18b0 through the push-disabled angband remote. Imported under #553 with native validation, fixture retirement and the backup-ring prompt adaptation."
   },
   "rust_stage2": "Canonical tracker -> verified C consumer -> separately owned borg-rs parity target or individual Rust fix carries; pristine parity baseline retained; not integrated here yet",
   "death_records": {

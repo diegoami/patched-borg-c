@@ -57,6 +57,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # environment; fail= modes expected not to pass (with reason);
 # rows_free= modes exempt from the baseline-row comparison;
 # rows_must= extra required OUTCOME pairs for a mode;
+# rows_override= declared changes to an otherwise identical baseline row;
 # baseline_log= callable giving the baseline log name for a mode.
 GROUPS = [
     # --- the 0049-era matrix (carries 1-48) ---
@@ -372,7 +373,11 @@ GROUPS = [
     # before phase is the documented flip in tools/verify-rebirthkey52.py.
     ('rebirthkey-52', 'docs/audit/c-reports/rebirthkey-52', 'RK52',
      ('race8', 'class8', 'race7', 'dwarfpriest', 'humanwarrior'),
-     {'baseline_log': lambda mode: f'after-{mode}.log'}),
+     {'baseline_log': lambda mode: f'after-{mode}.log',
+      # Official 894e9741 asks the birth UI for a random name with one key.
+      'rows_override': {
+          'race8': {'keys': 13}, 'class8': {'keys': 13}, 'race7': {'keys': 13},
+          'dwarfpriest': {'keys': 14}, 'humanwarrior': {'keys': 14}}}),
     # Source69 (dangerfull-69): after-baselines from the product run; both phases pass with identical outcomes
     # (tools/verify-dangerfull69.py).
     ('dangerfull-69', 'docs/audit/c-reports/dangerfull-69', 'DF69',
@@ -601,9 +606,10 @@ def run_group(name, tag, modes, dest, objects, opts, build):
             case['baseline_log_sha256'] = hashlib.sha256(previous.encode()).hexdigest()
             case['byte_identical'] = text == previous
             if prow is not None and rows is not None and mode not in opts.get('rows_free', ()):
-                if rows != prow:
+                expected = dict(prow, **opts.get('rows_override', {}).get(mode, {}))
+                if rows != expected:
                     case['ok'] = False
-                    case['row_mismatch'] = {'baseline': prow, 'got': rows}
+                    case['row_mismatch'] = {'baseline': prow, 'expected': expected, 'got': rows}
         cases[mode] = case
         print(f'  {name}/{mode}: {"OK" if case["ok"] else "MISMATCH"} '
               f'passed={passed} rows={rows}', flush=True)

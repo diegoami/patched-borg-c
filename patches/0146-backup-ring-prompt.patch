@@ -1,0 +1,28 @@
+From 293cb7ebcdc68c357d984d3e27da38bd40725a7d Mon Sep 17 00:00:00 2001
+From: Diego Amicabile <diego.amicabile@soprasteria.com>
+Date: Sat, 28 Nov 2026 23:31:57 +0100
+Subject: [PATCH] Queue the backup ring choice only when both slots are full
+
+---
+ src/borg/borg-item-wear.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/borg/borg-item-wear.c b/src/borg/borg-item-wear.c
+index bcb9716ce..d00254a2a 100644
+--- a/src/borg/borg-item-wear.c
++++ b/src/borg/borg-item-wear.c
+@@ -716,8 +716,9 @@ bool borg_backup_swap(int p)
+         borg_keypress('w');
+         borg_keypress(all_letters_nohjkl[swap]);
+ 
+-        /* for rings make sure you pick left (loose) ring */
+-        if (borg_items[swap].tval == TV_RING)
++        /* The game asks which ring to replace only when both slots are full. */
++        if (borg_items[swap].tval == TV_RING && borg_items[INVEN_LEFT].iqty
++            && borg_items[INVEN_RIGHT].iqty)
+             borg_keypress(all_letters_nohjkl[INVEN_LEFT - INVEN_WIELD]);
+ 
+         /* Did something */
+-- 
+2.53.0
+

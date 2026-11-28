@@ -716,8 +716,9 @@ bool borg_backup_swap(int p)
         borg_keypress('w');
         borg_keypress(all_letters_nohjkl[swap]);
 
-        /* for rings make sure you pick left (loose) ring */
-        if (borg_items[swap].tval == TV_RING)
+        /* The game asks which ring to replace only when both slots are full. */
+        if (borg_items[swap].tval == TV_RING && borg_items[INVEN_LEFT].iqty
+            && borg_items[INVEN_RIGHT].iqty)
             borg_keypress(all_letters_nohjkl[INVEN_LEFT - INVEN_WIELD]);
 
         /* Did something */

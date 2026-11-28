@@ -77,7 +77,8 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release -DSUPPORT_BORG=ON \
       -DCMAKE_INSTALL_PREFIX="$HOME/games/patched-borg-c"
 cmake --build build --parallel
 cmake --install build
-"$HOME/games/patched-borg-c/angband" -mx11     # user files go to ~/.angband/Angband/
+cd "$HOME/games/patched-borg-c"
+./angband -mx11     # user files go to ~/.angband/Angband/
 ```
 
 - For a terminal game, add `-DSUPPORT_GCU_FRONTEND=ON` and run with `-mgcu`.

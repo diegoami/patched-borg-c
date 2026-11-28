@@ -47,8 +47,9 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSUPPORT_BORG=ON \
   -DCMAKE_INSTALL_PREFIX="$HOME/games/patched-borg-c"
 cmake --build build --parallel
 cmake --install build
-mkdir -p "$HOME/games/patched-borg-c/user"
-"$HOME/games/patched-borg-c/angband" -duser="$HOME/games/patched-borg-c/user" -mx11
+cd "$HOME/games/patched-borg-c"
+mkdir -p user
+./angband -duser="$PWD/user" -mx11
 ```
 
 The final command keeps Borg settings and saves in a dedicated user directory.

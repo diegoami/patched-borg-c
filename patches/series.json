@@ -2722,6 +2722,25 @@
       "verification": "docs/measurement/KILLPOWER-662.md",
       "credit": "Diego Amicabile (native fix and verification); backwardsEric (health-bar rounding review)",
       "verification_status": "Source patch ID matches exactly. Fifteen saved cases verified across the original profile and four explicit configurations, including before/after ranged decision and live crossing. Three full-health controls identical per profile. Native 966/966 + 5/5; 371 matrix logs identical to the pre-carry product. Exact-zero HP damage cap is separate."
+    },
+    {
+      "id": "ZEROHP-681",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/558",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/662",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/681",
+      "source_head": "446ddac23aeea1d9b5214078a1dfa5f32ad9763a",
+      "source_commits": [
+        "446ddac23aeea1d9b5214078a1dfa5f32ad9763a"
+      ],
+      "applied_commits": [
+        "ab2d16952a56052b5017a2b487610ca56c72b527"
+      ],
+      "patch": "patches/0148-zero-hp-attack-score.patch",
+      "patch_active": true,
+      "evidence_ref": "21619e821736cf7516dba19c88953ebde37145d8",
+      "verification": "docs/measurement/ZERO-HP-ATTACK.md",
+      "credit": "Diego Amicabile (native fix and evidence)",
+      "verification_status": "Verified source patch ID and 150 observations on identical saved inputs across five profiles; 50 identical controls. Native 966/966 + 5/5. Whole-run mode effect not measured."
     }
   ],
   "upstream_import": {

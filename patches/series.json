@@ -1532,11 +1532,12 @@
         "69e020d3b5a4be33f9f8f23a417b7466b547fa84"
       ],
       "patch": "patches/0081-light-west-radius-edge.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "8e9e1da6a5729a619e908e8aa351e25f8a8aa90d",
       "verification": "docs/measurement/LIGHTWEST-40.md",
       "credit": "Diego Amicabile (native proposal/evidence)",
-      "verification_status": "verified stepwise on the unchanged source fixture; native gate on the tip; carried/open+patch-active after merge"
+      "verification_status": "verified stepwise on the unchanged source fixture; native gate on the tip; carried/open+patch-active after merge; locally superseded by 0150: the verified distance-based radius-two map covers both west and east symmetrically",
+      "superseded_by": "0150 LIGHTMAP-644 (local geometry replacement)"
     },
     {
       "id": "MODCREDIT-70",
@@ -2759,6 +2760,25 @@
       "verification": "docs/measurement/KILLSLOT-656.md",
       "credit": "Diego Amicabile (native fix and evidence)",
       "verification_status": "Exact source patch ID. Both endpoint defects reproduced before and pass after with exact source rows in five profiles; five byte-identical ordinary-allocation control logs. Native 966/966 + 5/5. Whole-run mode effect not measured."
+    },
+    {
+      "id": "LIGHTMAP-644",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/561",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/644",
+      "source_head": "d8d31359ec2ef9c73c9d9aa4b92579dc73a3b5fb",
+      "source_commits": [
+        "d8d31359ec2ef9c73c9d9aa4b92579dc73a3b5fb"
+      ],
+      "applied_commits": [
+        "b571bc0288378278890c669b2e47aefbcd5ee973",
+        "046d18d5450a657659b0f811c63dfa13fcd4feb2"
+      ],
+      "patch": "patches/0150-engine-shaped-light-map.patch",
+      "patch_active": true,
+      "evidence_ref": "1329a565785b0335ffb5356f1e2e4ec605c1ae3d",
+      "verification": "docs/measurement/LIGHTMAP-644.md",
+      "credit": "Diego Amicabile (source fix and evidence)",
+      "verification_status": "Distance-based source #660 chosen over radius-only official #6872 after measured geometry comparison; bounded by engine sight and list capacity. All 70 saved observations, seven geometry checks, 966/966 + 5/5 native and 371 matrix cases passed. Four expected lighting-only log deltas. No population comparison."
     }
   ],
   "upstream_import": {

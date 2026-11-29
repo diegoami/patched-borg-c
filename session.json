@@ -272,5 +272,18 @@
     },
     "review_verdict": "approve with corrections (independent Claude agent from a fresh clone at the owner's request, posted on #547 2026-11-19; reproduced 2.1-2.7). Findings: M15-F1 medium (retirement verifier matched the PR 546 merge by message and aborted outside the PR branch), M15-F2 medium (apply.sh only warned on an older official base, silently omitting upstream-retired fixes), M15-F3 info (annotated tag; fixed by PR 549), M15-F4 info (8 first-parent commits, not 7), F5-F7 no issue. Corrections applied in the milestone-15 corrections PR; F2 reaches releases after v15."
   },
-  "release_process": "Owner decision 2026-11-19: GitHub Releases are published by the manual workflow .github/workflows/release.yml (workflow_dispatch with an existing tag; builds with the tag's own make-release.py, checks the patch on its base, the source asset gate and a binary start under Xvfb, then gh release create with docs/releases/<tag>.md plus generated build facts; never overwrites an existing release). Tags are pushed by the owner."
+  "release_process": "Owner decision 2026-11-19: GitHub Releases are published by the manual workflow .github/workflows/release.yml (workflow_dispatch with an existing tag; builds with the tag's own make-release.py, checks the patch on its base, the source asset gate and a binary start under Xvfb, then gh release create with docs/releases/<tag>.md plus generated build facts; never overwrites an existing release). Tags are pushed by the owner.",
+  "impact_milestone_v16": "https://github.com/diegoami/patched-borg-c/milestone/13",
+  "external_review_package_v16": "https://github.com/diegoami/patched-borg-c/issues/563",
+  "milestone16_state": {
+    "base_tag": "4.2.6-impact-v15",
+    "runtime_snapshot": "83e3827614c5812889e7fd79e1154f64352c7452",
+    "official_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
+    "package": "docs/measurement/IMPACT-MILESTONE16.md",
+    "review_map": "docs/review/MILESTONE16.md",
+    "matrix": "121 groups / 371 cases, zero failures; 362 logs byte-identical to v15, 5 declared reincarnation rows and 4 lighting-only log changes",
+    "matrix_summary": "docs/measurement/impact-v16/regression-summary.json",
+    "ledger": "147 entries, 139 active; 0146–0150 added, 0100 and 0123 retired, 0081 locally superseded",
+    "review_state": "Pending owner-selected independent review on issue #563"
+  }
 }

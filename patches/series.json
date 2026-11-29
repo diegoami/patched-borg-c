@@ -2741,6 +2741,24 @@
       "verification": "docs/measurement/ZERO-HP-ATTACK.md",
       "credit": "Diego Amicabile (native fix and evidence)",
       "verification_status": "Verified source patch ID and 150 observations on identical saved inputs across five profiles; 50 identical controls. Native 966/966 + 5/5. Whole-run mode effect not measured."
+    },
+    {
+      "id": "KILLSLOT-656",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/557",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/656",
+      "source_head": "2939fb2d914cc31595a568fd52f9236982676081",
+      "source_commits": [
+        "2939fb2d914cc31595a568fd52f9236982676081"
+      ],
+      "applied_commits": [
+        "8d5acc5e76a253f513870ac5a803613c30ad4411"
+      ],
+      "patch": "patches/0149-kill-table-active-slots.patch",
+      "patch_active": true,
+      "evidence_ref": "3df85bececaefe83026c5d4d914867386566c275",
+      "verification": "docs/measurement/KILLSLOT-656.md",
+      "credit": "Diego Amicabile (native fix and evidence)",
+      "verification_status": "Exact source patch ID. Both endpoint defects reproduced before and pass after with exact source rows in five profiles; five byte-identical ordinary-allocation control logs. Native 966/966 + 5/5. Whole-run mode effect not measured."
     }
   ],
   "upstream_import": {

@@ -1,0 +1,45 @@
+From 8d5acc5e76a253f513870ac5a803613c30ad4411 Mon Sep 17 00:00:00 2001
+From: diegoami <diegoami@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 07:52:05 +0100
+Subject: [PATCH] borg: keep the full-table steal inside the active slot range
+ (#656)
+
+When the monster table is full (borg_kills_nxt == 255, active slots
+1..254), borg_new_kill() stole a victim with randint1(borg_kills_nxt
+- 1) + 1, which yields 2..255.  Slot 255 is allocated storage but
+outside the active range: the tracking scans run i < borg_kills_nxt,
+so a monster placed there is never refreshed or forgotten - a stale
+record the map can reference forever - and because the deletion of
+the still-empty slot returns before decrementing, the active count
+overstates by one.  The same off-by-one made slot 1 unreachable as a
+victim.
+
+Steal with randint0(borg_kills_nxt - 1) + 1: exactly the active range
+1..254.
+
+(cherry picked from commit 2939fb2d914cc31595a568fd52f9236982676081)
+---
+ src/borg/borg-flow-kill.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index 561ff0787..3ac54c290 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -734,8 +734,11 @@ static int borg_new_kill(unsigned int r_idx, int y, int x)
+         /* Note */
+         borg_note("# Too many monsters");
+ 
+-        /* Pick a random monster */
+-        n = randint1(borg_kills_nxt - 1) + 1;
++        /* Pick a random victim among the active slots 1..borg_kills_nxt-1.
++         * Slot 255 is allocated storage but outside the active range: the
++         * tracking scans stop before it, so a record placed there is
++         * never refreshed or forgotten (#656). */
++        n = randint0(borg_kills_nxt - 1) + 1;
+ 
+         /* Kill it */
+         borg_delete_kill(n);
+-- 
+2.53.0
+

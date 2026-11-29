@@ -67,7 +67,7 @@ def product_expectation(profile, mode, phase, original):
         # both builds. Verify the changed estimate even on this route.
         full = mode == "live-cross-full"
         hp_zero = mode == "live-cross-hp0"
-        power = 13 if full else int(phase == "fix" and not hp_zero)
+        power = 13 if full else int(phase != "base" and not hp_zero)
         game_hp = 13 if full else int(not hp_zero)
         max_hp = 9 if hp_zero else 13
         commands, hp = (14, 1) if full else (9, 10)
@@ -88,6 +88,8 @@ def main():
     parser.add_argument("--scenarios", type=Path, required=True)
     parser.add_argument("--source-tracker", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--zero-cap", action="store_true",
+                        help="compare the health-bar carry with the zero-HP scoring follow-up")
     args = parser.parse_args()
     before, after, out = args.before_build.resolve(), args.after_build.resolve(), args.output.resolve()
     out.mkdir(parents=True)
@@ -102,7 +104,7 @@ def main():
     generator_dir.mkdir()
     generator = mount_build(before, "savegen", out / "savegen.c", generator_dir)
     generated = make_profile(out / "generated", config)
-    builds = {"base": before, "fix": after}
+    builds = {"fix": before, "zero": after} if args.zero_cap else {"base": before, "fix": after}
     binaries = {}
     for label, build in builds.items():
         dest = out / label
@@ -153,7 +155,7 @@ def main():
                 print(f"{profile}/{label}/{mode}: {'OK' if ok else 'MISMATCH'}", flush=True)
         for first, second, mode in manifest["identical_logs"]:
             if first in builds and second in builds and texts[first, mode] != texts[second, mode]:
-                failures.append(f"{profile}/{mode}: full-health control differs")
+                failures.append(f"{profile}/{mode}: fixture control differs")
     if failures:
         raise ValueError("\n".join(failures))
 

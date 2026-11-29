@@ -31,7 +31,9 @@ against the existing Borg convention.
 The comparison relinked the two candidate lighting modules into the
 same gated product core at `41eef0bfe`. The source commits were
 `7e0aa79c4` and `d8d31359e`. Both fixed the torch monster-retention
-probes. Carry `0150` adopts #660 because it also fixes the engine
+probes. Their three live replay traces also match across all five
+profiles, so the geometry checks distinguish the candidates.
+Carry `0150` adopts #660 because it also fixes the engine
 geometry at stronger lights, walls and map edges. The consumer limits
 the scan to engine sight range and the list capacity. Its seventh
 geometry fixture confirms that bound for an explicitly staged high

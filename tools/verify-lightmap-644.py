@@ -38,9 +38,9 @@ def unchanged_live(profile, case):
 def expected_patterns(profile, phase, case, original):
     if unchanged_live(profile, case):
         return 1, (r"^STATE live .* died=0 killer=- ", r"^OUTCOME died=0 left=1$")
-    if case == "lure" and phase == "base":
+    if case == "lure" and phase == "base" and profile in ("source", "unrestricted", "munchkin"):
         patterns = tuple(
-            pattern.replace("Flowing toward up-stairs", "Flowing toward (?:up-)?stairs")
+            pattern.replace("Flowing toward up-stairs", "Flowing toward stairs")
             for pattern in original["matches"]
         )
         return original["passed"], patterns

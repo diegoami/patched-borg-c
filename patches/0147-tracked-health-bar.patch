@@ -1,0 +1,152 @@
+From 58704866342815dee7231f14176a06c605860843 Mon Sep 17 00:00:00 2001
+From: diegoami <diegoami@users.noreply.github.com>
+Date: Thu, 26 Nov 2026 15:12:30 +0100
+Subject: [PATCH 1/2] Borg: score a living monster's tracked power from its
+ true hit points
+
+Both monster-tracking paths estimated the monster's hit points by
+routing the known (cheated) true hp through a rounded percentage and
+back: pct = 100 * hp / maxhp, then power = maxhp * pct / 100.  The
+double rounding loses small remainders twice, so a floating eye at 1 of
+12 hit points was scored as 9% and then 0 hp worth of health.  Attack
+damage against ordinary monsters is capped at twice the tracked power,
+so the borg read the nearly dead monster as having nothing worth
+attacking and walked closer instead of finishing it.  The game only
+kills a monster below 0 hp.  Estimate from the true hit points
+directly, keeping the injury percentage as it was.
+
+(cherry picked from commit f87b535af3f35649704641dee887a0f161bb34b7)
+---
+ src/borg/borg-flow-kill.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index 3cd1564e7..8acd63b78 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -145,8 +145,12 @@ static void borg_update_kill_new(int i)
+         pct = 100;
+     }
+ 
+-    /* Compute estimated HP based on number of * in monster health bar */
+-    kill->power  = (m_ptr->maxhp * pct) / 100;
++    /* Compute estimated HP.  The monster's true hit points were cheated
++     * above, so estimate from them directly: routing them through the
++     * rounded percentage loses remainders twice and can score a living
++     * monster at 0 hp (1 of 12 hit points became 9% and then 0).  The
++     * game only kills a monster below 0 hp. */
++    kill->power  = m_ptr->hp;
+     kill->injury = 100 - pct;
+ 
+     /* Extract the Level*/
+@@ -278,8 +282,12 @@ static void borg_update_kill_old(int i)
+         pct = 100;
+     }
+ 
+-    /* Compute estimated HP based on number of * in monster health bar */
+-    kill->power  = (m_ptr->maxhp * pct) / 100;
++    /* Compute estimated HP.  The monster's true hit points were cheated
++     * above, so estimate from them directly: routing them through the
++     * rounded percentage loses remainders twice and can score a living
++     * monster at 0 hp (1 of 12 hit points became 9% and then 0).  The
++     * game only kills a monster below 0 hp. */
++    kill->power  = m_ptr->hp;
+     kill->injury = 100 - pct;
+ 
+     /* Is it sleeping */
+-- 
+2.53.0
+
+
+From 8f4ea49e8bc783f41a8b859b893afd1437036946 Mon Sep 17 00:00:00 2001
+From: Diego Amicabile <diego.amicabile@soprasteria.com>
+Date: Fri, 27 Nov 2026 22:57:27 +0100
+Subject: [PATCH 2/2] borg: estimate monster health from the health bar
+
+Following review: estimate from what a player can see rather than the
+true hit points.  Compute the percentage in one helper for both
+tracking paths, rounded the way the game draws the health bar
+(ui-display.c).  The estimate is then never below the true hit points,
+so a floating eye at 1 of 14 hit points is tracked at 1, not 0.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit d13398c3f32e3253993c70b15bf5eb30c1a36dd1)
+---
+ src/borg/borg-flow-kill.c | 47 +++++++++++++++++----------------------
+ 1 file changed, 21 insertions(+), 26 deletions(-)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index 8acd63b78..561ff0787 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -103,6 +103,21 @@ const char *borg_race_name(int r_idx)
+     return r_info[r_idx].name;
+ }
+ 
++/*
++ * Estimate a monster's percentage of hit points from its health bar,
++ * rounded the way the game draws the bar (ui-display.c).
++ */
++static int borg_estimate_percentage_of_hp(const struct monster *m_ptr)
++{
++    int pct;
++
++    if (!m_ptr->maxhp)
++        return 100;
++
++    pct = 100L * m_ptr->hp / MAX(m_ptr->maxhp, 1);
++    return (pct < 10) ? 10 : (pct < 90) ? (pct / 10 + 1) * 10 : 100;
++}
++
+ /*
+  * Update a "new" monster
+  */
+@@ -138,19 +153,9 @@ static void borg_update_kill_new(int i)
+      * Kill->power is used a lot in borg_danger,
+      * for calculating damage from breath attacks.
+      */
+-    if (m_ptr->maxhp) {
+-        /* Cheat the "percent" of health */
+-        pct = 100L * m_ptr->hp / ((m_ptr->maxhp > 1) ? m_ptr->maxhp : 1);
+-    } else {
+-        pct = 100;
+-    }
+-
+-    /* Compute estimated HP.  The monster's true hit points were cheated
+-     * above, so estimate from them directly: routing them through the
+-     * rounded percentage loses remainders twice and can score a living
+-     * monster at 0 hp (1 of 12 hit points became 9% and then 0).  The
+-     * game only kills a monster below 0 hp. */
+-    kill->power  = m_ptr->hp;
++    /* Compute estimated HP based on number of * in monster health bar */
++    pct          = borg_estimate_percentage_of_hp(m_ptr);
++    kill->power  = (m_ptr->maxhp * pct) / 100;
+     kill->injury = 100 - pct;
+ 
+     /* Extract the Level*/
+@@ -275,19 +280,9 @@ static void borg_update_kill_old(int i)
+      * for calculating damage from breath attacks.
+      */
+ 
+-    if (m_ptr->maxhp) {
+-        /* Cheat the "percent" of health */
+-        pct = 100L * m_ptr->hp / ((m_ptr->maxhp > 1) ? m_ptr->maxhp : 1);
+-    } else {
+-        pct = 100;
+-    }
+-
+-    /* Compute estimated HP.  The monster's true hit points were cheated
+-     * above, so estimate from them directly: routing them through the
+-     * rounded percentage loses remainders twice and can score a living
+-     * monster at 0 hp (1 of 12 hit points became 9% and then 0).  The
+-     * game only kills a monster below 0 hp. */
+-    kill->power  = m_ptr->hp;
++    /* Compute estimated HP based on number of * in monster health bar */
++    pct          = borg_estimate_percentage_of_hp(m_ptr);
++    kill->power  = (m_ptr->maxhp * pct) / 100;
+     kill->injury = 100 - pct;
+ 
+     /* Is it sleeping */
+-- 
+2.53.0
+

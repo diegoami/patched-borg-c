@@ -2702,6 +2702,26 @@
       "verification": "docs/measurement/IMPORT-C14FA18.md",
       "credit": "Adam Goodman (official backup-ring fix); Diego Amicabile (consumer prompt adaptation and evidence)",
       "verification_status": "Verified official import with local prompt guard. All 12 cases pass across unrestricted, munchkin-only, Lunal-only and normal-only. The pre-import two-ring case and unguarded open-slot cases fail as expected; complementary controls pass. Whole-run effect not measured."
+    },
+    {
+      "id": "KILLPOWER-662",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/555",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/662",
+      "source_head": "d13398c3f32e3253993c70b15bf5eb30c1a36dd1",
+      "source_commits": [
+        "f87b535af",
+        "d13398c3f32e3253993c70b15bf5eb30c1a36dd1"
+      ],
+      "applied_commits": [
+        "587048663",
+        "8f4ea49e8bc783f41a8b859b893afd1437036946"
+      ],
+      "patch": "patches/0147-tracked-health-bar.patch",
+      "patch_active": true,
+      "evidence_ref": "fe87334e117cfc744fa30e378b9a41abca902089",
+      "verification": "docs/measurement/KILLPOWER-662.md",
+      "credit": "Diego Amicabile (native fix and verification); backwardsEric (health-bar rounding review)",
+      "verification_status": "Source patch ID matches exactly. Fifteen saved cases verified across the original profile and four explicit configurations, including before/after ranged decision and live crossing. Three full-health controls identical per profile. Native 966/966 + 5/5; 371 matrix logs identical to the pre-carry product. Exact-zero HP damage cap is separate."
     }
   ],
   "upstream_import": {

@@ -1,0 +1,301 @@
+From b571bc0288378278890c669b2e47aefbcd5ee973 Mon Sep 17 00:00:00 2001
+From: Diego Amicabile <diego.amicabile@soprasteria.com>
+Date: Thu, 26 Nov 2026 04:09:46 +0100
+Subject: [PATCH 1/2] Borg: light one grid less than the light's strength in
+ the light map
+
+borg_update_light() uses the light's strength (BI_LIGHT) as the radius of
+the borg's light map; the engine lights one grid less, since
+calc_lighting() builds radius = ABS(light) - 1 and add_light() lights
+every grid with distance() no greater than that radius through line of
+sight.  With a torch the borg believes the ring two grids out is lit; a
+monster standing there is "expected to be visible", is not, and
+borg_follow_kill() deletes its record as one that did not really move, so
+the borg forgets a monster waiting just outside its light.  The old
+radius-2 and radius-3 shapes are not the engine's either: they light
+(2,2), which is distance() 3, and skip (2,1).
+
+The correction collects the lit grids the way the engine does: radius is
+BI_LIGHT - 1, never below zero, a Necromancer standing in unlight keeps
+the radius the borg always used for that case (a Necromancer at
+cur_light <= 1 sees by the unlight), and every grid with distance() no
+greater than the radius and borg_los() from the player is marked
+BORG_LIGHT.  borg_check_light_only()'s branch selection shifts with it
+(== 1 and > 1 become <= 2 and > 2), keeping the 5x5 scan for lanterns and
+stronger lights.  borg_light_beam()'s BI_LIGHT + 1 look-ahead is left
+alone: it reads no light map and no measured consequence is attached to
+it.
+
+Measured natively (native-c/lightmap-644): a Warrior with a wooden torch
+in a dark dead-end corridor, a soldier ant two grids east on the last
+floor, awake, invisible to the player: the original marks the ant's grid
+BORG_LIGHT, judges the record viewable, and deletes it in the
+missing-monster pass; with the correction the grid is dark and the
+record is kept.  The adjacent control, an ant one grid east that the
+player sees, is byte-identical.  Investigates
+diegoami/neo-angband-tracker#644.
+
+(cherry picked from commit d8d31359ec2ef9c73c9d9aa4b92579dc73a3b5fb)
+---
+ src/borg/borg-cave-light.c | 159 +++++++++----------------------------
+ src/borg/borg-light.c      |   7 +-
+ 2 files changed, 44 insertions(+), 122 deletions(-)
+
+diff --git a/src/borg/borg-cave-light.c b/src/borg/borg-cave-light.c
+index 03f933430..50d507719 100644
+--- a/src/borg/borg-cave-light.c
++++ b/src/borg/borg-cave-light.c
+@@ -25,6 +25,7 @@
+ #include "borg-cave-util.h"
+ #include "borg-cave-view.h"
+ #include "borg-cave.h"
++#include "borg-projection.h"
+ #include "borg-trait.h"
+ 
+ /*
+@@ -68,7 +69,7 @@ uint8_t borg_glow_y[AUTO_LIGHT_MAX];
+  */
+ void borg_update_light(void)
+ {
+-    int i, x, y, min_x, max_x, min_y, max_y;
++    int i, x, y, radius;
+ 
+     /*** Clear old grids ***/
+ 
+@@ -93,131 +94,49 @@ void borg_update_light(void)
+     /* Player grid */
+     borg_cave_light_hack(borg.c.y, borg.c.x);
+ 
+-    /* Radius 1 -- torch radius */
+-    if (borg.trait[BI_LIGHT] >= 1) {
+-        /* Adjacent grid */
+-        borg_cave_light_hack(borg.c.y + 1, borg.c.x);
+-        borg_cave_light_hack(borg.c.y - 1, borg.c.x);
+-        borg_cave_light_hack(borg.c.y, borg.c.x + 1);
+-        borg_cave_light_hack(borg.c.y, borg.c.x - 1);
+-
+-        /* Diagonal grids */
+-        borg_cave_light_hack(borg.c.y + 1, borg.c.x + 1);
+-        borg_cave_light_hack(borg.c.y + 1, borg.c.x - 1);
+-        borg_cave_light_hack(borg.c.y - 1, borg.c.x + 1);
+-        borg_cave_light_hack(borg.c.y - 1, borg.c.x - 1);
++    /* The engine lights one grid less than the light's strength:
++     * calc_lighting() uses radius = ABS(light) - 1 and add_light()
++     * lights every grid with distance() no greater than that radius
++     * which has line of sight from the player (see cave-view.c).
++     * Using the strength itself made the borg expect to see monsters
++     * standing in the dark ring just outside its real light, and
++     * forget them when they were not on screen.  A Necromancer
++     * standing in unlight sees by the unlight instead, so keep the
++     * radius the borg always used for that case.
++     */
++    radius = borg.trait[BI_LIGHT] - 1;
++
++    /* Never below zero */
++    if (radius < 0)
++        radius = 0;
++
++    /* Necromancers see by unlight */
++    if (borg.trait[BI_CLASS] == CLASS_NECROMANCER
++        && borg.trait[BI_LIGHT] <= 1) {
++        radius = borg.trait[BI_LIGHT];
+     }
+ 
+-    /* Radius 2 -- lantern radius */
+-    if (borg.trait[BI_LIGHT] >= 2 && borg.c.y + 2 < AUTO_MAX_Y
+-        && borg.c.y - 2 > 0 && borg.c.x + 2 < AUTO_MAX_X && borg.c.x - 2 > 0) {
+-        /* South of the player */
+-        if (borg_cave_floor_bold(borg.c.y + 2, borg.c.x)) {
+-            borg_cave_light_hack(borg.c.y + 2, borg.c.x);
+-            borg_cave_light_hack(borg.c.y + 2, borg.c.x + 2);
+-            borg_cave_light_hack(borg.c.y + 2, borg.c.x - 2);
+-        }
+-
+-        /* North of the player */
+-        if (borg_cave_floor_bold(borg.c.y - 2, borg.c.x)) {
+-            borg_cave_light_hack(borg.c.y - 2, borg.c.x);
+-            borg_cave_light_hack(borg.c.y - 2, borg.c.x + 2);
+-            borg_cave_light_hack(borg.c.y - 2, borg.c.x - 2);
+-        }
+-
+-        /* East of the player */
+-        if (borg_cave_floor_bold(borg.c.y, borg.c.x + 2)) {
+-            borg_cave_light_hack(borg.c.y, borg.c.x + 2);
+-            borg_cave_light_hack(borg.c.y + 1, borg.c.x + 2);
+-            borg_cave_light_hack(borg.c.y - 1, borg.c.x + 2);
+-        }
+-
+-        /* West of the player */
+-        if (borg_cave_floor_bold(borg.c.y, borg.c.x - 2)) {
+-            borg_cave_light_hack(borg.c.y, borg.c.x - 2);
+-            borg_cave_light_hack(borg.c.y + 1, borg.c.x - 2);
+-            borg_cave_light_hack(borg.c.y - 1, borg.c.x - 2);
+-        }
+-    }
++    /* Scan the box around the player, lighting what the engine lights */
++    for (y = borg.c.y - radius; y <= borg.c.y + radius; y++) {
++        for (x = borg.c.x - radius; x <= borg.c.x + radius; x++) {
++            /* Stay on the map */
++            if (y < 0 || y >= AUTO_MAX_Y || x < 0 || x >= AUTO_MAX_X)
++                continue;
+ 
+-    /* Radius 3+ -- artifact radius */
+-    if (borg.trait[BI_LIGHT] >= 3 && borg.c.y + 3 < AUTO_MAX_Y
+-        && borg.c.y - 3 > 0 && borg.c.x + 3 < AUTO_MAX_X && borg.c.x - 3 > 0) {
+-        int d, p;
++            /* The player grid is already lit (and must stay first) */
++            if (y == borg.c.y && x == borg.c.x)
++                continue;
+ 
+-        /* Maximal radius */
+-        p = borg.trait[BI_LIGHT];
++            /* The engine lights distance() <= radius */
++            if (distance(borg.c, loc(x, y)) > radius)
++                continue;
+ 
+-        /* Paranoia -- see "LITE_MAX" */
+-        if (p > 5)
+-            p = 5;
+-
+-        /* South-East of the player */
+-        if (borg_cave_floor_bold(borg.c.y + 3, borg.c.x + 3)) {
+-            borg_cave_light_hack(borg.c.y + 3, borg.c.x + 3);
+-        }
+-
+-        /* South-West of the player */
+-        if (borg_cave_floor_bold(borg.c.y + 3, borg.c.x - 3)) {
+-            borg_cave_light_hack(borg.c.y + 3, borg.c.x - 3);
+-        }
+-
+-        /* North-East of the player */
+-        if (borg_cave_floor_bold(borg.c.y - 3, borg.c.x + 3)) {
+-            borg_cave_light_hack(borg.c.y - 3, borg.c.x + 3);
+-        }
+-
+-        /* North-West of the player */
+-        if (borg_cave_floor_bold(borg.c.y - 3, borg.c.x - 3)) {
+-            borg_cave_light_hack(borg.c.y - 3, borg.c.x - 3);
+-        }
++            /* Don't propagate the light through walls */
++            if (!borg_los(borg.c.y, borg.c.x, y, x))
++                continue;
+ 
+-        /* Maximal north */
+-        min_y = borg.c.y - p;
+-        if (min_y < 0)
+-            min_y = 0;
+-
+-        /* Maximal south */
+-        max_y = borg.c.y + p;
+-        if (max_y > AUTO_MAX_Y - 1)
+-            max_y = AUTO_MAX_Y - 1;
+-
+-        /* Maximal west */
+-        min_x = borg.c.x - p;
+-        if (min_x < 0)
+-            min_x = 0;
+-
+-        /* Maximal east */
+-        max_x = borg.c.x + p;
+-        if (max_x > AUTO_MAX_X - 1)
+-            max_x = AUTO_MAX_X - 1;
+-
+-        /* Scan the maximal box */
+-        for (y = min_y; y <= max_y; y++) {
+-            for (x = min_x; x <= max_x; x++) {
+-                int dy = (borg.c.y > y) ? (borg.c.y - y) : (y - borg.c.y);
+-                int dx = (borg.c.x > x) ? (borg.c.x - x) : (x - borg.c.x);
+-
+-                /* Skip the "central" grids (above) */
+-                if ((dy <= 2) && (dx <= 2))
+-                    continue;
+-
+-                /* Approximate the distance "as the bird flies" (straight-line).
+-                 * Ignores obstacles and does not follow walkable paths like
+-                 * pathfinding code elsewhere.
+-                 */
+-                d = (dy > dx) ? (dy + (dx >> 1)) : (dx + (dy >> 1));
+-
+-                /* Skip distant grids */
+-                if (d > p)
+-                    continue;
+-
+-                /* Viewable, nearby, grids get "torch lit" */
+-                if (borg_grids[y][x].info & BORG_VIEW) {
+-                    /* This grid is "torch lit" */
+-                    borg_cave_light_hack(y, x);
+-                }
+-            }
++            /* This grid is "torch lit" */
++            borg_cave_light_hack(y, x);
+         }
+     }
+ }
+diff --git a/src/borg/borg-light.c b/src/borg/borg-light.c
+index 45059d582..4e5e8ec88 100644
+--- a/src/borg/borg-light.c
++++ b/src/borg/borg-light.c
+@@ -137,7 +137,10 @@ bool borg_check_light_only(void)
+     if (borg.time.call_light != 0 && (borg_timer(borg.time.call_light) < 7))
+         return false;
+ 
+-    if (borg.trait[BI_LIGHT] == 1) {
++    /* The engine lights BI_LIGHT - 1 grids (see borg_update_light), so
++     * the radius-1 corner test below covers every light of strength 2
++     * or less, and the radius-2 5x5 scan covers stronger lights. */
++    if (borg.trait[BI_LIGHT] <= 2) {
+         int i;
+         int corners = 0;
+ 
+@@ -178,7 +181,7 @@ bool borg_check_light_only(void)
+         /* This is quite an arbitrary cutoff */
+         if (corners > 2)
+             return false;
+-    } else if (borg.trait[BI_LIGHT] > 1) {
++    } else if (borg.trait[BI_LIGHT] > 2) {
+         int x, y;
+         int floors = 0;
+ 
+-- 
+2.53.0
+
+
+From 046d18d5450a657659b0f811c63dfa13fcd4feb2 Mon Sep 17 00:00:00 2001
+From: Diego Amicabile <diego.amicabile@soprasteria.com>
+Date: Sun, 29 Nov 2026 05:09:13 +0100
+Subject: [PATCH 2/2] Bound the Borg light scan by sight and list capacity
+
+---
+ src/borg/borg-cave-light.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/src/borg/borg-cave-light.c b/src/borg/borg-cave-light.c
+index 50d507719..c52edc7da 100644
+--- a/src/borg/borg-cave-light.c
++++ b/src/borg/borg-cave-light.c
+@@ -116,7 +116,10 @@ void borg_update_light(void)
+         radius = borg.trait[BI_LIGHT];
+     }
+ 
+-    /* Scan the box around the player, lighting what the engine lights */
++    /* Only collect grids within sight. The coordinate list has fixed capacity. */
++    radius = MIN(radius, z_info->max_sight);
++
++    /* Scan the box around the player */
+     for (y = borg.c.y - radius; y <= borg.c.y + radius; y++) {
+         for (x = borg.c.x - radius; x <= borg.c.x + radius; x++) {
+             /* Stay on the map */
+@@ -135,7 +138,9 @@ void borg_update_light(void)
+             if (!borg_los(borg.c.y, borg.c.x, y, x))
+                 continue;
+ 
+-            /* This grid is "torch lit" */
++            if (borg_light_n >= AUTO_LIGHT_MAX)
++                return;
++
+             borg_cave_light_hack(y, x);
+         }
+     }
+-- 
+2.53.0
+

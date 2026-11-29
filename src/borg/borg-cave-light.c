@@ -116,7 +116,10 @@ void borg_update_light(void)
         radius = borg.trait[BI_LIGHT];
     }
 
-    /* Scan the box around the player, lighting what the engine lights */
+    /* Only collect grids within sight. The coordinate list has fixed capacity. */
+    radius = MIN(radius, z_info->max_sight);
+
+    /* Scan the box around the player */
     for (y = borg.c.y - radius; y <= borg.c.y + radius; y++) {
         for (x = borg.c.x - radius; x <= borg.c.x + radius; x++) {
             /* Stay on the map */
@@ -135,7 +138,9 @@ void borg_update_light(void)
             if (!borg_los(borg.c.y, borg.c.x, y, x))
                 continue;
 
-            /* This grid is "torch lit" */
+            if (borg_light_n >= AUTO_LIGHT_MAX)
+                return;
+
             borg_cave_light_hack(y, x);
         }
     }

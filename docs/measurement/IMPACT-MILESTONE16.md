@@ -65,5 +65,24 @@ Post-v15 release tooling fixes and the [repository reorganization](https://githu
 are in the comparison window. The reorganization separates the user
 setup guide and developer guide, moves the C archive to Borg Cemetery
 and adds the standalone viewer to Angband Tooling. The v16 package
-covers the pinned runtime and verification. Independent review is
-pending in #563.
+covers the pinned runtime and verification.
+
+## Independent review
+
+The [reviewer approved v16](https://github.com/diegoami/patched-borg-c/issues/563#issuecomment-7265884508)
+at `83e3827614c5812889e7fd79e1154f64352c7452`. The fresh 371-case matrix
+matched the frozen v16 receipt. The four findings were informational
+and the approval keeps this pin for the
+[Zoo comparison](https://github.com/diegoami/borg-zoo/issues/846).
+
+The ring table now labels the three phases explicitly (M16-F1), and
+the health-bar reproduction command names the `0147`-only after build
+(M16-F2). M16-F3 confirms that `0148` is required for the 0 HP case
+with a low maximum HP. M16-F4 confirms the preserved Deep Descent
+delay distinction and its two byte-identical matrix controls.
+
+For light-map provenance, the adopted source file at `b571bc028`
+matches `d8d31359e`. The final runtime includes the consumer sight and
+list bounds from `046d18d54`. The independent reproduction covers the
+geometry checks. The reviewer reported limits on reproducing the full
+live crossings and exact worm replay turn counts.

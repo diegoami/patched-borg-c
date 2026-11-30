@@ -6,7 +6,8 @@
 Review the range from `4.2.6-impact-v15` to
 `83e3827614c5812889e7fd79e1154f64352c7452`. The latter is the product
 snapshot. Its last runtime change is `046d18d5450a657659b0f811c63dfa13fcd4feb2`.
-The package records claims for independent verification.
+The package records the implementer’s claims. The
+[independent verdict is approve](https://github.com/diegoami/patched-borg-c/issues/563#issuecomment-7265884508).
 
 ## Source and ledger checks
 
@@ -60,8 +61,8 @@ matter as much as the positive test.
 
 | Check | Before / tested runtime | Commands and expected result |
 | --- | --- | --- |
-| Ring and retirements | `a2698c306` / `293cb7ebc`; unadapted ring at `c5c6dba80` | [Import audit](../measurement/IMPORT-C14FA18.md). Check two occupied rings before, each open slot in the unadapted import, the three adapted layouts, and both retired carries' fixture controls. |
-| 1 HP scoring | `490e8aca0` / `8f4ea49e8` | [Health-bar scenarios](../measurement/KILLPOWER-662.md). Keep the original fixture and the documented consumer movement difference. |
+| Ring and retirements | Before import `a2698c306`, unadapted import `c5c6dba80`, guarded `0146` `293cb7ebc` | [Import audit](../measurement/IMPORT-C14FA18.md). Use `--phase before`, `--phase upstream` and `--phase fixed` respectively. Check every ring layout and both retired carries' fixture controls. |
+| 1 HP scoring | `490e8aca0` / `8f4ea49e8` | [Health-bar scenarios](../measurement/KILLPOWER-662.md). Pass the `0147`-only build at `8f4ea49e8` explicitly as `--after-build`. Keep the original fixture and the documented consumer movement difference. |
 | Exact-zero scoring | `631b0fabf` / `ab2d16952` | [Zero-HP scenarios](../measurement/ZERO-HP-ATTACK.md). Check that the exact-zero case still fails before this follow-up. |
 | Full table | `b378656d9` / `8d5acc5e7` | [Slot endpoint kit](../measurement/KILLSLOT-656.md). Confirm the ordinary-allocation control logs match. |
 | Light map | `41eef0bfe` / `046d18d54` | [Light map comparison](../measurement/LIGHTMAP-644.md). Check floor geometry, the sight/list bound, Necromancer control, and the normal/Lunal live replay with the original save. |

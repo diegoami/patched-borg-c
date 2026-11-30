@@ -48,16 +48,23 @@ crossing. The source lane tracks the distinct damage-cap fix in
 
 ## Reproduction
 
-Run the normal native gate on both clean checkout pins. Then, from the
-after checkout:
+Run the normal native gate at `490e8aca0` and `8f4ea49e8`. Pass the
+`0147`-only `8f4ea49e8` build explicitly as `--after-build`. The
+`shoot-hp0` case expects the old no-shot behavior after `0147`. For a
+build containing `0148`, follow the separate
+[exact-zero verification](ZERO-HP-ATTACK.md) and its `--zero-cap` command.
+
+Run from the verifier checkout:
 
 ```sh
 flock /tmp/angband-validation.lock python3 tools/verify-killpower-662.py \
-  --before-build /path/to/before/build/native \
+  --before-build /path/to/490e8aca0/build/native \
+  --after-build /path/to/8f4ea49e8/build/native \
   --scenarios /path/to/angband-scenarios \
   --source-tracker /path/to/neo-angband-tracker \
   --output artifacts/killpower-662
 flock /tmp/angband-validation.lock python3 tools/regression-matrix.py \
+  --build /path/to/8f4ea49e8/build/native \
   --output artifacts/killpower-662-matrix
 ```
 

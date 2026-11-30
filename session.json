@@ -284,6 +284,8 @@
     "matrix": "121 groups / 371 cases, zero failures; 362 logs byte-identical to v15, 5 declared reincarnation rows and 4 lighting-only log changes",
     "matrix_summary": "docs/measurement/impact-v16/regression-summary.json",
     "ledger": "147 entries, 139 active; 0146–0150 added, 0100 and 0123 retired, 0081 locally superseded",
-    "review_state": "Pending owner-selected independent review on issue #563"
+    "review_state": "Approved independently on #563; M16-F1/F2 reproduction pins clarified, F3/F4 confirmed",
+    "review_verdict": "https://github.com/diegoami/patched-borg-c/issues/563#issuecomment-7265884508",
+    "zoo_experiment": "https://github.com/diegoami/borg-zoo/issues/846"
   }
 }

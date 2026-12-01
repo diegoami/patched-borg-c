@@ -50,6 +50,20 @@
         "commit": "861ecb2da",
         "gate": "965/965 + 5/5 hosted; tooling suite green"
       }
+    },
+    {
+      "id": "I-003",
+      "issue": 566,
+      "title": "Make class-specific munchkin start opt-in",
+      "date": "2026-12-01",
+      "files": [
+        "src/borg/borg-init.c",
+        "src/borg/borg.txt"
+      ],
+      "contract": "https://github.com/diegoami/patched-borg-c/issues/566",
+      "acceptance": [
+        "Native profile loader on Warrior, Druid, Ranger and Mage: 24 before and 24 after, covering the shipped profile, omitted settings, explicit normal, class opt-in, global opt-in and Lunal mode. Results on issue #566."
+      ]
     }
   ]
 }

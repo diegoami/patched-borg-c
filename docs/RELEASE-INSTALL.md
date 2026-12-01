@@ -128,10 +128,11 @@ The Borg reads `borg.txt` from Angband's user directory:
 
 If the file is missing, the Borg warns once and writes one with default
 values. The full commented file is `src/borg/borg.txt` in the source package,
-and `lib/user/borg.txt` in the binary package. This release defaults
-`borg_munchkin_by_class = TRUE`: Warriors, Druids and Rangers stair-scum to
-DL6 before playing normally. Set it to `FALSE` to give every class the plain
-start. The in-game Borg command reference is `docs/hacking/borg.rst`.
+and `lib/user/borg.txt` in the binary package. Builds containing I-003 give every class the
+plain start by default.
+Set `borg_munchkin_by_class = TRUE` to have Warriors, Druids and Rangers
+stair-scum to DL6. If upgrading with an existing `borg.txt`, set this option
+to `FALSE` to use the new default. The in-game Borg command reference is `docs/hacking/borg.rst`.
 
 ## Problems and licence
 

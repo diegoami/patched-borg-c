@@ -215,7 +215,7 @@ PROVENANCE = """# Carried units
 
 The cumulative diff is authoritative. It equals the active carried patches
 listed below, applied in order to the upstream base, plus later changes that
-are not separate patch files: the munchkin-start-by-class default
+are not separate patch files: the munchkin-start-by-class option
 (patched-borg-c PR #302, `borg_munchkin_by_class` in borg.txt), the crash
 correction to 0099 (PR #398) and the local improvement units recorded in
 `patches/improvements.json` of the release commit. Carries that official

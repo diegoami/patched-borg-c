@@ -90,7 +90,7 @@ struct borg_setting borg_settings[] = {
     { "borg_allow_strange_opts", 'b', false},
     { "borg_autosave", 'b', false},
     { "borg_restore_ignore_settings", 'b', false},
-    { "borg_munchkin_by_class", 'b', true },
+    { "borg_munchkin_by_class", 'b', false },
     { "borg_munchkin_class_depth", 'i', 6 },
     { 0, 0, 0 }};
 

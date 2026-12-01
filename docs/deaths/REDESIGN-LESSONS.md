@@ -26,22 +26,22 @@ learned lore. A redesign must decide explicitly whether it may use that spoiler 
 
 | Case | Character | Where | Killed by | Manual takeover | Investigation |
 | --- | --- | --- | --- | --- | --- |
-| [D0001](D0001-stegocentipede/report.md) | Human Warrior CL9 | DL12 (max 12) | stegocentipede | — | [#22](https://github.com/diegoami/better-borg-c/issues/22) |
-| [D0002](D0002-gallant/report.md) (+D0003–5 replays) | Human Warrior CL3 | DL2 | gallant | — | [#34](https://github.com/diegoami/better-borg-c/issues/34) |
-| [D0006](D0006-collected/report.md) | Human Warrior CL9 | DL14 | killer brown beetle | — | [#177](https://github.com/diegoami/better-borg-c/issues/177) |
-| [D0007](D0007-collected/report.md) | Gnome Mage CL4 | DL1 | soldier | — | [#193](https://github.com/diegoami/better-borg-c/issues/193) |
-| [D0008](D0008-collected/report.md) | Human Priest CL1 | DL1 | grey mold | — | [#212](https://github.com/diegoami/better-borg-c/issues/212) |
-| [D0009](D0009-collected/report.md) | Half-Troll Necromancer CL10 | DL5 (max 9) | starvation | — | [#235](https://github.com/diegoami/better-borg-c/issues/235) |
-| [D0010](D0010-collected/report.md) | High-Elf Ranger CL1 | DL1 | kobold | survived (bow) | [#239](https://github.com/diegoami/better-borg-c/issues/239) |
-| [D0011](D0011-collected/report.md) | Half-Elf Warrior CL11 | DL18 | griffon | — | [#322](https://github.com/diegoami/better-borg-c/issues/322) |
-| [D0012](D0012-collected/report.md) | Gnome Paladin CL2 | DL1 | poison (worm mass) | survived (1-hit mold) | [#325](https://github.com/diegoami/better-borg-c/issues/325) |
-| [D0013](D0013-collected/report.md) | Dunadan Druid CL1 | DL1 | small kobold | survived (fled ant) | [#332](https://github.com/diegoami/better-borg-c/issues/332) |
-| [D0014](D0014-collected/report.md) | High-Elf Rogue CL11 | DL20 | blood falcon | survived (Speed, CLW, detection) | [#341](https://github.com/diegoami/better-borg-c/issues/341) |
-| [D0015](D0015-collected/report.md) | Dunadan Necromancer CL1 | DL1 | Fang | died (from 4118); re-shop from turn 1 survived | [#348](https://github.com/diegoami/better-borg-c/issues/348) |
-| [D0016](D0016-collected/report.md) | Human Necromancer CL1 | DL1 | crow (after a teleport trap) | survived (bolted the crow first) | [#353](https://github.com/diegoami/better-borg-c/issues/353) |
-| [D0017](D0017-collected/report.md) | Dwarf Ranger CL25 | DL21 (max 22) | poison, after escaping Mirkwood spiders | — | [#403](https://github.com/diegoami/better-borg-c/issues/403) |
-| [D0018](D0018-collected/report.md) | Dunadan Druid CL2 | DL1 | wild cat | died (from 33363, cat adjacent) | [#401](https://github.com/diegoami/better-borg-c/issues/401) |
-| [D0019](D0019-collected/report.md) | Half-Troll Necromancer CL3 | DL2 | cutpurse | survived (lucky Phase to stairs; theft removed a cutpurse) | [#406](https://github.com/diegoami/better-borg-c/issues/406) |
+| [D0001](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0001-stegocentipede/report.md) | Human Warrior CL9 | DL12 (max 12) | stegocentipede | — | [#22](https://github.com/diegoami/better-borg-c/issues/22) |
+| [D0002](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0002-gallant/report.md) (+D0003–5 replays) | Human Warrior CL3 | DL2 | gallant | — | [#34](https://github.com/diegoami/better-borg-c/issues/34) |
+| [D0006](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0006-collected/report.md) | Human Warrior CL9 | DL14 | killer brown beetle | — | [#177](https://github.com/diegoami/better-borg-c/issues/177) |
+| [D0007](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0007-collected/report.md) | Gnome Mage CL4 | DL1 | soldier | — | [#193](https://github.com/diegoami/better-borg-c/issues/193) |
+| [D0008](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0008-collected/report.md) | Human Priest CL1 | DL1 | grey mold | — | [#212](https://github.com/diegoami/better-borg-c/issues/212) |
+| [D0009](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0009-collected/report.md) | Half-Troll Necromancer CL10 | DL5 (max 9) | starvation | — | [#235](https://github.com/diegoami/better-borg-c/issues/235) |
+| [D0010](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0010-collected/report.md) | High-Elf Ranger CL1 | DL1 | kobold | survived (bow) | [#239](https://github.com/diegoami/better-borg-c/issues/239) |
+| [D0011](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0011-collected/report.md) | Half-Elf Warrior CL11 | DL18 | griffon | — | [#322](https://github.com/diegoami/better-borg-c/issues/322) |
+| [D0012](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0012-collected/report.md) | Gnome Paladin CL2 | DL1 | poison (worm mass) | survived (1-hit mold) | [#325](https://github.com/diegoami/better-borg-c/issues/325) |
+| [D0013](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0013-collected/report.md) | Dunadan Druid CL1 | DL1 | small kobold | survived (fled ant) | [#332](https://github.com/diegoami/better-borg-c/issues/332) |
+| [D0014](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0014-collected/report.md) | High-Elf Rogue CL11 | DL20 | blood falcon | survived (Speed, CLW, detection) | [#341](https://github.com/diegoami/better-borg-c/issues/341) |
+| [D0015](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0015-collected/report.md) | Dunadan Necromancer CL1 | DL1 | Fang | died (from 4118); re-shop from turn 1 survived | [#348](https://github.com/diegoami/better-borg-c/issues/348) |
+| [D0016](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0016-collected/report.md) | Human Necromancer CL1 | DL1 | crow (after a teleport trap) | survived (bolted the crow first) | [#353](https://github.com/diegoami/better-borg-c/issues/353) |
+| [D0017](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0017-collected/report.md) | Dwarf Ranger CL25 | DL21 (max 22) | poison, after escaping Mirkwood spiders | — | [#403](https://github.com/diegoami/better-borg-c/issues/403) |
+| [D0018](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0018-collected/report.md) | Dunadan Druid CL2 | DL1 | wild cat | died (from 33363, cat adjacent) | [#401](https://github.com/diegoami/better-borg-c/issues/401) |
+| [D0019](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D0019-collected/report.md) | Half-Troll Necromancer CL3 | DL2 | cutpurse | survived (lucky Phase to stairs; theft removed a cutpurse) | [#406](https://github.com/diegoami/better-borg-c/issues/406) |
 
 What the owner keeps saying, across reviews: the Borg had the tools and the knowledge, but
 its decision layers did not use them, or worked against each other.

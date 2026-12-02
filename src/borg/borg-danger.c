@@ -2516,9 +2516,8 @@ int borg_danger_one_kill(
     }
     if (borg_crush_spell) {
         /* Either it dies or it doesn't.  For it to die it must have less */
-        /* than 4x the borgs leve in hp and be in view.  */
-        /* So power(total hp) times (100-injury(percent injured)) divided by 100 */
-        if ((kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4) {
+        /* than 4x the borgs level in hp and be in view.  */
+        if (kill->power < borg.trait[BI_CLEVEL] * 4) {
             borg_grid *ag = &borg_grids[y9][x9];
             if (ag->info & BORG_VIEW && borg_cave_floor_grid(ag))
                 v1 = 0;
@@ -2775,9 +2774,8 @@ int borg_danger_one_kill(
 
     if (borg_crush_spell) {
         /* Either it dies or it doesn't.  For it to die it must have less */
-        /* than 4x the borgs leve in hp and be in view.  */
-        /* So power(total hp) times (100 - injury(percent injured)) divided by 100 */
-        if ((kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4) {
+        /* than 4x the borgs level in hp and be in view.  */
+        if (kill->power < borg.trait[BI_CLEVEL] * 4) {
             borg_grid* ag = &borg_grids[y9][x9];
             if (ag->info & BORG_VIEW && borg_cave_floor_grid(ag))
                 v2 = 0;

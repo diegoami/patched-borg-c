@@ -1,6 +1,6 @@
 # Lessons from native C Borg deaths, for a ground-up redesign
 
-Audience: **borg-reborn-rs**, the owner's planned ground-up Borg redesign, and anyone
+Audience: **Parametrized-Borg**, the Angband Borg tuned for survivability and long-term play, and anyone
 designing a new Angband automaton. This document distils the reviewed deaths in this
 repository into design requirements. It does not ask for C patches. Every lesson links back
 to its evidence. Read the linked dossier before relying on a detail.
@@ -450,4 +450,4 @@ Owner feedback on each death is recorded verbatim on its investigation issue, an
 per [FEEDBACK.md](FEEDBACK.md). When a new death review adds evidence, update the affected
 lesson's cases and evidence level here in the same PR. If a lesson's mechanism is disproved,
 say so here rather than deleting the history. This repository does not dispatch work to Rust
-projects; borg-reborn-rs consumes this file on its own schedule.
+projects; Parametrized-Borg consumes this file on its own schedule.

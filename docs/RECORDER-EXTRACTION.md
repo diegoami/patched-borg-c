@@ -2,7 +2,7 @@
 
 Owner task #522 removes the recording producer from this C-only consumer.
 The native recorder is now the Rust crate in diegoami/angband-recorder,
-pinned by borg-rs and borg-reborn-rs. No C-only recorder build remains.
+pinned by borg-rs and Parametrized-Borg. No C-only recorder build remains.
 `measure-native.py prepare --observe` still provides measurement and forked
 checkpoint saves; `--recording` is no longer an option. Existing immutable
 recordings retain their frozen executables, read-only viewers and provenance.

@@ -171,5 +171,5 @@ native fighting log and valid wide-window reader. Saving did not mark review don
 
 Findings across reviewed deaths and the owner's verified manual takeovers are
 consolidated as design requirements in [REDESIGN-LESSONS.md](REDESIGN-LESSONS.md),
-intended for the owner's ground-up borg-reborn-rs redesign. Update it in the same
+intended for Parametrized-Borg's gameplay tuning. Update it in the same
 PR whenever a death review adds or changes evidence.

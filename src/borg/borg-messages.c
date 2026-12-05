@@ -547,8 +547,13 @@ static void borg_parse_aux(char *msg, int len)
             return;
         }
     } else {
-        /* "It screams in pain." (etc) */
-        for (i = 0; suffix_pain[i]; i++) {
+        /* "It screams in pain." (etc)
+         * A monster's pain message names the monster, never the player, so
+         * a "You ..." message (such as "You feel yourself slow down.") is
+         * not one.  Left to this loop it is taken for a monster's pain and
+         * never reaches the timed effect handlers below.
+         */
+        for (i = 0; !prefix(msg, "You ") && suffix_pain[i]; i++) {
             /* "It screams in pain." (etc) */
             if (suffix(msg, suffix_pain[i])) {
                 tmp = strlen(suffix_pain[i]);

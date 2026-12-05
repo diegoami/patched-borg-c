@@ -286,7 +286,7 @@
     "ledger": "147 entries, 139 active; 0146\u20130150 added, 0100 and 0123 retired, 0081 locally superseded",
     "review_state": "Approved independently on #563; M16-F1/F2 reproduction pins clarified, F3/F4 confirmed",
     "review_verdict": "https://github.com/diegoami/patched-borg-c/issues/563#issuecomment-7265884508",
-    "tag_state": "4.2.6-impact-v16 not placed at the time of the v17 package; the owner chose to tag it retroactively. Release commit 9a360134c (the #565 merge: game tree identical to snapshot 83e382761, after the review corrections, before the I-003 merge); release notes docs/releases/4.2.6-impact-v16.md; patch asset 29a135e9\u2026, source asset cb6bfe79\u2026 (rebuilt byte-identical, patch reproduces the tree on c14fa18b0). Tag pushed by the owner; release via the manual release workflow.",
+    "tag_state": "4.2.6-impact-v16 not placed at the time of the v17 package; the owner chose to tag it retroactively. Release commit 9a360134c (the #565 merge: game tree identical to snapshot 83e382761, after the review corrections, before the I-003 merge); release notes docs/releases/4.2.6-impact-v16.md; tag object 569da698a pushed by the owner 2026-12-05; release published by the manual release workflow (run 47477490480, success): patch asset 5356b77d\u2026, source asset a04c4d84\u2026, binary 80209508\u2026 (the tag's own tool rebuilds the patch and source byte-identical; patch reproduces the tree on c14fa18b0). Review issue #563 and milestone 13 closed.",
     "zoo_experiment": "https://github.com/diegoami/borg-zoo/issues/846"
   },
   "impact_milestone_v17": "https://github.com/diegoami/patched-borg-c/milestone/14",
@@ -302,7 +302,7 @@
     "ledger": "151 entries, 140 active; 0151-0154 added, 0102, 0147 and 0029 retired; 559d1c5 audited and not adopted (0150 kept); I-003 class munchkin start opt-in",
     "review_state": "Reviewed 2026-12-05: approve with corrections (M17-F1 to M17-F7, issue #584); corrections on issue #586",
     "review_verdict": "approve with corrections (independent reviewer MCode, posted on #584 2026-12-05). Findings: M17-F1 upstream relocation defect unreported (filed as tracker #695), M17-F2 carry 0029 redundant with d6649b9 (retired), M17-F3 zoo citation and no request for I-003 (borg-zoo#989 cited, #992 filed), M17-F4 official_head stale (updated), M17-F5 0018 artifact no longer reverse-applies (noted in patches/README.md), M17-F6 guard fixes tracker #647 (linked), M17-F7 eleven log differences over 371 cases (receipt refreshed to the full matrix)",
-    "tag_state": "4.2.6-impact-v17 to be placed by the owner on e08c901ee (the #587 merge: game tree identical to snapshot 4e9d1fd5e, with the review corrections); release notes docs/releases/4.2.6-impact-v17.md; patch asset bc74b2fb\u2026, source asset 88d980a1\u2026 (rebuilt byte-identical, patch reproduces the tree on 57ec343de). v16 is tagged retroactively first. Release via the manual release workflow.",
+    "tag_state": "4.2.6-impact-v17 tag object 965335cd9 pushed by the owner 2026-12-05 on e08c901ee (the #587 merge: game tree identical to snapshot 4e9d1fd5e, with the review corrections); release published by the manual release workflow (run 47477494055, success): patch asset bc74b2fb\u2026, source asset 88d980a1\u2026, binary a536a8ad\u2026 (rebuilt byte-identical; patch reproduces the tree on 57ec343de). Review issue #584 and milestone 14 closed.",
     "release": "4.2.6-impact-v17 covers v16 and v17 windows relative to v15; v16 carries its own tag on 9a360134c"
   }
 }

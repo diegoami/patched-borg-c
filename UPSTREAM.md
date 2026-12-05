@@ -144,6 +144,33 @@ guard (`0146`) so an open ring slot leaves no stray keys in the queue.
 See [the import verification](docs/measurement/IMPORT-C14FA18.md) for
 the native gate, ring layouts and carry replacement evidence.
 
+## Import of official master 57ec343de (2026-12-04)
+
+Merged angband/angband master `57ec343debeb743092e1b58de48eaeb1255268b0`
+(21 commits past `c14fa18b0`) with the owner's instruction to prefer our
+Borg. Every file under `src/borg/` is the pre-import product version: no
+upstream Borg hunk is taken, including the three files that conflicted
+(`borg-cave-light.c`, `borg-flow-kill.c`, `borg-messages.c`) and the 21 that
+merged cleanly. Everything outside `src/borg/` takes upstream (UI/SDL2
+dialogs, headers and doxygen comments, monster recall frightened text,
+learnable REGENERATE, chest-trap parsing, artifact activation message,
+Windows paint crash, option page indexing, randart tv_freq).
+
+Upstream Borg commits not taken (reviewed only as skipped, not audited
+against our carries): `380ab30` flow_kill per monster, `9e4fdff` repeated
+commands, `53a2faa` health-bar monster health, `f514618` no Recall rest
+while poisoned/cut, `d6649b9` Borg brand, `559d1c5` light-map radius,
+`2512255` haste handling. No carry is retired by this import: a carry is
+retired only after its upstream replacement is incorporated and verified
+(RULES 5, 8), so `patches/series.json` is unchanged. Choosing which of
+these to adopt, or to retire carries against, is a later patch-retirement
+audit.
+
+Native gate on the merge: unit 967/967, frontend 5/5, exit 0. The one extra
+unit check is upstream's. The regression matrix and mode-per-configuration
+measurement were not rerun: the Borg sources are byte-identical to the
+pre-import product, so only the non-Borg engine changes are new.
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

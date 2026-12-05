@@ -27,8 +27,8 @@
   "upstreams": {
     "angband": "angband/angband",
     "source-tracker": "diegoami/neo-angband-tracker",
-    "imported_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
-    "last_checked_note": "Imported official c14fa18b0 in consumer #553 (17 commits, three Borg). Retired 0100 and 0123 after fixture checks. Active 0146 guards the upstream backup ring selection key when one slot is empty. See docs/measurement/IMPORT-C14FA18.md."
+    "imported_head": "57ec343debeb743092e1b58de48eaeb1255268b0",
+    "last_checked_note": "Imported official 57ec343de (21 commits) preferring our Borg: all src/borg files kept as before, seven upstream Borg commits skipped, no carry retired. See UPSTREAM.md."
   },
   "verification": "python3 tools/verify-native.py",
   "automatic_deployment": false,

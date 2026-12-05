@@ -61,6 +61,10 @@ Carry `0153` is official `d6649b9` (weapon brands read through the right
 index), adopted from the same audit; see
 [the record](../docs/measurement/BRAND-D6649B9.md).
 
+Carry `0154` is official `2512255` (haste handling), hand-merged without its
+move of the message block, plus a pain-message guard it needs; see
+[the record](../docs/measurement/HASTE-2512255.md).
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

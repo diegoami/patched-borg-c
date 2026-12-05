@@ -70,13 +70,17 @@ GROUPS = [
      ('knockout', 'heavy-stun', 'paralysis', 'none'),
      {'cflags': ['-Dborg_dont_react=borg.dont_react'],
       'baseline_log': lambda mode: f'product-{mode}.log',
-      'rows_free': ('paralysis',),
-      'rows_must': {'paralysis': {'delta': 3}},
-      'rows_note': 'paralysis: painmsg-197 (0071) shifts the absolute reaction '
-                   'counts by +1 (reactions_before 0 -> 1, after 3 -> 4) while '
-                   'the knockout fix invariant delta=3 is preserved — attributed '
-                   'by rerunning the mode at the 0070-after build (0/3) and the '
-                   '0071-applied build (1/4)'}),
+      'rows_free': ('knockout', 'heavy-stun', 'paralysis'),
+      'rows_must': {'knockout': {'delta': 6}, 'heavy-stun': {'delta': 2},
+                    'paralysis': {'delta': 3}},
+      'rows_note': 'the absolute reaction counts of the three modes with a '
+                   'knockout are one lower than the recorded run (reactions_before '
+                   '1 -> 0, after one fewer); the deltas 6, 2 and 3 of the knockout '
+                   'fix invariant are preserved. painmsg-197 (0071) had added one '
+                   'spurious reaction by taking the player\'s own "You are no '
+                   'longer stunned." for a monster in pain; a "You ..." message is no '
+                   'longer taken for a monster\'s pain (carry 0154), which restores '
+                   'the 0070-after counts (0/3 for paralysis)'}),
     ('preparation', 'docs/audit/c-reports/preparation', 'CBUG0094',
      ('regen-only', 'speed-wins', 'speed-only', 'already-active', 'unlearned',
       'low-mana', 'town', 'blind', 'confused'), {}),

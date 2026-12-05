@@ -176,6 +176,15 @@ Follow-up (2026-12-05): carries 0102 and 0147 are retired against upstream
 `380ab30` and `53a2faa`; see
 [docs/measurement/RETIRE-0102-0147.md](docs/measurement/RETIRE-0102-0147.md).
 
+Follow-up (2026-12-05): the other skipped Borg commits are adopted as carries
+0151 `f514618`, 0152 `9e4fdff`, 0153 `d6649b9` and 0154 `2512255` (the last
+without its move of the message-parsing block, which is an upstream defect, and
+with a pain-message guard); `559d1c5` needs nothing adopted (0150 kept). Each
+carries a fixture and per-profile result in docs/measurement. At the next import
+the carries that are official commits taken as written (0151, 0152 and 0153) are
+retired the same way as 0102 and 0147; 0154 stays, as it differs from the
+official commit.
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

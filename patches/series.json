@@ -2837,6 +2837,25 @@
       "verification": "docs/measurement/BRAND-D6649B9.md",
       "credit": "Adam Goodman (official commit); native fixture and evidence by the consumer lane",
       "verification_status": "Verified on a new native fixture: a dagger with each of the ten brands and an unbranded control, in the unrestricted, munchkin, Lunal and normal profiles (44 cases). Before, 40 of 44 misread (weak poison as lightning, cold as fire, fire as cold, lightning as poison; weak acid and all strong brands as nothing); after, all 44 give exactly the expected trait. Native 967/967 + 5/5; 331 matrix rows unchanged, two swaptrial-31 logs differ (weapon_swap_value 113399 to 118799). Whole-run effect not measured in any configuration."
+    },
+    {
+      "id": "HASTE-2512255",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/582",
+      "source_issue": "none: official commit by agoodman00, found by the consumer audit; its relocation of the message block is an upstream defect not yet reported",
+      "source_head": "25122558fc599061ec23787cfa28802039896b08",
+      "source_commits": [
+        "25122558fc599061ec23787cfa28802039896b08"
+      ],
+      "applied_commits": [
+        "f05c8186fd982c311da40291161f76e539aa0337",
+        "6afb44ebdbc9729d1ec7d9c10839ec9ff4ac67f7"
+      ],
+      "patch": "patches/0154-haste-handling.patch",
+      "patch_active": true,
+      "evidence_ref": "6afb44ebdbc9729d1ec7d9c10839ec9ff4ac67f7",
+      "verification": "docs/measurement/HASTE-2512255.md",
+      "credit": "Adam Goodman (official commit, taken without its move of the message block); pain-message guard, fixture and evidence by the consumer lane",
+      "verification_status": "Verified on a new native fixture: haste, sprint, terror, slow, stone skin and a control, in the unrestricted, munchkin, Lunal and normal profiles (24 cases). Before, all five effects misread (terror 115, slow and stone skin unread, haste and sprint and terror flags left set after the end message); after, all 24 right. Negative control: the commit without the pain-message guard leaves haste and slow stuck. Native 967/967 + 5/5; 331 matrix rows, only the three knockout reaction counts move by one (deltas unchanged). Danger hunk and haste-cast hunk not observable on the fixtures. Whole-run effect not measured in any configuration."
     }
   ],
   "upstream_import": {

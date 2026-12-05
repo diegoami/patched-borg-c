@@ -547,8 +547,13 @@ static void borg_parse_aux(char *msg, int len)
             return;
         }
     } else {
-        /* "It screams in pain." (etc) */
-        for (i = 0; suffix_pain[i]; i++) {
+        /* "It screams in pain." (etc)
+         * A monster's pain message names the monster, never the player, so
+         * a "You ..." message (such as "You feel yourself slow down.") is
+         * not one.  Left to this loop it is taken for a monster's pain and
+         * never reaches the timed effect handlers below.
+         */
+        for (i = 0; !prefix(msg, "You ") && suffix_pain[i]; i++) {
             /* "It screams in pain." (etc) */
             if (suffix(msg, suffix_pain[i])) {
                 tmp = strlen(suffix_pain[i]);
@@ -914,6 +919,8 @@ static void borg_parse_aux(char *msg, int len)
         return;
     }
 
+    /* temporary effects */
+
     /* protect from evil */
     if (prefix(msg, "You feel safe from evil!")) {
         borg.temp.prot_from_evil = true;
@@ -930,6 +937,42 @@ static void borg_parse_aux(char *msg, int len)
     }
     if (prefix(msg, "You feel yourself slow down.")) {
         borg.temp.fast = false;
+        return;
+    }
+    /* sprint */
+    if (prefix(msg, "You start sprinting.")) {
+        borg.temp.sprint = true;
+        return;
+    }
+    if (prefix(msg, "You suddenly stop sprinting.")) {
+        borg.temp.sprint = false;
+        return;
+    }
+    /* terror */
+    if (prefix(msg, "You feel the need to run away and fast!")) {
+        borg.temp.terror = true;
+        return;
+    }
+    if (prefix(msg, "The urge to run dissipates.")) {
+        borg.temp.terror = false;
+        return;
+    }
+    /* stone skin */
+    if (prefix(msg, "Your skin turns to stone.")) {
+        borg.temp.stone_skin = true;
+        return;
+    }
+    if (prefix(msg, "A fleshy shade returns to your skin.")) {
+        borg.temp.stone_skin = false;
+        return;
+    }
+    /* slow */
+    if (prefix(msg, "You feel yourself moving slower!")) {
+        borg.temp.slow = true;
+        return;
+    }
+    if (prefix(msg, "You feel yourself speed up.")) {
+        borg.temp.slow = false;
         return;
     }
     /* Bless */

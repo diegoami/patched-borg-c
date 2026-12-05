@@ -20,7 +20,7 @@ or adopts a commit; those are recommendations for the owner.
 | `2512255` haste handling | 0120 LUNALTELE-193, 0071 PAINMSG-197 and the knockout reaction path (all in `borg-messages.c`) | Upstream wins every conflict: 13 matrix cases in three carry groups fail | Keep skipped; adopting needs a hand merge |
 | `9e4fdff` repeated commands | none | Clean apply; item-use keys gain a `0 1 Enter` prefix; fixture rows unchanged | Carried as 0152, [#578](https://github.com/diegoami/patched-borg-c/issues/578) |
 | `f514618` no Recall rest while poisoned or cut | none | Clean apply; no fixture exercises it | Candidate bug carry: needs a source issue and a fixture (carried as 0151, [#576](https://github.com/diegoami/patched-borg-c/issues/576)) |
-| `d6649b9` brand handling | none | Clean apply; one swap valuation changes (113399 to 118799) | Owner decision: new behaviour, needs per-mode measurement |
+| `d6649b9` brand handling | none | Clean apply; one swap valuation changes (113399 to 118799) | Carried as 0153, [#580](https://github.com/diegoami/patched-borg-c/issues/580) |
 
 Retiring 0102 or 0147 follows RULES 5 and 8: replace the carry only in a
 normal PR that rebuilds and re-verifies. Doing so would put upstream text into

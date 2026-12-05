@@ -2819,6 +2819,24 @@
       "verification": "docs/measurement/NO-REPEAT-9E4FDFF.md",
       "credit": "Adam Goodman (official commit); native fixture and evidence by the consumer lane",
       "verification_status": "Verified on a new native fixture: staff and rod, twelve seeds, in the unrestricted, munchkin, Lunal and normal profiles (96 cases). Before, a failed device command repeats on its own (rod seed 1: eight failures, nine game turns); after, every case takes exactly one game turn, with the three-key repeat prefix queued. Seeds that succeed first time are identical controls. Native 967/967 + 5/5; 331 matrix rows identical, five logs differ only by the three-key prefix. Wands and activations not exercised. Whole-run effect not measured."
+    },
+    {
+      "id": "BRAND-D6649B9",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/580",
+      "source_issue": "none: official commit by agoodman00, found by the consumer audit",
+      "source_head": "d6649b9fcce5963d326c4383d57e783dcb32a604",
+      "source_commits": [
+        "d6649b9fcce5963d326c4383d57e783dcb32a604"
+      ],
+      "applied_commits": [
+        "36300222d05ae5063505ac9051bb4e2d5f13414c"
+      ],
+      "patch": "patches/0153-weapon-brand-traits.patch",
+      "patch_active": true,
+      "evidence_ref": "36300222d05ae5063505ac9051bb4e2d5f13414c",
+      "verification": "docs/measurement/BRAND-D6649B9.md",
+      "credit": "Adam Goodman (official commit); native fixture and evidence by the consumer lane",
+      "verification_status": "Verified on a new native fixture: a dagger with each of the ten brands and an unbranded control, in the unrestricted, munchkin, Lunal and normal profiles (44 cases). Before, 40 of 44 misread (weak poison as lightning, cold as fire, fire as cold, lightning as poison; weak acid and all strong brands as nothing); after, all 44 give exactly the expected trait. Native 967/967 + 5/5; 331 matrix rows unchanged, two swaptrial-31 logs differ (weapon_swap_value 113399 to 118799). Whole-run effect not measured in any configuration."
     }
   ],
   "upstream_import": {

@@ -57,6 +57,10 @@ Carry `0152` is official `9e4fdff` (no auto-repeat of Borg device commands),
 adopted from the same audit; see
 [the record](../docs/measurement/NO-REPEAT-9E4FDFF.md).
 
+Carry `0153` is official `d6649b9` (weapon brands read through the right
+index), adopted from the same audit; see
+[the record](../docs/measurement/BRAND-D6649B9.md).
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

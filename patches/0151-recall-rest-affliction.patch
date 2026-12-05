@@ -1,0 +1,49 @@
+From 2264471e1ac5580895961ff6ca689e4ccbfef378 Mon Sep 17 00:00:00 2001
+From: diegoami <diegoami@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 22:53:46 +0100
+Subject: [PATCH] borg: don't rest for Recall while poisoned or cut
+
+Every turn spent resting while poisoned or cut costs hit points, and
+while fleeing the heal cascade is skipped, so a poisoned borg could
+rest until it died with a cure in its pack.
+
+Rest for Recall only when not poisoned or cut, and while fleeing and
+waiting for Recall, try to heal.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit f5146180785e286e175eab3e2e897086b16bc06e)
+---
+ src/borg/borg-caution.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/src/borg/borg-caution.c b/src/borg/borg-caution.c
+index 07228954..c2f63649 100644
+--- a/src/borg/borg-caution.c
++++ b/src/borg/borg-caution.c
+@@ -1065,9 +1065,10 @@ bool borg_caution(void)
+         }
+     }
+ 
+-    /* If I am waiting for recall,  & safe, then stay put. */
++    /* If I am waiting for recall, & safe, and not taking damage, stay put. */
+     if (borg.goal.recalling && borg_check_rest(borg.c.y, borg.c.x)
+-        && borg.trait[BI_CDEPTH] && !borg.trait[BI_ISHUNGRY]) {
++        && borg.trait[BI_CDEPTH] && !borg.trait[BI_ISHUNGRY]
++        && !borg.trait[BI_ISPOISONED] && !borg.trait[BI_ISCUT]) {
+         /* rest here until lift off */
+         borg_note("# Resting for Recall.");
+         borg_keypress('R');
+@@ -1082,6 +1083,10 @@ bool borg_caution(void)
+         return true;
+     }
+ 
++    /* Waiting for recall but not resting: the heal is skipped when fleeing */
++    if (borg.goal.fleeing && borg.goal.recalling && borg_heal(pos_danger))
++        return true;
++
+     /* If I am waiting for recall in town */
+     if (borg.goal.recalling && borg.goal.recalling <= (borg_game_ratio * 2)
+         && !borg.trait[BI_CDEPTH]) {
+-- 
+2.43.0
+

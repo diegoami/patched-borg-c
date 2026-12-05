@@ -1936,11 +1936,13 @@
         "2c96f8d3a"
       ],
       "patch": "patches/0102-flowkill-per-monster.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "888ba7ff62b50839507096fac2c40e4d8c1e2f5b",
       "verification": "docs/measurement/FLOWKILLHALL-98.md",
       "credit": "Diego Amicabile (native proposal/evidence)",
-      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; hall and leak flip, hallctl and reverse byte-identical. Unconditional change in shared flow-kill code: no mode gate to prove; per-mode cohort attribution belongs to the batch/zoo arms (issue 54). carried/open+patch-active after merge"
+      "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; hall and leak flip, hallctl and reverse byte-identical. Unconditional change in shared flow-kill code: no mode gate to prove; per-mode cohort attribution belongs to the batch/zoo arms (issue 54). carried/open+patch-active after merge; RETIRED 2026-12-05: official 380ab30 (the same author's fix, in the history since the 57ec343de import) now replaces this hunk in the product; hall and leak fail with the fix reversed and pass with the upstream form, hallctl and reverse identical in all three phases, 331/331 local matrix logs byte-identical to the carry build",
+      "retired_by_upstream": "angband/angband 380ab30383abd8e8d184882c96d689d83f6fec86",
+      "retirement_verification": "docs/measurement/RETIRE-0102-0147.md"
     },
     {
       "id": "HITCHANCE-63",
@@ -2718,11 +2720,13 @@
         "8f4ea49e8bc783f41a8b859b893afd1437036946"
       ],
       "patch": "patches/0147-tracked-health-bar.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "fe87334e117cfc744fa30e378b9a41abca902089",
       "verification": "docs/measurement/KILLPOWER-662.md",
       "credit": "Diego Amicabile (native fix and verification); backwardsEric (health-bar rounding review)",
-      "verification_status": "Source patch ID matches exactly. Fifteen saved cases verified across the original profile and four explicit configurations, including before/after ranged decision and live crossing. Three full-health controls identical per profile. Native 966/966 + 5/5; 371 matrix logs identical to the pre-carry product. Exact-zero HP damage cap is separate."
+      "verification_status": "Source patch ID matches exactly. Fifteen saved cases verified across the original profile and four explicit configurations, including before/after ranged decision and live crossing. Three full-health controls identical per profile. Native 966/966 + 5/5; 371 matrix logs identical to the pre-carry product. Exact-zero HP damage cap is separate.; RETIRED 2026-12-05: official 53a2faa carries the same change as the first two carried hunks; the product already contained it byte for byte (cherry-pick onto the carry build is empty). The exact-zero HP damage cap stays carried separately as 0148",
+      "retired_by_upstream": "angband/angband 53a2faa393850935de35be94076f63741494f55c",
+      "retirement_verification": "docs/measurement/RETIRE-0102-0147.md"
     },
     {
       "id": "ZEROHP-681",

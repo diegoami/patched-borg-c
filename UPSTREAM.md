@@ -156,8 +156,9 @@ dialogs, headers and doxygen comments, monster recall frightened text,
 learnable REGENERATE, chest-trap parsing, artifact activation message,
 Windows paint crash, option page indexing, randart tv_freq).
 
-Upstream Borg commits not taken (reviewed only as skipped, not audited
-against our carries): `380ab30` flow_kill per monster, `9e4fdff` repeated
+Upstream Borg commits not taken (audited against our carries in
+[docs/measurement/AUDIT-SKIPPED-BORG-57EC343.md](docs/measurement/AUDIT-SKIPPED-BORG-57EC343.md),
+consumer #572): `380ab30` flow_kill per monster, `9e4fdff` repeated
 commands, `53a2faa` health-bar monster health, `f514618` no Recall rest
 while poisoned/cut, `d6649b9` Borg brand, `559d1c5` light-map radius,
 `2512255` haste handling. No carry is retired by this import: a carry is

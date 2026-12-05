@@ -622,6 +622,9 @@ def main():
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--only', action='append', default=[],
                    help='run only these groups (repeatable; smoke tests)')
+    p.add_argument('--skip-kit', action='store_true',
+                   help='run only the local groups; the kit groups fetch fixtures '
+                        'at tracker commits that a shallow clone lacks')
     args = p.parse_args()
     build = args.build.resolve()
     objects = sorted((build / 'CMakeFiles/OurCoreLib.dir').rglob('*.o')) + \
@@ -671,7 +674,7 @@ def main():
         report['total_cases'] += len(cases)
 
     for name, ref, opts in KIT_GROUPS:
-        if args.only and name not in args.only:
+        if args.skip_kit or (args.only and name not in args.only):
             continue
         print(name, flush=True)
         opts = dict(opts)

@@ -65,6 +65,17 @@ Carry `0154` is official `2512255` (haste handling), hand-merged without its
 move of the message block, plus a pain-message guard it needs; see
 [the record](../docs/measurement/HASTE-2512255.md).
 
+Carry `0029` (light modifier counted once) is retired by official `d6649b9`,
+which deletes the same line (found by the milestone 17 review); see
+[the record](../docs/measurement/RETIRE-0029.md). Its patch file stays for
+history.
+
+Patch artifact `0018` (detect panel bounds) predates carry `0152`, which renamed
+the global `borg_failure` to `borg.status.failure`: two of its hunks use that
+identifier as context, so the file no longer reverse-applies. The fix itself is
+unchanged in the tree (`detect_panel_ok` in `borg-update.c`); the artifact is
+kept as the historical record rather than rewritten.
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

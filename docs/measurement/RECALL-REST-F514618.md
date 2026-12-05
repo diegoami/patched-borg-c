@@ -71,4 +71,5 @@ logs byte-identical to `main`, including the I-002 `fleeheal-408` group
 - The first draft of the fixture found that `borg_check_rest()` also needs
   two food items; the I-002 fixture only rests because its potions count as
   food. The rations here make the control honest.
-- Tracker-kit matrix groups (40 cases) were not run in this shallow clone.
+- Tracker-kit matrix groups (40 cases) were not run in this shallow clone; the milestone 17 package ran all 371 cases at the snapshot ([IMPACT-MILESTONE17.md](IMPACT-MILESTONE17.md)).
+- The per-mode play effect is not measured; it is requested in [borg-zoo#989](https://github.com/diegoami/borg-zoo/issues/989).

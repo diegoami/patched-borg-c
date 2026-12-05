@@ -565,12 +565,14 @@
         "497d92665d6d688c89faf1b58b0103442d651fb9"
       ],
       "patch": "patches/0029-light-modifier-once.patch",
-      "patch_active": true,
+      "patch_active": false,
       "evidence_ref": "f1e899b66b383b19ab2d69b4d7ffbb2148ba5444",
       "verification": "docs/measurement/LIGHT-MODIFIER.md",
       "credit": "borg-rs (lead); Diego Amicabile (native validation/proposal/evidence)",
-      "verification_status": "merged; verified and measured; carried/open+patch-active",
-      "merge_commit": "958f9744b86a094dd7491ddaf0cfa9c9247a1fda"
+      "verification_status": "merged; verified and measured; carried/open+patch-active; RETIRED 2026-12-05: official d6649b9 (carried as 0153) deletes the same duplicate line and the product light block equals official master 57ec343de byte for byte; the light matrix group reads bi_light 8 with the hunk reversed and 4 as it stands, torch control 2 in both",
+      "merge_commit": "958f9744b86a094dd7491ddaf0cfa9c9247a1fda",
+      "retired_by_upstream": "angband/angband d6649b9fcce5963d326c4383d57e783dcb32a604",
+      "retirement_verification": "docs/measurement/RETIRE-0029.md"
     },
     {
       "id": "CBUG-0312",
@@ -2841,7 +2843,7 @@
     {
       "id": "HASTE-2512255",
       "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/582",
-      "source_issue": "none: official commit by agoodman00, found by the consumer audit; its relocation of the message block is an upstream defect not yet reported",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/647 (the pain-message guard 6afb44eb); the official commit is by agoodman00, found by the consumer audit; its relocation of the message block is reported as https://github.com/diegoami/neo-angband-tracker/issues/695",
       "source_head": "25122558fc599061ec23787cfa28802039896b08",
       "source_commits": [
         "25122558fc599061ec23787cfa28802039896b08"
@@ -2859,8 +2861,8 @@
     }
   ],
   "upstream_import": {
-    "official_head": "c14fa18b0c94c29904ce834f243a5d2af1152935",
-    "previous_import": "574b618c3bfec595f3503a58f8e488b1c4ae3a46",
+    "official_head": "57ec343debeb743092e1b58de48eaeb1255268b0",
+    "previous_import": "c14fa18b0c94c29904ce834f243a5d2af1152935",
     "previous_baseline": "e473720ed88a0f0c7ca66815cef3000eb4a38bc3"
   }
 }

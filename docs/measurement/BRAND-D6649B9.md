@@ -49,7 +49,7 @@ normal-only configurations; the fixture shows it in all four profiles. None is
 unreachable. The effect on one fixture valuation is in the next section; the
 effect on survival or depth is not measured in any configuration, and a
 branded weapon's changed valuation can change which weapon is wielded, so that
-is owed to the zoo arms (zoo issue 54).
+is owed to the zoo arms ([borg-zoo#989](https://github.com/diegoami/borg-zoo/issues/989)).
 
 ## Gates
 
@@ -75,4 +75,4 @@ archive log differs by its timestamp only.)
   adjustment; they are carried as written.
 - The race-resist hunk (`BI_RACID`) is not exercised: no race has an elemental
   resist in `p_race.txt`.
-- Tracker-kit matrix groups (40 cases) were not run in this shallow clone.
+- Tracker-kit matrix groups (40 cases) were not run in this shallow clone; the milestone 17 package ran all 371 cases at the snapshot ([IMPACT-MILESTONE17.md](IMPACT-MILESTONE17.md)).

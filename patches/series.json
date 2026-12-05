@@ -2801,6 +2801,24 @@
       "verification": "docs/measurement/RECALL-REST-F514618.md",
       "credit": "diegoami (official fix); native fixture and evidence by the consumer lane",
       "verification_status": "Verified on a new native fixture, 32 cases (eight per profile in unrestricted, munchkin, Lunal and normal): poisoned or cut, calm or fleeing, no cure in the pack, queue the Recall rest before and none after in every profile; healthy, cure-in-pack and real-danger controls identical before and after. Native 967/967 + 5/5; 331 local matrix logs byte-identical. The second hunk (heal while fleeing and waiting) showed no difference on any fixture. Whole-run effect not measured."
+    },
+    {
+      "id": "NOREPEAT-9E4FDFF",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/578",
+      "source_issue": "none: official commit by agoodman00, found by the consumer audit",
+      "source_head": "9e4fdff22be2e803850bccc43e28460b743ff080",
+      "source_commits": [
+        "9e4fdff22be2e803850bccc43e28460b743ff080"
+      ],
+      "applied_commits": [
+        "fee0698e0d59bd96bd88e98b076576b617ff583f"
+      ],
+      "patch": "patches/0152-no-repeat-device-commands.patch",
+      "patch_active": true,
+      "evidence_ref": "fee0698e0d59bd96bd88e98b076576b617ff583f",
+      "verification": "docs/measurement/NO-REPEAT-9E4FDFF.md",
+      "credit": "Adam Goodman (official commit); native fixture and evidence by the consumer lane",
+      "verification_status": "Verified on a new native fixture: staff and rod, twelve seeds, in the unrestricted, munchkin, Lunal and normal profiles (96 cases). Before, a failed device command repeats on its own (rod seed 1: eight failures, nine game turns); after, every case takes exactly one game turn, with the three-key repeat prefix queued. Seeds that succeed first time are identical controls. Native 967/967 + 5/5; 331 matrix rows identical, five logs differ only by the three-key prefix. Wands and activations not exercised. Whole-run effect not measured."
     }
   ],
   "upstream_import": {

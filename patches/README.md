@@ -53,6 +53,10 @@ Carry `0151` is official `f514618` (no Recall rest while poisoned or cut),
 adopted from the audit of the commits the import skipped; see
 [the record](../docs/measurement/RECALL-REST-F514618.md).
 
+Carry `0152` is official `9e4fdff` (no auto-repeat of Borg device commands),
+adopted from the same audit; see
+[the record](../docs/measurement/NO-REPEAT-9E4FDFF.md).
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

@@ -10,14 +10,20 @@ it behave the same as that carry on the carry's own fixtures, and what would
 adopting it change. It changes no product file. Nothing here retires a carry
 or adopts a commit; those are recommendations for the owner.
 
+**Status (2026-12-05):** the owner chose to merge the skipped commits in while keeping
+our carries (step 5 of this audit). `380ab30` and `53a2faa` retired carries 0102
+and 0147; `f514618`, `9e4fdff`, `d6649b9` and `2512255` are carries 0151 to 0154;
+`559d1c5` needs nothing adopted (0150 kept, its other hunk already on `main`).
+The table below is the audit as first written, updated in its last column.
+
 ## Result
 
 | Upstream commit | Overlapping carry | Finding | Recommendation |
 | --- | --- | --- | --- |
 | `380ab30` per-monster state in `borg_flow_kill()` | 0102 FLOWKILLHALL-98 | Same behaviour: 331 matrix cases, no row or log difference | Retire 0102 in favour of the upstream form |
 | `53a2faa` monster health from the health bar | 0147 KILLPOWER-662 | `main` already contains every change of the commit: the cherry-pick is empty | Retire 0147; no code change |
-| `559d1c5` light map radius | 0150 LIGHTMAP-644 | Not equivalent: the upstream form fails 5 of the 7 geometry fixtures that the carry passes | Keep 0150 |
-| `2512255` haste handling | 0120 LUNALTELE-193, 0071 PAINMSG-197 and the knockout reaction path (all in `borg-messages.c`) | Upstream wins every conflict: 13 matrix cases in three carry groups fail | Keep skipped; adopting needs a hand merge |
+| `559d1c5` light map radius | 0150 LIGHTMAP-644 | Not equivalent: the upstream form fails 5 of the 7 geometry fixtures that the carry passes | Kept 0150. Its other hunk (`borg-light.c`) is already on `main` as our own `b571bc02`: nothing to adopt |
+| `2512255` haste handling | 0120 LUNALTELE-193, 0071 PAINMSG-197 and the knockout reaction path (all in `borg-messages.c`) | Upstream wins every conflict: 13 matrix cases in three carry groups fail. Cause: the commit moves the whole monster-message block inside the Word of Destruction handler | Hand-merged without that move, with a pain-message guard: carried as 0154, [#582](https://github.com/diegoami/patched-borg-c/issues/582) |
 | `9e4fdff` repeated commands | none | Clean apply; item-use keys gain a `0 1 Enter` prefix; fixture rows unchanged | Carried as 0152, [#578](https://github.com/diegoami/patched-borg-c/issues/578) |
 | `f514618` no Recall rest while poisoned or cut | none | Clean apply; no fixture exercises it | Candidate bug carry: needs a source issue and a fixture (carried as 0151, [#576](https://github.com/diegoami/patched-borg-c/issues/576)) |
 | `d6649b9` brand handling | none | Clean apply; one swap valuation changes (113399 to 118799) | Carried as 0153, [#580](https://github.com/diegoami/patched-borg-c/issues/580) |
@@ -101,8 +107,10 @@ files). Applied with upstream winning the conflicts, the build passes but
 three groups regress: `knockout` 4 cases (reaction counts 7/3/4/6 become
 4/1/2/4), `painmsg-197` 6 cases (`recognised` 1 to 0) and `lunaltele-193` 3
 cases (`lunal_after` 0 to 1). The removed lines include the carries' message
-handling. The haste change itself cannot be taken without a manual merge that
-keeps those carries.
+handling. The haste change itself is taken by a manual merge that keeps those carries
+(carry 0154, [HASTE-2512255.md](HASTE-2512255.md)): the failures come from the
+commit moving the whole monster-message block (about 220 lines) inside the
+handler for "There is a searing blast of light!", not from the haste change.
 
 ### `9e4fdff` repeated commands
 

@@ -3,8 +3,9 @@
 
 Phases: fixed (all cases right), before (a build without the haste handling:
 every effect case wrong, the no-effect control right) and unguarded (the haste
-handling without the message-order guard: same expectation as before for the
-flag left behind after the effect ends).
+handling without the message-order guard: the two "You feel yourself ..." end
+messages, haste and slow, are taken for a monster's pain, so their effects
+outlive them; the other three cases are right).
 """
 import argparse
 import os
@@ -80,19 +81,20 @@ def main():
                 good = right == 0
                 wrong += not right
             else:
-                # Unguarded: the speed during the effect is right, but a flag
-                # outlives a haste that ended (fast, sprint, terror).
-                good = right == 0 if case in ("fast", "sprint", "terror") else True
-                wrong += (case in ("fast", "sprint", "terror")) and not right
+                # Unguarded: the speed during the effect is right, but the
+                # effect outlives its end message for haste and slow.
+                stuck = case in ("fast", "slow")
+                good = right == (0 if stuck else 1)
+                wrong += stuck and not right
             problems += not good
             print(f"{args.phase}/{profile}/{case}: {text} right={right}"
                   f"{'' if good else '  UNEXPECTED'}", flush=True)
         if args.phase == "before" and wrong < 5:
             problems += 1
             print(f"before/{profile}: fewer than five effects misread", flush=True)
-        if args.phase == "unguarded" and wrong < 3:
+        if args.phase == "unguarded" and wrong < 2:
             problems += 1
-            print(f"unguarded/{profile}: no haste flag outlived its effect", flush=True)
+            print(f"unguarded/{profile}: no effect outlived its end message", flush=True)
     if problems:
         raise SystemExit(f"{problems} unexpected result(s)")
 

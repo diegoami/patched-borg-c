@@ -1,0 +1,936 @@
+From 36300222d05ae5063505ac9051bb4e2d5f13414c Mon Sep 17 00:00:00 2001
+From: agoodman00 <goodman.adam@gmail.com>
+Date: Sun, 29 Nov 2026 12:30:48 -0800
+Subject: [PATCH] Borg brand
+
+This should be much closer to the right answer for brands. Might need to go back and adjust the "power" calculation for brands (given that it is arbitrary) but I think now branded items will be calculated correctly as far as being marked as having the right brand.
+
+(cherry picked from commit d6649b9fcce5963d326c4383d57e783dcb32a604)
+---
+ src/borg/borg-fight-attack.c |  17 ++-
+ src/borg/borg-fight-perm.c   |   2 +-
+ src/borg/borg-flow-stairs.c  |   4 +-
+ src/borg/borg-item-analyze.c |  39 +++++-
+ src/borg/borg-item.c         | 101 +++++++++++++-
+ src/borg/borg-item.h         |  18 ++-
+ src/borg/borg-log.c          |  86 +++++++++---
+ src/borg/borg-power.c        |  30 ++++-
+ src/borg/borg-trait-swap.c   | 254 ++++++++++++++++++++++++-----------
+ src/borg/borg-trait.c        |  47 ++++---
+ src/borg/borg-trait.h        |  15 ++-
+ src/borg/borg.txt            |  14 +-
+ 12 files changed, 481 insertions(+), 146 deletions(-)
+
+diff --git a/src/borg/borg-fight-attack.c b/src/borg/borg-fight-attack.c
+index 52677c98..3afb7fd2 100644
+--- a/src/borg/borg-fight-attack.c
++++ b/src/borg/borg-fight-attack.c
+@@ -131,7 +131,12 @@ int borg_thrust_damage_one(int i)
+     mult = 1;
+ 
+     if (((borg.trait[BI_WS_ANIMAL]) && (rf_has(r_ptr->flags, RF_ANIMAL)))
+-        || ((borg.trait[BI_WS_EVIL]) && (rf_has(r_ptr->flags, RF_EVIL))))
++        || ((borg.trait[BI_WS_EVIL]) && (rf_has(r_ptr->flags, RF_EVIL)))
++        || ((borg.trait[BI_WB_ACID2]) && !(rf_has(r_ptr->flags, RF_IM_ACID)))
++        || ((borg.trait[BI_WB_FIRE2]) && !(rf_has(r_ptr->flags, RF_IM_FIRE)))
++        || ((borg.trait[BI_WB_COLD2]) && !(rf_has(r_ptr->flags, RF_IM_COLD)))
++        || ((borg.trait[BI_WB_POIS2]) && !(rf_has(r_ptr->flags, RF_IM_POIS)))
++        || ((borg.trait[BI_WB_ELEC2]) && !(rf_has(r_ptr->flags, RF_IM_ELEC))))
+         mult = 2;
+     if (((borg.trait[BI_WS_UNDEAD]) && (rf_has(r_ptr->flags, RF_UNDEAD)))
+         || ((borg.trait[BI_WS_DEMON]) && (rf_has(r_ptr->flags, RF_DEMON)))
+@@ -139,11 +144,11 @@ int borg_thrust_damage_one(int i)
+         || ((borg.trait[BI_WS_TROLL]) && (rf_has(r_ptr->flags, RF_TROLL)))
+         || ((borg.trait[BI_WS_GIANT]) && (rf_has(r_ptr->flags, RF_GIANT)))
+         || ((borg.trait[BI_WS_DRAGON]) && (rf_has(r_ptr->flags, RF_DRAGON)))
+-        || ((borg.trait[BI_WB_ACID]) && !(rf_has(r_ptr->flags, RF_IM_ACID)))
+-        || ((borg.trait[BI_WB_FIRE]) && !(rf_has(r_ptr->flags, RF_IM_FIRE)))
+-        || ((borg.trait[BI_WB_COLD]) && !(rf_has(r_ptr->flags, RF_IM_COLD)))
+-        || ((borg.trait[BI_WB_POIS]) && !(rf_has(r_ptr->flags, RF_IM_POIS)))
+-        || ((borg.trait[BI_WB_ELEC]) && !(rf_has(r_ptr->flags, RF_IM_ELEC))))
++        || ((borg.trait[BI_WB_ACID3]) && !(rf_has(r_ptr->flags, RF_IM_ACID)))
++        || ((borg.trait[BI_WB_FIRE3]) && !(rf_has(r_ptr->flags, RF_IM_FIRE)))
++        || ((borg.trait[BI_WB_COLD3]) && !(rf_has(r_ptr->flags, RF_IM_COLD)))
++        || ((borg.trait[BI_WB_POIS3]) && !(rf_has(r_ptr->flags, RF_IM_POIS)))
++        || ((borg.trait[BI_WB_ELEC3]) && !(rf_has(r_ptr->flags, RF_IM_ELEC))))
+         mult = 3;
+     if (((borg.trait[BI_WK_UNDEAD]) && (rf_has(r_ptr->flags, RF_UNDEAD)))
+         || ((borg.trait[BI_WK_DEMON]) && (rf_has(r_ptr->flags, RF_DEMON)))
+diff --git a/src/borg/borg-fight-perm.c b/src/borg/borg-fight-perm.c
+index f7210297..e17a84ab 100644
+--- a/src/borg/borg-fight-perm.c
++++ b/src/borg/borg-fight-perm.c
+@@ -534,7 +534,7 @@ static int borg_perma_aux_venom(void)
+         fail_allowed = 15;
+ 
+     /* already smiting */
+-    if (borg.temp.venom || borg.trait[BI_WB_POIS])
++    if (borg.temp.venom || borg.trait[BI_WB_POIS2] || borg.trait[BI_WB_POIS3])
+         return 0;
+ 
+     /* Cant when Blind */
+diff --git a/src/borg/borg-flow-stairs.c b/src/borg/borg-flow-stairs.c
+index 14dfec9a..4eb77500 100644
+--- a/src/borg/borg-flow-stairs.c
++++ b/src/borg/borg-flow-stairs.c
+@@ -315,8 +315,8 @@ bool borg_prep_leave_level_spells(void)
+     }
+ 
+     /* Cast Venom just before returning to dungeon */
+-    if (!borg.temp.venom && !borg.trait[BI_WB_POIS]
+-        && borg_spell_fail(VENOM, 15)) {
++    if (!borg.temp.venom && !borg.trait[BI_WB_POIS2]
++        && !borg.trait[BI_WB_POIS3] && borg_spell_fail(VENOM, 15)) {
+         borg_note("# Casting Venom before leaving level.");
+         borg.no_rest_prep = 18000;
+         return true;
+diff --git a/src/borg/borg-item-analyze.c b/src/borg/borg-item-analyze.c
+index e175f730..0edf6d83 100644
+--- a/src/borg/borg-item-analyze.c
++++ b/src/borg/borg-item-analyze.c
+@@ -505,9 +505,44 @@ void borg_item_analyze(
+     if (o->slays)
+         borg_set_slays(item, o);
+ 
++    /* Make the assumption that brand resistances are the same as the
++     * the brand type.*/
+     if (o->brands) {
+-        for (i = 0; i < z_info->brand_max; i++)
+-            item->brands[i] = o->brands[i];
++        for (i = 0; i < z_info->brand_max; i++) {
++            if (o->brands[i]) {
++                if (brands[i].resist_flag == RF_IM_ACID) {
++                    if (brands[i].multiplier == 2) {
++                        item->brands[BORG_BRAND_ACID2] = true;
++                    } else {
++                        item->brands[BORG_BRAND_ACID3] = true;
++                    }
++                } else if (brands[i].resist_flag == RF_IM_FIRE) {
++                    if (brands[i].multiplier == 2) {
++                        item->brands[BORG_BRAND_FIRE2] = true;
++                    } else {
++                        item->brands[BORG_BRAND_FIRE3] = true;
++                    }
++                } else if (brands[i].resist_flag == RF_IM_COLD) {
++                    if (brands[i].multiplier == 2) {
++                        item->brands[BORG_BRAND_COLD2] = true;
++                    } else {
++                        item->brands[BORG_BRAND_COLD3] = true;
++                    }
++                } else if (brands[i].resist_flag == RF_IM_ELEC) {
++                    if (brands[i].multiplier == 2) {
++                        item->brands[BORG_BRAND_ELEC2] = true;
++                    } else {
++                        item->brands[BORG_BRAND_ELEC3] = true;
++                    }
++                } else if (brands[i].resist_flag == RF_IM_POIS) {
++                    if (brands[i].multiplier == 2) {
++                        item->brands[BORG_BRAND_POIS2] = true;
++                    } else {
++                        item->brands[BORG_BRAND_POIS3] = true;
++                    }
++                }
++            }
++        }
+     }
+ 
+     /* check if we know this is the one ring */
+diff --git a/src/borg/borg-item.c b/src/borg/borg-item.c
+index 9688b531..3efb6d16 100644
+--- a/src/borg/borg-item.c
++++ b/src/borg/borg-item.c
+@@ -21,8 +21,10 @@
+ 
+ #ifdef ALLOW_BORG
+ 
++#include "../obj-slays.h"
+ #include "../ui-menu.h"
+ 
++#include "borg-init.h"
+ #include "borg-inventory.h"
+ #include "borg-io.h"
+ #include "borg-item-val.h"
+@@ -82,7 +84,7 @@ void borg_deinscribe(int i)
+             /* Choose the item */
+             borg_keypress(all_letters_nohjkl[i - INVEN_WIELD]);
+ 
+-        } 
++        }
+         else {
+             for (int j = 0; j <= INVEN_FEET; j++) {
+                 /* Go to quiver (if necessary) */
+@@ -135,6 +137,103 @@ void borg_find_all_items(void) {
+  */
+ void borg_init_item(void)
+ {
++    if (BORG_BRAND_MAX != z_info->brand_max) {
++        borg_note(format(
++            "borg init failure BORG_BRAND_MAX (%d) != z_info->brand_max (%d)",
++            BORG_BRAND_MAX, z_info->brand_max));
++        borg_init_failure = true;
++    }
++    for (int i = 1; i < BORG_BRAND_MAX; i++) {
++        if (brands[i].multiplier == 2) {
++            if (brands[i].resist_flag == RF_IM_ACID) {
++                if (i != BORG_BRAND_ACID2) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_ACID2 (%d) != %d",
++                            BORG_BRAND_ACID2, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_ELEC) {
++                if (i != BORG_BRAND_ELEC2) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_ELEC2 (%d) != %d",
++                            BORG_BRAND_ELEC2, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_FIRE) {
++                if (i != BORG_BRAND_FIRE2) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_FIRE2 (%d) != %d",
++                            BORG_BRAND_FIRE2, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_POIS) {
++                if (i != BORG_BRAND_POIS2) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_POIS2 (%d) != %d",
++                            BORG_BRAND_POIS2, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_COLD)
++            {
++                if (i != BORG_BRAND_COLD2) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_COLD2 (%d) != %d",
++                            BORG_BRAND_COLD2, i));
++                    borg_init_failure = true;
++                }
++            }
++            else
++            {
++                borg_note(format("borg init failure unknown brand %d", i));
++                borg_init_failure = true;
++            }
++        } else if (brands[i].multiplier == 3) {
++            if (brands[i].resist_flag == RF_IM_ACID) {
++                if (i != BORG_BRAND_ACID3) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_ACID3 (%d) != %d",
++                            BORG_BRAND_ACID3, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_ELEC) {
++                if (i != BORG_BRAND_ELEC3) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_ELEC3 (%d) != %d",
++                            BORG_BRAND_ELEC3, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_FIRE) {
++                if (i != BORG_BRAND_FIRE3) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_FIRE3 (%d) != %d",
++                            BORG_BRAND_FIRE3, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_POIS) {
++                if (i != BORG_BRAND_POIS3) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_POIS3 (%d) != %d",
++                            BORG_BRAND_POIS3, i));
++                    borg_init_failure = true;
++                }
++            } else if (brands[i].resist_flag == RF_IM_COLD) {
++                if (i != BORG_BRAND_COLD3) {
++                    borg_note(
++                        format("borg init failure BORG_BRAND_COLD3 (%d) != %d",
++                            BORG_BRAND_COLD3, i));
++                    borg_init_failure = true;
++                }
++            } else {
++                borg_note(format("borg init failure unknown brand %d", i));
++                borg_init_failure = true;
++            }
++        } else {
++            borg_note(format("borg init failure unknown brand %s multiplier %d",
++                brands[i].name, brands[i].multiplier));
++            borg_init_failure = true;
++        }
++    }
++
+     /*** Item/Ware arrays ***/
+ 
+     /* Make the inventory array */
+diff --git a/src/borg/borg-item.h b/src/borg/borg-item.h
+index d0320c55..4d691f2d 100644
+--- a/src/borg/borg-item.h
++++ b/src/borg/borg-item.h
+@@ -63,6 +63,22 @@ enum {
+     BORG_CURSE_MAX                      = 28,
+ };
+ 
++enum {
++    BORG_BRAND_NONE  = 0,
++    BORG_BRAND_POIS2 = 1,
++    BORG_BRAND_COLD2 = 2,
++    BORG_BRAND_FIRE2 = 3,
++    BORG_BRAND_ELEC2 = 4,
++    BORG_BRAND_ACID2 = 5,
++    BORG_BRAND_POIS3 = 6,
++    BORG_BRAND_COLD3 = 7,
++    BORG_BRAND_FIRE3 = 8,
++    BORG_BRAND_ELEC3 = 9,
++    BORG_BRAND_ACID3 = 10,
++    BORG_BRAND_MAX   = 11,
++};
++
++
+ /*
+  * A structure holding information about an object.  120 bytes.
+  *
+@@ -121,7 +137,7 @@ struct borg_item {
+     bitflag             flags[OF_SIZE]; /**< Object flags */
+     int16_t             modifiers[OBJ_MOD_MAX]; /**< Object modifiers*/
+     struct element_info el_info[ELEM_MAX]; /**< Object element info */
+-    bool                brands[254]; /**< Flag absence/presence of each brand */
++    int16_t             brands[BORG_BRAND_MAX]; /**< Flag absence/presence of each brand */
+     /* HACK this should be dynamic but we don't know when borg_item's go away */
+     int slays[RF_MAX]; /**< power of slays based on race flag */
+ };
+diff --git a/src/borg/borg-log.c b/src/borg/borg-log.c
+index 9dbff374..f0bb040c 100644
+--- a/src/borg/borg-log.c
++++ b/src/borg/borg-log.c
+@@ -1009,29 +1009,75 @@ void borg_display_status(void)
+                 attr = COLOUR_SLATE;
+             Term_putstr(22, 12, -1, attr, "Dragon");
+ 
+-            if (borg.trait[BI_WB_ACID])
+-                attr = COLOUR_BLUE;
+-            else
+-                attr = COLOUR_SLATE;
+-            Term_putstr(1, 13, -1, attr, "Acid");
++            if (borg.trait[BI_WB_ACID2] && !borg.trait[BI_WB_ACID3]) {
++                if (borg.trait[BI_WB_ACID2])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(1, 13, -1, attr, "Acid2");
++            } else {
++                if (borg.trait[BI_WB_ACID3])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(1, 13, -1, attr, "Acid3");
++            }
+ 
+-            if (borg.trait[BI_WB_COLD])
+-                attr = COLOUR_BLUE;
+-            else
+-                attr = COLOUR_SLATE;
+-            Term_putstr(8, 13, -1, attr, "Cold");
++            if (borg.trait[BI_WB_COLD2] && !borg.trait[BI_WB_COLD3]) {
++                if (borg.trait[BI_WB_COLD2])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(8, 13, -1, attr, "Cold2");
++            } else {
++                if (borg.trait[BI_WB_COLD3])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(8, 13, -1, attr, "Cold3");
++            }
+ 
+-            if (borg.trait[BI_WB_ELEC])
+-                attr = COLOUR_BLUE;
+-            else
+-                attr = COLOUR_SLATE;
+-            Term_putstr(15, 13, -1, attr, "Elec");
++            if (borg.trait[BI_WB_ELEC2] && !borg.trait[BI_WB_ELEC3]) {
++                if (borg.trait[BI_WB_ELEC2])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(15, 13, -1, attr, "Elec2");
++            } else {
++                if (borg.trait[BI_WB_ELEC3])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(15, 13, -1, attr, "Elec3");
++            }
+ 
+-            if (borg.trait[BI_WB_FIRE])
+-                attr = COLOUR_BLUE;
+-            else
+-                attr = COLOUR_SLATE;
+-            Term_putstr(22, 13, -1, attr, "Fire");
++            if (borg.trait[BI_WB_FIRE2] && !borg.trait[BI_WB_FIRE3]) {
++                if (borg.trait[BI_WB_FIRE2])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(22, 13, -1, attr, "Fire2");
++            } else {
++                if (borg.trait[BI_WB_FIRE3])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(22, 13, -1, attr, "Fire3");
++            }
++
++            if (borg.trait[BI_WB_POIS2] && !borg.trait[BI_WB_POIS3]) {
++                if (borg.trait[BI_WB_POIS2])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(1, 14, -1, attr, "Pois2");
++            } else {
++                if (borg.trait[BI_WB_POIS3])
++                    attr = COLOUR_BLUE;
++                else
++                    attr = COLOUR_SLATE;
++                Term_putstr(1, 14, -1, attr, "Pois3");
++            }
+ 
+             /* Display the Concerns */
+             Term_putstr(36, 10, -1, COLOUR_WHITE, "Concerns:");
+diff --git a/src/borg/borg-power.c b/src/borg/borg-power.c
+index ab50c7a1..08ee8af5 100644
+--- a/src/borg/borg-power.c
++++ b/src/borg/borg-power.c
+@@ -118,14 +118,32 @@ static int32_t borg_power_equipment(void)
+         value += (dam * 6) / 2;
+     if (borg.trait[BI_WS_GIANT])
+         value += (dam * 4) / 2;
+-    if (borg.trait[BI_WB_ACID])
++
++    /* elemental brands */
++    /* x2 for the vulnerable */
++    if (borg.trait[BI_WB_ACID2])
+         value += (dam * 4) / 2;
+-    if (borg.trait[BI_WB_ELEC])
++    if (borg.trait[BI_WB_ELEC2])
+         value += (dam * 5) / 2;
+-    if (borg.trait[BI_WB_FIRE])
+-        value += (dam * 3) / 2;
+-    if (borg.trait[BI_WB_COLD])
+-        value += (dam * 3) / 2;
++    if (borg.trait[BI_WB_FIRE2])
++        value += (dam * 4) / 2;
++    if (borg.trait[BI_WB_COLD2])
++        value += (dam * 4) / 2;
++    if (borg.trait[BI_WB_POIS2])
++        value += (dam * 6) / 2;
++
++    /* x3 for the vulnerable */
++    if (borg.trait[BI_WB_ACID3])
++        value += (dam * 5) / 2;
++    if (borg.trait[BI_WB_ELEC3])
++        value += (dam * 6) / 2;
++    if (borg.trait[BI_WB_FIRE3])
++        value += (dam * 5) / 2;
++    if (borg.trait[BI_WB_COLD3])
++        value += (dam * 5) / 2;
++    if (borg.trait[BI_WB_POIS3])
++        value += (dam * 7) / 2;
++
+     /* SOrc and STroll get 1/2 of reward now */
+     if (borg.trait[BI_WS_ORC])
+         value += (dam * 1) / 2;
+diff --git a/src/borg/borg-trait-swap.c b/src/borg/borg-trait-swap.c
+index 511ed51e..08f43295 100644
+--- a/src/borg/borg-trait-swap.c
++++ b/src/borg/borg-trait-swap.c
+@@ -50,11 +50,16 @@ uint8_t weapon_swap_slay_troll;
+ uint8_t weapon_swap_slay_giant;
+ uint8_t weapon_swap_slay_dragon;
+ uint8_t weapon_swap_impact;
+-uint8_t weapon_swap_brand_acid;
+-uint8_t weapon_swap_brand_elec;
+-uint8_t weapon_swap_brand_fire;
+-uint8_t weapon_swap_brand_cold;
+-uint8_t weapon_swap_brand_pois;
++uint8_t weapon_swap_brand_acid2;
++uint8_t weapon_swap_brand_elec2;
++uint8_t weapon_swap_brand_fire2;
++uint8_t weapon_swap_brand_cold2;
++uint8_t weapon_swap_brand_pois2;
++uint8_t weapon_swap_brand_acid3;
++uint8_t weapon_swap_brand_elec3;
++uint8_t weapon_swap_brand_fire3;
++uint8_t weapon_swap_brand_cold3;
++uint8_t weapon_swap_brand_pois3;
+ uint8_t weapon_swap_see_infra;
+ uint8_t weapon_swap_slow_digest;
+ uint8_t weapon_swap_aggravate;
+@@ -95,11 +100,16 @@ uint8_t armour_swap_slay_troll;
+ uint8_t armour_swap_slay_giant;
+ uint8_t armour_swap_slay_dragon;
+ uint8_t armour_swap_impact;
+-uint8_t armour_swap_brand_acid;
+-uint8_t armour_swap_brand_elec;
+-uint8_t armour_swap_brand_fire;
+-uint8_t armour_swap_brand_cold;
+-uint8_t armour_swap_brand_pois;
++uint8_t armour_swap_brand_acid2;
++uint8_t armour_swap_brand_elec2;
++uint8_t armour_swap_brand_fire2;
++uint8_t armour_swap_brand_cold2;
++uint8_t armour_swap_brand_pois2;
++uint8_t armour_swap_brand_acid3;
++uint8_t armour_swap_brand_elec3;
++uint8_t armour_swap_brand_fire3;
++uint8_t armour_swap_brand_cold3;
++uint8_t armour_swap_brand_pois3;
+ uint8_t armour_swap_see_infra;
+ uint8_t armour_swap_slow_digest;
+ uint8_t armour_swap_aggravate;
+@@ -210,11 +220,16 @@ void borg_notice_weapon_swap(void)
+         weapon_swap_slay_giant   = 0;
+         weapon_swap_slay_dragon  = 0;
+         weapon_swap_impact       = false;
+-        weapon_swap_brand_acid   = false;
+-        weapon_swap_brand_elec   = false;
+-        weapon_swap_brand_fire   = false;
+-        weapon_swap_brand_cold   = false;
+-        weapon_swap_brand_pois   = false;
++        weapon_swap_brand_acid2  = false;
++        weapon_swap_brand_elec2  = false;
++        weapon_swap_brand_fire2  = false;
++        weapon_swap_brand_cold2  = false;
++        weapon_swap_brand_pois2  = false;
++        weapon_swap_brand_acid3  = false;
++        weapon_swap_brand_elec3  = false;
++        weapon_swap_brand_fire3  = false;
++        weapon_swap_brand_cold3  = false;
++        weapon_swap_brand_pois3  = false;
+         weapon_swap_see_infra    = false;
+         weapon_swap_slow_digest  = false;
+         weapon_swap_aggravate    = false;
+@@ -288,16 +303,26 @@ void borg_notice_weapon_swap(void)
+             weapon_swap_slay_giant  = item->slays[RF_GIANT];
+             weapon_swap_slay_dragon = item->slays[RF_DRAGON];
+ 
+-            if (item->brands[ELEM_ACID])
+-                weapon_swap_brand_acid = true;
+-            if (item->brands[ELEM_ELEC])
+-                weapon_swap_brand_elec = true;
+-            if (item->brands[ELEM_FIRE])
+-                weapon_swap_brand_fire = true;
+-            if (item->brands[ELEM_COLD])
+-                weapon_swap_brand_cold = true;
+-            if (item->brands[ELEM_POIS])
+-                weapon_swap_brand_pois = true;
++            if (item->brands[BORG_BRAND_ACID2])
++                weapon_swap_brand_acid2 = true;
++            if (item->brands[BORG_BRAND_ELEC2])
++                weapon_swap_brand_elec2 = true;
++            if (item->brands[BORG_BRAND_FIRE2])
++                weapon_swap_brand_fire2 = true;
++            if (item->brands[BORG_BRAND_COLD2])
++                weapon_swap_brand_cold2 = true;
++            if (item->brands[BORG_BRAND_POIS2])
++                weapon_swap_brand_pois2 = true;
++            if (item->brands[BORG_BRAND_ACID3])
++                weapon_swap_brand_acid3 = true;
++            if (item->brands[BORG_BRAND_ELEC3])
++                weapon_swap_brand_elec3 = true;
++            if (item->brands[BORG_BRAND_FIRE3])
++                weapon_swap_brand_fire3 = true;
++            if (item->brands[BORG_BRAND_COLD3])
++                weapon_swap_brand_cold3 = true;
++            if (item->brands[BORG_BRAND_POIS3])
++                weapon_swap_brand_pois3 = true;
+ 
+             /* Affect infravision */
+             weapon_swap_see_infra += item->modifiers[OBJ_MOD_INFRA];
+@@ -394,7 +419,7 @@ void borg_notice_weapon_swap(void)
+             /* assume 2x base damage for x% of creatures */
+             dam = damage * 2 * borg.trait[BI_BLOWS];
+             /* reward SAnimal if no electric brand */
+-            if (!borg.trait[BI_WS_ANIMAL] && !borg.trait[BI_WB_ELEC]
++            if (!borg.trait[BI_WS_ANIMAL] && !borg.trait[BI_WB_ELEC2]
+                 && weapon_swap_slay_animal)
+                 v += (dam * weapon_swap_slay_animal) / 2;
+             if (!borg.trait[BI_WS_EVIL] && weapon_swap_slay_evil)
+@@ -418,16 +443,26 @@ void borg_notice_weapon_swap(void)
+             if (!borg.trait[BI_WS_DRAGON] && !borg.trait[BI_WK_DRAGON]
+                 && weapon_swap_slay_dragon)
+                 v += (dam * weapon_swap_slay_dragon) / 2;
+-            if (!borg.trait[BI_WB_ACID] && weapon_swap_brand_acid)
++            if (!borg.trait[BI_WB_ACID2] && weapon_swap_brand_acid2)
+                 v += (dam * 4) / 2;
+-            if (!borg.trait[BI_WB_ELEC] && weapon_swap_brand_elec)
++            if (!borg.trait[BI_WB_ELEC2] && weapon_swap_brand_elec2)
+                 v += (dam * 5) / 2;
+-            if (!borg.trait[BI_WB_FIRE] && weapon_swap_brand_fire)
++            if (!borg.trait[BI_WB_FIRE2] && weapon_swap_brand_fire2)
+                 v += (dam * 3) / 2;
+-            if (!borg.trait[BI_WB_COLD] && weapon_swap_brand_cold)
++            if (!borg.trait[BI_WB_COLD2] && weapon_swap_brand_cold2)
+                 v += (dam * 3) / 2;
+-            if (!borg.trait[BI_WB_POIS] && weapon_swap_brand_pois)
++            if (!borg.trait[BI_WB_POIS2] && weapon_swap_brand_pois2)
+                 v += (dam * 3) / 2;
++            if (!borg.trait[BI_WB_ACID3] && weapon_swap_brand_acid3)
++                v += (dam * 5) / 2;
++            if (!borg.trait[BI_WB_ELEC3] && weapon_swap_brand_elec3)
++                v += (dam * 6) / 2;
++            if (!borg.trait[BI_WB_FIRE3] && weapon_swap_brand_fire3)
++                v += (dam * 4) / 2;
++            if (!borg.trait[BI_WB_COLD3] && weapon_swap_brand_cold3)
++                v += (dam * 4) / 2;
++            if (!borg.trait[BI_WB_POIS3] && weapon_swap_brand_pois3)
++                v += (dam * 4) / 2;
+             /* Orcs and Trolls get the second half of the reward if SEvil is */
+             /* not possessed. */
+             if (!borg.trait[BI_WS_ORC] && !borg.trait[BI_WS_EVIL]
+@@ -567,11 +602,16 @@ void borg_notice_weapon_swap(void)
+     weapon_swap_slay_giant   = 0;
+     weapon_swap_slay_dragon  = 0;
+     weapon_swap_impact       = false;
+-    weapon_swap_brand_acid   = false;
+-    weapon_swap_brand_elec   = false;
+-    weapon_swap_brand_fire   = false;
+-    weapon_swap_brand_cold   = false;
+-    weapon_swap_brand_pois   = false;
++    weapon_swap_brand_acid2  = false;
++    weapon_swap_brand_elec2  = false;
++    weapon_swap_brand_fire2  = false;
++    weapon_swap_brand_cold2  = false;
++    weapon_swap_brand_pois2  = false;
++    weapon_swap_brand_acid3  = false;
++    weapon_swap_brand_elec3  = false;
++    weapon_swap_brand_fire3  = false;
++    weapon_swap_brand_cold3  = false;
++    weapon_swap_brand_pois3  = false;
+     weapon_swap_see_infra    = false;
+     weapon_swap_slow_digest  = false;
+     weapon_swap_aggravate    = false;
+@@ -658,16 +698,26 @@ void borg_notice_weapon_swap(void)
+     weapon_swap_slay_undead = item->slays[RF_UNDEAD];
+     weapon_swap_slay_demon  = item->slays[RF_DEMON];
+ 
+-    if (item->brands[ELEM_ACID])
+-        weapon_swap_brand_acid = true;
+-    if (item->brands[ELEM_ELEC])
+-        weapon_swap_brand_elec = true;
+-    if (item->brands[ELEM_FIRE])
+-        weapon_swap_brand_fire = true;
+-    if (item->brands[ELEM_COLD])
+-        weapon_swap_brand_cold = true;
+-    if (item->brands[ELEM_POIS])
+-        weapon_swap_brand_pois = true;
++    if (item->brands[BORG_BRAND_ACID2])
++        weapon_swap_brand_acid2 = true;
++    if (item->brands[BORG_BRAND_ELEC2])
++        weapon_swap_brand_elec2 = true;
++    if (item->brands[BORG_BRAND_FIRE2])
++        weapon_swap_brand_fire2 = true;
++    if (item->brands[BORG_BRAND_COLD2])
++        weapon_swap_brand_cold2 = true;
++    if (item->brands[BORG_BRAND_POIS2])
++        weapon_swap_brand_pois2 = true;
++    if (item->brands[BORG_BRAND_ACID3])
++        weapon_swap_brand_acid3 = true;
++    if (item->brands[BORG_BRAND_ELEC3])
++        weapon_swap_brand_elec3 = true;
++    if (item->brands[BORG_BRAND_FIRE3])
++        weapon_swap_brand_fire3 = true;
++    if (item->brands[BORG_BRAND_COLD3])
++        weapon_swap_brand_cold3 = true;
++    if (item->brands[BORG_BRAND_POIS3])
++        weapon_swap_brand_pois3 = true;
+ 
+     /* Affect infravision */
+     weapon_swap_see_infra += item->modifiers[OBJ_MOD_INFRA];
+@@ -810,11 +860,16 @@ void borg_notice_armour_swap(void)
+         armour_swap_slay_giant   = 0;
+         armour_swap_slay_dragon  = 0;
+         armour_swap_impact       = false;
+-        armour_swap_brand_acid   = false;
+-        armour_swap_brand_elec   = false;
+-        armour_swap_brand_fire   = false;
+-        armour_swap_brand_cold   = false;
+-        armour_swap_brand_pois   = false;
++        armour_swap_brand_acid2  = false;
++        armour_swap_brand_elec2  = false;
++        armour_swap_brand_fire2  = false;
++        armour_swap_brand_cold2  = false;
++        armour_swap_brand_pois2  = false;
++        armour_swap_brand_acid3  = false;
++        armour_swap_brand_elec3  = false;
++        armour_swap_brand_fire3  = false;
++        armour_swap_brand_cold3  = false;
++        armour_swap_brand_pois3  = false;
+         armour_swap_see_infra    = false;
+         armour_swap_slow_digest  = false;
+         armour_swap_aggravate    = false;
+@@ -875,16 +930,26 @@ void borg_notice_armour_swap(void)
+             armour_swap_slay_dragon = item->slays[RF_DRAGON];
+             if (of_has(item->flags, OF_IMPACT))
+                 armour_swap_impact = true;
+-            if (item->brands[ELEM_ACID])
+-                armour_swap_brand_acid = true;
+-            if (item->brands[ELEM_ELEC])
+-                armour_swap_brand_elec = true;
+-            if (item->brands[ELEM_FIRE])
+-                armour_swap_brand_fire = true;
+-            if (item->brands[ELEM_COLD])
+-                armour_swap_brand_cold = true;
+-            if (item->brands[ELEM_POIS])
+-                armour_swap_brand_pois = true;
++            if (item->brands[BORG_BRAND_ACID2])
++                armour_swap_brand_acid2 = true;
++            if (item->brands[BORG_BRAND_ELEC2])
++                armour_swap_brand_elec2 = true;
++            if (item->brands[BORG_BRAND_FIRE2])
++                armour_swap_brand_fire2 = true;
++            if (item->brands[BORG_BRAND_COLD2])
++                armour_swap_brand_cold2 = true;
++            if (item->brands[BORG_BRAND_POIS2])
++                armour_swap_brand_pois2 = true;
++            if (item->brands[BORG_BRAND_ACID3])
++                armour_swap_brand_acid3 = true;
++            if (item->brands[BORG_BRAND_ELEC3])
++                armour_swap_brand_elec3 = true;
++            if (item->brands[BORG_BRAND_FIRE3])
++                armour_swap_brand_fire3 = true;
++            if (item->brands[BORG_BRAND_COLD3])
++                armour_swap_brand_cold3 = true;
++            if (item->brands[BORG_BRAND_POIS3])
++                armour_swap_brand_pois3 = true;
+ 
+             /* Affect infravision */
+             armour_swap_see_infra += item->modifiers[OBJ_MOD_INFRA];
+@@ -980,7 +1045,7 @@ void borg_notice_armour_swap(void)
+             /* assume 2x base damage for x% of creatures */
+             dam = damage * 2 * borg.trait[BI_BLOWS];
+ 
+-            if (!borg.trait[BI_WS_ANIMAL] && !borg.trait[BI_WB_ELEC]
++            if (!borg.trait[BI_WS_ANIMAL] && !borg.trait[BI_WB_ELEC2]
+                 && armour_swap_slay_animal)
+                 v += (dam * armour_swap_slay_animal) / 2;
+             if (!borg.trait[BI_WS_EVIL] && armour_swap_slay_evil)
+@@ -997,16 +1062,26 @@ void borg_notice_armour_swap(void)
+             if (!borg.trait[BI_WS_DRAGON] && !borg.trait[BI_WK_DRAGON]
+                 && armour_swap_slay_dragon)
+                 v += (dam * armour_swap_slay_dragon) / 2;
+-            if (!borg.trait[BI_WB_ACID] && armour_swap_brand_acid)
++            if (!borg.trait[BI_WB_ACID2] && armour_swap_brand_acid2)
+                 v += (dam * 4) / 2;
+-            if (!borg.trait[BI_WB_ELEC] && armour_swap_brand_elec)
++            if (!borg.trait[BI_WB_ELEC2] && armour_swap_brand_elec2)
+                 v += (dam * 5) / 2;
+-            if (!borg.trait[BI_WB_FIRE] && armour_swap_brand_fire)
++            if (!borg.trait[BI_WB_FIRE2] && armour_swap_brand_fire2)
+                 v += (dam * 3) / 2;
+-            if (!borg.trait[BI_WB_COLD] && armour_swap_brand_cold)
++            if (!borg.trait[BI_WB_COLD2] && armour_swap_brand_cold2)
+                 v += (dam * 3) / 2;
+-            if (!borg.trait[BI_WB_POIS] && armour_swap_brand_pois)
++            if (!borg.trait[BI_WB_POIS2] && armour_swap_brand_pois2)
+                 v += (dam * 3) / 2;
++            if (!borg.trait[BI_WB_ACID3] && armour_swap_brand_acid3)
++                v += (dam * 5) / 2;
++            if (!borg.trait[BI_WB_ELEC3] && armour_swap_brand_elec3)
++                v += (dam * 6) / 2;
++            if (!borg.trait[BI_WB_FIRE3] && armour_swap_brand_fire3)
++                v += (dam * 4) / 2;
++            if (!borg.trait[BI_WB_COLD3] && armour_swap_brand_cold3)
++                v += (dam * 4) / 2;
++            if (!borg.trait[BI_WB_POIS3] && armour_swap_brand_pois3)
++                v += (dam * 4) / 2;
+             /* SOrc and STroll get 1/2 reward now */
+             if (!borg.trait[BI_WS_ORC] && armour_swap_slay_orc)
+                 v += (dam * armour_swap_slay_orc) / 2;
+@@ -1148,11 +1223,16 @@ void borg_notice_armour_swap(void)
+     armour_swap_slay_giant   = 0;
+     armour_swap_slay_dragon  = 0;
+     armour_swap_impact       = false;
+-    armour_swap_brand_acid   = false;
+-    armour_swap_brand_elec   = false;
+-    armour_swap_brand_fire   = false;
+-    armour_swap_brand_cold   = false;
+-    armour_swap_brand_pois   = false;
++    armour_swap_brand_acid2  = false;
++    armour_swap_brand_elec2  = false;
++    armour_swap_brand_fire2  = false;
++    armour_swap_brand_cold2  = false;
++    armour_swap_brand_pois2  = false;
++    armour_swap_brand_acid3  = false;
++    armour_swap_brand_elec3  = false;
++    armour_swap_brand_fire3  = false;
++    armour_swap_brand_cold3  = false;
++    armour_swap_brand_pois3  = false;
+     armour_swap_see_infra    = false;
+     armour_swap_slow_digest  = false;
+     armour_swap_aggravate    = false;
+@@ -1202,16 +1282,26 @@ void borg_notice_armour_swap(void)
+     armour_swap_slay_giant  = item->slays[RF_GIANT];
+     armour_swap_slay_dragon = item->slays[RF_DRAGON];
+ 
+-    if (item->brands[ELEM_ACID])
+-        armour_swap_brand_acid = true;
+-    if (item->brands[ELEM_ELEC])
+-        armour_swap_brand_elec = true;
+-    if (item->brands[ELEM_FIRE])
+-        armour_swap_brand_fire = true;
+-    if (item->brands[ELEM_COLD])
+-        armour_swap_brand_cold = true;
+-    if (item->brands[ELEM_POIS])
+-        armour_swap_brand_pois = true;
++    if (item->brands[BORG_BRAND_ACID2])
++        armour_swap_brand_acid2 = true;
++    if (item->brands[BORG_BRAND_ELEC2])
++        armour_swap_brand_elec2 = true;
++    if (item->brands[BORG_BRAND_FIRE2])
++        armour_swap_brand_fire2 = true;
++    if (item->brands[BORG_BRAND_COLD2])
++        armour_swap_brand_cold2 = true;
++    if (item->brands[BORG_BRAND_POIS2])
++        armour_swap_brand_pois2 = true;
++    if (item->brands[BORG_BRAND_ACID3])
++        armour_swap_brand_acid3 = true;
++    if (item->brands[BORG_BRAND_ELEC3])
++        armour_swap_brand_elec3 = true;
++    if (item->brands[BORG_BRAND_FIRE3])
++        armour_swap_brand_fire3 = true;
++    if (item->brands[BORG_BRAND_COLD3])
++        armour_swap_brand_cold3 = true;
++    if (item->brands[BORG_BRAND_POIS3])
++        armour_swap_brand_pois3 = true;
+ 
+     /* Affect infravision */
+     armour_swap_see_infra += item->modifiers[OBJ_MOD_INFRA];
+diff --git a/src/borg/borg-trait.c b/src/borg/borg-trait.c
+index fec6c2eb..9b448bf7 100644
+--- a/src/borg/borg-trait.c
++++ b/src/borg/borg-trait.c
+@@ -959,11 +959,16 @@ const char *prefix_pref[] = {
+     "wep kill demon",
+     "wep kill dragon",
+     "wep impact",
+-    "wep brand acid", /* WB = Weapon Branded With */
+-    "wep brand elec",
+-    "wep brand fire",
+-    "wep brand cold",
+-    "wep brand poison",
++    "wep brand acid2", /* WB = Weapon Branded With */
++    "wep brand elec2",
++    "wep brand fire2",
++    "wep brand cold2",
++    "wep brand poison2",
++    "wep brand acid3",
++    "wep brand elec3",
++    "wep brand fire3",
++    "wep brand cold3",
++    "wep brand poison3",
+ 
+     /* amounts */
+     "amt phase",
+@@ -1330,7 +1335,7 @@ static void borg_notice_equipment(void)
+         borg.trait[BI_IELEC] = true;
+ 
+     /* Resistance flags */
+-    if (rb_ptr->el_info[ELEM_FIRE].res_level > 0)
++    if (rb_ptr->el_info[ELEM_ACID].res_level > 0)
+         borg.trait[BI_RACID] = true;
+     if (rb_ptr->el_info[ELEM_ELEC].res_level > 0)
+         borg.trait[BI_RELEC] = true;
+@@ -1469,16 +1474,26 @@ static void borg_notice_equipment(void)
+             borg.trait[BI_WK_DRAGON] = true;
+ 
+         /* various brands */
+-        if (item->brands[ELEM_ACID])
+-            borg.trait[BI_WB_ACID] = true;
+-        if (item->brands[ELEM_ELEC])
+-            borg.trait[BI_WB_ELEC] = true;
+-        if (item->brands[ELEM_FIRE])
+-            borg.trait[BI_WB_FIRE] = true;
+-        if (item->brands[ELEM_COLD])
+-            borg.trait[BI_WB_COLD] = true;
+-        if (item->brands[ELEM_POIS])
+-            borg.trait[BI_WB_POIS] = true;
++        if (item->brands[BORG_BRAND_ACID2])
++            borg.trait[BI_WB_ACID2] = true;
++        if (item->brands[BORG_BRAND_ELEC2])
++            borg.trait[BI_WB_ELEC2] = true;
++        if (item->brands[BORG_BRAND_FIRE2])
++            borg.trait[BI_WB_FIRE2] = true;
++        if (item->brands[BORG_BRAND_COLD2])
++            borg.trait[BI_WB_COLD2] = true;
++        if (item->brands[BORG_BRAND_POIS2])
++            borg.trait[BI_WB_POIS2] = true;
++        if (item->brands[BORG_BRAND_ACID3])
++            borg.trait[BI_WB_ACID3] = true;
++        if (item->brands[BORG_BRAND_ELEC3])
++            borg.trait[BI_WB_ELEC3] = true;
++        if (item->brands[BORG_BRAND_FIRE3])
++            borg.trait[BI_WB_FIRE3] = true;
++        if (item->brands[BORG_BRAND_COLD3])
++            borg.trait[BI_WB_COLD3] = true;
++        if (item->brands[BORG_BRAND_POIS3])
++            borg.trait[BI_WB_POIS3] = true;
+         if (of_has(item->flags, OF_IMPACT))
+             borg.trait[BI_W_IMPACT] = true;
+ 
+diff --git a/src/borg/borg-trait.h b/src/borg/borg-trait.h
+index 60bc1dcd..3dcd7f9c 100644
+--- a/src/borg/borg-trait.h
++++ b/src/borg/borg-trait.h
+@@ -275,11 +275,16 @@ enum {
+     BI_WK_DEMON,
+     BI_WK_DRAGON,
+     BI_W_IMPACT,
+-    BI_WB_ACID,
+-    BI_WB_ELEC,
+-    BI_WB_FIRE,
+-    BI_WB_COLD,
+-    BI_WB_POIS,
++    BI_WB_ACID2,
++    BI_WB_ELEC2,
++    BI_WB_FIRE2,
++    BI_WB_COLD2,
++    BI_WB_POIS2,
++    BI_WB_ACID3,
++    BI_WB_ELEC3,
++    BI_WB_FIRE3,
++    BI_WB_COLD3,
++    BI_WB_POIS3,
+     BI_APHASE,
+     BI_ATELEPORT,
+     BI_AESCAPE,
+diff --git a/src/borg/borg.txt b/src/borg/borg.txt
+index 81056d3f..70b48a4b 100644
+--- a/src/borg/borg.txt
++++ b/src/borg/borg.txt
+@@ -408,10 +408,16 @@ Power
+ 	condition(value(trait, wep slay demon) and !value(trait, wep kill demon)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 3) / 2));
+ 	condition(value(trait, wep slay dragon) and !value(trait, wep kill dragon)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 6) / 2));
+ 	condition(value(trait, wep slay giant)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 4) / 2));
+-	condition(value(trait, wep brand acid)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 4) / 2));
+-	condition(value(trait, wep brand elec)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 5) / 2));
+-	condition(value(trait, wep brand fire)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 3) / 2));
+-	condition(value(trait, wep brand cold)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 3) / 2));
++	condition(value(trait, wep brand acid2)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 4) / 2));
++	condition(value(trait, wep brand elec2)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 5) / 2));
++	condition(value(trait, wep brand fire2)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 4) / 2));
++	condition(value(trait, wep brand cold2)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 4) / 2));
++	condition(value(trait, wep brand poison2)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 6) / 2));	
++	condition(value(trait, wep brand acid3)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 5) / 2));
++	condition(value(trait, wep brand elec3)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 6) / 2));
++	condition(value(trait, wep brand fire3)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 5) / 2));
++	condition(value(trait, wep brand cold3)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 5) / 2));
++	condition(value(trait, wep brand poison3)): reward((((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) * 7) / 2));	
+ 	condition(value(trait, wep slay orc)): reward(((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) / 2));
+ 	condition(value(trait, wep slay troll)): reward(value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20);
+ 	condition(value(trait, wep slay orc) and !value(trait, wep slay evil)): reward((value(trait, blows) * 3 * value(trait, wep damage dice) * value(trait, wep damage sides) * 20) / 2);
+-- 
+2.43.0
+

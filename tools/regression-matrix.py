@@ -58,6 +58,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # rows_free= modes exempt from the baseline-row comparison;
 # rows_must= extra required OUTCOME pairs for a mode;
 # rows_override= declared changes to an otherwise identical baseline row;
+# profile_append= text added to the profile's borg.txt, for a setting the
+# recorded run took from a default that has since changed;
 # baseline_log= callable giving the baseline log name for a mode.
 GROUPS = [
     # --- the 0049-era matrix (carries 1-48) ---
@@ -263,9 +265,13 @@ GROUPS = [
 
     # Source71 (issue 71, CBUG-0055): after-baselines from the product run; the
     # before phase is the documented flip in tools/verify-takestair71.py.
+    # The Warrior reaches the Lunal path through the class default, which the
+    # baselines were recorded under; PR 567 turned that default off, so the
+    # setting is stated here.
     ('takestair-71', 'docs/audit/c-reports/takestair-71', 'TS71',
      ('take', 'scum', 'lunal', 'control'),
-     {'baseline_log': lambda mode: f'after-{mode}.log'}),
+     {'baseline_log': lambda mode: f'after-{mode}.log',
+      'profile_append': 'borg_munchkin_by_class = TRUE\n'}),
 
     # Source108 (issue 108, CBUG-0092): after-baselines from the product run; the
     # before phase is the documented flip in tools/verify-restprep108.py.
@@ -667,6 +673,9 @@ def main():
         for extra in baseline.glob('*.txt'):
             (dest / extra.name).write_bytes(extra.read_bytes())
         (dest / 'profile/borg.txt').write_bytes((baseline / 'profile/borg.txt').read_bytes())
+        if opts.get('profile_append'):
+            with (dest / 'profile/borg.txt').open('a') as profile_file:
+                profile_file.write('\n' + opts['profile_append'])
         cases = run_group(name, tag, modes, dest, objects, opts, build)
         report['groups'][name] = {'kind': 'local', 'baseline': dir_rel,
                                   'cases': cases,

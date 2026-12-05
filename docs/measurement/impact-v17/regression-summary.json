@@ -7276,8 +7276,559 @@
         }
       },
       "ok": true
+    },
+    "stairrange-245": {
+      "kind": "kit",
+      "evidence_ref": "3c9a75e20233",
+      "prefix": "docs/audit/c-reports/stairrange-245",
+      "cases": {
+        "main": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "climb_decision": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "dc8fb7afccf3a288803c0b555c6abafcc0ee03c921347aea7ac43fc48cd9a2cf"
+        }
+      },
+      "ok": true
+    },
+    "clockreset-246": {
+      "kind": "kit",
+      "evidence_ref": "85ff225404d9",
+      "prefix": "docs/audit/c-reports/clockreset-246",
+      "cases": {
+        "main": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "kept_playing": 1,
+            "time_reset": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "cea16502a1308f5edd7ed214c5929de609603b8e5830670b820f752ad83ab6ab"
+        }
+      },
+      "ok": true
+    },
+    "dangerflee-156": {
+      "kind": "kit",
+      "evidence_ref": "809e556b39e4",
+      "prefix": "docs/audit/c-reports/dangerflee-156",
+      "cases": {
+        "excessive": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "excessive_flee": 1,
+            "desperate_stairs": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "eae3d0d632f4dbf559c437e5a5d75810b450eb01ea4d2df1ed11de9ecf584913"
+        },
+        "hurt": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "excessive_flee": 0,
+            "desperate_stairs": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "7c0bbe5d250225af21c002234987d8fb1da13e9c3c361fea0e7cc28bc66ef04f"
+        },
+        "morgoth": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "excessive_flee": 0,
+            "desperate_stairs": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "394b6a5dea1b76c6fb57b9d98d8c14d23b52bc63f3bfe5954d3dd5b1784a1d44"
+        }
+      },
+      "ok": true
+    },
+    "recallmana-157": {
+      "kind": "kit",
+      "evidence_ref": "b6bd252e1c9b",
+      "prefix": "docs/audit/c-reports/recallmana-157",
+      "cases": {
+        "halfmana": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "restore_mana": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "e9d75b75234dfcecfc06e3bce907aee1763077994e7a1058e074c840d794b926"
+        },
+        "lowmana": {
+          "exit": 0,
+          "passed": false,
+          "outcome": {
+            "restore_mana": 0
+          },
+          "expectation": "fail: standing 0053 interaction: an ordinary Borg in excessive danger flees via desperate stairs before the recall-wait line, so the unchanged lowmana fixture stays red (verify-recallmana asserts exactly this: lowmana red, halfmana green, restore_mana=0 in both)",
+          "ok": true,
+          "log_sha256": "e814cf022561ffcd828870bf85a5295ca7f99ebaf0acc178aeb1a8767e476f73"
+        }
+      },
+      "ok": true
+    },
+    "deskstair-153": {
+      "kind": "kit",
+      "evidence_ref": "366fd1b08c4d",
+      "prefix": "docs/audit/c-reports/deskstair-153",
+      "cases": {
+        "onestair": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "desperate_stairs": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "67e9eef6e2c2e2da8bb656a629c8a95c0feb25b938212ff577e875db5751e4aa"
+        },
+        "twodown": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "desperate_stairs": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "a1bea6ad35fb6e78b54cc80e7ade07f8c3a8ce92312cbe90416660f78ea6f2aa"
+        },
+        "twostairs": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "desperate_stairs": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "4c368100fdcc4f924bf2c95d2cc7a4608cef9e9b8c10c31b6980b85fe0489e97"
+        }
+      },
+      "ok": true
+    },
+    "backaway-155": {
+      "kind": "kit",
+      "evidence_ref": "fa0293e587d8",
+      "prefix": "docs/audit/c-reports/backaway-155",
+      "cases": {
+        "healthy": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "backed_away": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "b3d3d9854b9d6c9675db3dcb763b590ab0995fb0a45c6b7acfdc74ad54a68cd8"
+        },
+        "monster": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "backed_away": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "0549304bb1d78e51d7c44727ebc87e19ab9955dd98a19b0a82447c094ed69ed5"
+        },
+        "trap": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "backed_away": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "37372f6714ce0d2c8b5bcb0d17fa4c3820305952cbc6a283f523bc71e6d40139"
+        }
+      },
+      "ok": true
+    },
+    "cfghang-141": {
+      "kind": "kit",
+      "evidence_ref": "a3164a61b830",
+      "prefix": "docs/audit/c-reports/cfghang-141",
+      "cases": {
+        "suffix": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "init_completed": 1,
+            "hung": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "c568758d93d4d3a7f5c0480fd1e60c842b871ab851a76d1b00e8493f4c55c7aa"
+        },
+        "valid": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "init_completed": 1,
+            "hung": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "72892bd55b038dea92f743a3859a131421af56349659f1a9b14a164d4d0d24c1"
+        },
+        "word": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "init_completed": 1,
+            "hung": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "4af0ada5f4276f1c06f53a2623db4ede3e46fc2e0183497256d97aa026ee89ee"
+        }
+      },
+      "ok": true
+    },
+    "cfgminus-142": {
+      "kind": "kit",
+      "evidence_ref": "18f79a3cc631",
+      "prefix": "docs/audit/c-reports/cfgminus-142",
+      "cases": {
+        "minus": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared20": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "001d6cc8c23cfe4490171b93683974cb9a8579934b40df979fb9d2441d15c306"
+        },
+        "negative": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared20": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "1b2e48657aca33f5b99288a21b5cc379d98ad3138a6fcfbba7af26bf0ebe5f08"
+        },
+        "valid": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared20": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "3c7e47beaea8c2f396f06bf47b2826cb8ac05a5c765947fa42f6d6a9548a02bf"
+        }
+      },
+      "ok": true
+    },
+    "cfgmissing-144": {
+      "kind": "kit",
+      "evidence_ref": "1ff9ca1e59d6",
+      "prefix": "docs/audit/c-reports/cfgmissing-144",
+      "cases": {
+        "missing": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "init_completed": 1,
+            "crashed": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "a41bba9d8e78e9f52d514d0c1eeb98c9fd8c8d52ca289339225fbaa625669d05"
+        },
+        "present": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "init_completed": 1,
+            "crashed": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "01651119b84238b3d9839087660984ca54a7bc8d47da605b2527081ba8f976f9"
+        }
+      },
+      "ok": true
+    },
+    "countsell-134": {
+      "kind": "kit",
+      "evidence_ref": "68b23b2a1b2e",
+      "prefix": "docs/audit/c-reports/countsell-134",
+      "cases": {
+        "full": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "went_down": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "1e59a8be157c88b2f3a6d26d41f667e8dac556c62ca88f400f86fc6bf045b1fc"
+        },
+        "full-unid": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "went_down": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "0349cd1bcc57c78dd862d82734dc7898f3bd2ada7fb95459c725eb53afccab5e"
+        },
+        "light": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "went_down": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "99c981fba49fbf6717d7b1133a11a71b115a0a3914437ef1ecc75a5debf3c698"
+        }
+      },
+      "ok": true
+    },
+    "drainedive-235": {
+      "kind": "kit",
+      "evidence_ref": "557c85260f8b",
+      "prefix": "docs/audit/c-reports/drainedive-235",
+      "cases": {
+        "main": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "dive_notes": 0,
+            "drained": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "0e3618fb7472c14f7446bebda4da0a9a1dc227bc70f07d364f2c18c5c8bd8c92"
+        }
+      },
+      "ok": true
+    },
+    "respois-184": {
+      "kind": "kit",
+      "evidence_ref": "af01d73ccfcb",
+      "prefix": "docs/audit/c-reports/respois-184",
+      "cases": {
+        "apples": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "potions_kept": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "13c8b4462723133025b12b1c2528c1c8c4093a02da44ffda40c770bc48ad860b"
+        },
+        "rations": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "potions_kept": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "6b2cf86f7477465d4fcc6e66cb43e6da42189a7a6b959264e41153a3a107ccfc"
+        }
+      },
+      "ok": true
+    },
+    "respoiswar-185": {
+      "kind": "kit",
+      "evidence_ref": "6f130a4eea68",
+      "prefix": "docs/audit/c-reports/respoiswar-185",
+      "cases": {
+        "cold": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "potions_kept": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "9ddac6590ca9a9d2e52adb7ce4ba3b3fdfbd9684c015b875edaba9cfabc8ddd6"
+        },
+        "plain": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "potions_kept": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "c3e7e696a18e852010f90f512e6b1eb2923707e8881ae461d58541677b50a3d6"
+        }
+      },
+      "ok": true
+    },
+    "spastic-146": {
+      "kind": "kit",
+      "evidence_ref": "da9a39f4da30",
+      "prefix": "docs/audit/c-reports/spastic-146",
+      "cases": {
+        "corner": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "moved": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "ef657497c5b3f371eb9c6fcfce0c15dd809ed99b0eb48e6302e3b54df55d601e"
+        },
+        "far": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "moved": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "ef00f38d72433f93de35cad00019d2dbf9a836fecdc0ef2b7c1d10de2ef3520d"
+        },
+        "middle": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "moved": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "fe320e4a62b46977574c3d49277d3becc0628c8f0471f93bcc0c9ed64fb0e4c1"
+        }
+      },
+      "ok": true
+    },
+    "glyphflow-345": {
+      "kind": "kit",
+      "evidence_ref": "fbe06401c54c",
+      "prefix": "docs/audit/c-reports/glyphflow-345",
+      "cases": {
+        "center": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "progress": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "7847612d29e48fbdbc0e2b89d488936dc72155cae594aa2677714411ca243ace"
+        },
+        "offcenter": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "progress": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "fa21d50d2eda8b4a424681267e0b12b765337c376eef8048507c8c4f90493e14"
+        }
+      },
+      "ok": true
+    },
+    "swapacid-199": {
+      "kind": "kit",
+      "evidence_ref": "9eca003a5896",
+      "prefix": "docs/audit/c-reports/swapacid-199",
+      "cases": {
+        "acid": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared30": 1,
+            "acid_counted": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "150e5560e3ee1112cd24f7a404f49f538248d1bb96de6a6cb89338b20f2e347b"
+        },
+        "elec": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared30": 0,
+            "acid_counted": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "723898517dfe18758de395b2fdc92299cd23c147616568a1c6ce3c2df9c57aed"
+        },
+        "fire": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared30": 0,
+            "acid_counted": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "f78e34dafff376de0c5ab1b04ad7b6e33995ebc90854b26367e398f873b59f3b"
+        },
+        "none": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "prepared30": 0,
+            "acid_counted": 0
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "01d59e8bb8bf25787f841e0839a1ba93214e0ceab3fd19db28f3a27cc0b82d8a"
+        }
+      },
+      "ok": true
+    },
+    "staircycle-403": {
+      "kind": "kit",
+      "evidence_ref": "43dee40ed052",
+      "prefix": "docs/audit/c-reports/staircycle-403",
+      "cases": {
+        "clean": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "munchkin_handled": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "24cbbdc242dd9461ded2e7fc8f8e199075d417e30166fe2bd85eab046d235c9d"
+        },
+        "main": {
+          "exit": 0,
+          "passed": true,
+          "outcome": {
+            "stair_directed": 0,
+            "munchkin_handled": 1
+          },
+          "expectation": "pass",
+          "ok": true,
+          "log_sha256": "5fe8fb70927ad36066cd548b09d2f0fd65982bff6ad28ac2530d8c96645b39b1"
+        }
+      },
+      "ok": true
     }
   },
-  "total_cases": 331,
+  "total_cases": 371,
   "ok": true
 }

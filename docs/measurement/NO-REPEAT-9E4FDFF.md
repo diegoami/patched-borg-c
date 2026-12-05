@@ -64,4 +64,5 @@ row unchanged. Five logs differ from `main` only by the queued prefix:
   handling are not reached by the fixture: with a repeat count of one there is
   no repeat left to cancel.
 - Decision-level, not a whole game: no survival or progress measurement.
-- Tracker-kit matrix groups (40 cases) were not run in this shallow clone.
+- Tracker-kit matrix groups (40 cases) were not run in this shallow clone; the milestone 17 package ran all 371 cases at the snapshot ([IMPACT-MILESTONE17.md](IMPACT-MILESTONE17.md)).
+- The per-mode play effect is not measured; it is requested in [borg-zoo#989](https://github.com/diegoami/borg-zoo/issues/989).

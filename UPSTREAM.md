@@ -185,6 +185,12 @@ the carries that are official commits taken as written (0151, 0152 and 0153) are
 retired the same way as 0102 and 0147; 0154 stays, as it differs from the
 official commit.
 
+Follow-up (2026-12-05, milestone 17 review corrections): carry 0029 is also
+retired, because official `d6649b9` contains the same hunk; see
+[docs/measurement/RETIRE-0029.md](docs/measurement/RETIRE-0029.md). The official
+commit `2512255`'s relocation of the message block is reported on the source
+tracker as #695.
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

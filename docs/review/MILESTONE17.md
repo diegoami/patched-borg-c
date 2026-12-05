@@ -39,17 +39,18 @@ git log --first-parent --oneline 83e3827614c5812889e7fd79e1154f64352c7452..HEAD
 ```sh
 flock /tmp/angband-validation.lock python3 tools/verify-native.py
 flock /tmp/angband-validation.lock python3 tools/regression-matrix.py \
-  --skip-kit --output artifacts/v17-review-matrix
+  --output artifacts/v17-review-matrix
 ```
 
-Expect 967/967 unit and 5/5 frontend checks, then 104 groups and 331 cases.
+Expect 967/967 unit and 5/5 frontend checks, then 121 groups and 371 cases.
 Compare the case rows and log hashes with the
 [frozen v17 summary](../measurement/impact-v17/regression-summary.json) and with
-the [v16 summary](../measurement/impact-v16/regression-summary.json): the ten
-log differences are three `knockout` (carry 0154), two `swaptrial-31`
-(0153) and five key-prefix logs (0152). Without `--skip-kit` the 40 kit cases
-of v16 also run; they need the source tracker's evidence objects, fetched by the
-exact commits listed in `KIT_GROUPS` of `tools/regression-matrix.py`.
+the [v16 summary](../measurement/impact-v16/regression-summary.json): the eleven
+log differences are three `knockout` (carry 0154), two `swaptrial-31` (0153),
+five key-prefix logs (0152) and `clockreset-246/main` (I-003). The 40 kit cases
+need the source tracker's evidence objects; fetch each commit of `KIT_GROUPS` in
+`tools/regression-matrix.py` by its full SHA from `diegoami/neo-angband-tracker`,
+or pass `--skip-kit` for the 104 local groups and 331 cases.
 
 The targeted verifiers run from the snapshot checkout and take the build to
 test with `--build`; the fixture source is always the snapshot's. Build each

@@ -296,9 +296,10 @@
     "official_head": "57ec343debeb743092e1b58de48eaeb1255268b0",
     "package": "docs/measurement/IMPACT-MILESTONE17.md",
     "review_map": "docs/review/MILESTONE17.md",
-    "matrix": "104 groups / 331 cases (--skip-kit), zero failures; 321 logs byte-identical to v16 over the 331 common cases, 10 attributed log differences (3 knockout, 2 swaptrial-31, 5 key-prefix); the 40 kit cases were not rerun",
+    "matrix": "121 groups / 371 cases, zero failed groups; 360 logs byte-identical to v16, 11 attributed log differences (3 knockout: 0154; 2 swaptrial-31: 0153; 5 key-prefix: 0152; clockreset-246/main: I-003); the 331 local cases equal the first 104-group receipt",
     "matrix_summary": "docs/measurement/impact-v17/regression-summary.json",
-    "ledger": "151 entries, 141 active; 0151-0154 added, 0102 and 0147 retired; 559d1c5 audited and not adopted (0150 kept); I-003 class munchkin start opt-in",
-    "review_state": "Pending owner-selected independent review on issue #584"
+    "ledger": "151 entries, 140 active; 0151-0154 added, 0102, 0147 and 0029 retired; 559d1c5 audited and not adopted (0150 kept); I-003 class munchkin start opt-in",
+    "review_state": "Reviewed 2026-12-05: approve with corrections (M17-F1 to M17-F7, issue #584); corrections on issue #586",
+    "review_verdict": "approve with corrections (independent reviewer MCode, posted on #584 2026-12-05). Findings: M17-F1 upstream relocation defect unreported (filed as tracker #695), M17-F2 carry 0029 redundant with d6649b9 (retired), M17-F3 zoo citation and no request for I-003 (borg-zoo#989 cited, #992 filed), M17-F4 official_head stale (updated), M17-F5 0018 artifact no longer reverse-applies (noted in patches/README.md), M17-F6 guard fixes tracker #647 (linked), M17-F7 eleven log differences over 371 cases (receipt refreshed to the full matrix)"
   }
 }

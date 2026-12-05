@@ -26,7 +26,7 @@ The table below is the audit as first written, updated in its last column.
 | `2512255` haste handling | 0120 LUNALTELE-193, 0071 PAINMSG-197 and the knockout reaction path (all in `borg-messages.c`) | Upstream wins every conflict: 13 matrix cases in three carry groups fail. Cause: the commit moves the whole monster-message block inside the Word of Destruction handler | Hand-merged without that move, with a pain-message guard: carried as 0154, [#582](https://github.com/diegoami/patched-borg-c/issues/582) |
 | `9e4fdff` repeated commands | none | Clean apply; item-use keys gain a `0 1 Enter` prefix; fixture rows unchanged | Carried as 0152, [#578](https://github.com/diegoami/patched-borg-c/issues/578) |
 | `f514618` no Recall rest while poisoned or cut | none | Clean apply; no fixture exercises it | Candidate bug carry: needs a source issue and a fixture (carried as 0151, [#576](https://github.com/diegoami/patched-borg-c/issues/576)) |
-| `d6649b9` brand handling | none | Clean apply; one swap valuation changes (113399 to 118799) | Carried as 0153, [#580](https://github.com/diegoami/patched-borg-c/issues/580) |
+| `d6649b9` brand handling | none | Clean apply; one swap valuation changes (113399 to 118799) | Carried as 0153, [#580](https://github.com/diegoami/patched-borg-c/issues/580). The audit first said no carry overlaps; the milestone 17 review found carry 0029 (light modifier counted once) is the same change as one hunk of this commit, retired in [RETIRE-0029.md](RETIRE-0029.md) |
 
 Retiring 0102 or 0147 follows RULES 5 and 8: replace the carry only in a
 normal PR that rebuilds and re-verifies. Doing so would put upstream text into
@@ -132,8 +132,9 @@ source-tracker issue first (RULES 14).
 
 ### `d6649b9` brand handling
 
-Twelve files, 481 lines added. No carry overlaps and the commit applies
-cleanly. All rows are unchanged. Two `swaptrial-31` logs differ:
+Twelve files, 481 lines added. The commit applies cleanly. One of its
+hunks (the duplicate light modifier line) is the same change as carry 0029;
+the first version of this audit missed that. All rows are unchanged. Two `swaptrial-31` logs differ:
 `weapon_swap_value` 113399 becomes 118799. It changes how branded weapons are
 valued, which is a behaviour change: RULES 19 requires a result per mode
 configuration before adoption.

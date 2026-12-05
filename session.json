@@ -283,9 +283,22 @@
     "review_map": "docs/review/MILESTONE16.md",
     "matrix": "121 groups / 371 cases, zero failures; 362 logs byte-identical to v15, 5 declared reincarnation rows and 4 lighting-only log changes",
     "matrix_summary": "docs/measurement/impact-v16/regression-summary.json",
-    "ledger": "147 entries, 139 active; 0146–0150 added, 0100 and 0123 retired, 0081 locally superseded",
+    "ledger": "147 entries, 139 active; 0146\u20130150 added, 0100 and 0123 retired, 0081 locally superseded",
     "review_state": "Approved independently on #563; M16-F1/F2 reproduction pins clarified, F3/F4 confirmed",
     "review_verdict": "https://github.com/diegoami/patched-borg-c/issues/563#issuecomment-7265884508",
     "zoo_experiment": "https://github.com/diegoami/borg-zoo/issues/846"
+  },
+  "impact_milestone_v17": "https://github.com/diegoami/patched-borg-c/milestone/14",
+  "external_review_package_v17": "https://github.com/diegoami/patched-borg-c/issues/584",
+  "milestone17_state": {
+    "base_snapshot": "83e3827614c5812889e7fd79e1154f64352c7452",
+    "runtime_snapshot": "4e9d1fd5ef419dcea8c7890572c861a07fa363a9",
+    "official_head": "57ec343debeb743092e1b58de48eaeb1255268b0",
+    "package": "docs/measurement/IMPACT-MILESTONE17.md",
+    "review_map": "docs/review/MILESTONE17.md",
+    "matrix": "104 groups / 331 cases (--skip-kit), zero failures; 321 logs byte-identical to v16 over the 331 common cases, 10 attributed log differences (3 knockout, 2 swaptrial-31, 5 key-prefix); the 40 kit cases were not rerun",
+    "matrix_summary": "docs/measurement/impact-v17/regression-summary.json",
+    "ledger": "151 entries, 141 active; 0151-0154 added, 0102 and 0147 retired; 559d1c5 audited and not adopted (0150 kept); I-003 class munchkin start opt-in",
+    "review_state": "Pending owner-selected independent review on issue #584"
   }
 }

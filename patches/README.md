@@ -42,6 +42,13 @@ The `c14fa18b0` import also retires `0100` (stair escape) and `0123`
 (reincarnation menu keys). The local backup-ring prompt guard is
 `0146`. See [import verification](../docs/measurement/IMPORT-C14FA18.md).
 
+Carries `0102` (per-monster state in `borg_flow_kill()`) and `0147` (monster
+health from the health bar) are retired by official `380ab30` and `53a2faa`,
+which the `57ec343de` import left unused. `0102` now carries the upstream text
+of its hunk; `0147` was already byte-identical. See
+[the retirement record](../docs/measurement/RETIRE-0102-0147.md). The patch
+files are kept for history.
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

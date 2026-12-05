@@ -172,6 +172,10 @@ unit check is upstream's. The regression matrix and mode-per-configuration
 measurement were not rerun: the Borg sources are byte-identical to the
 pre-import product, so only the non-Borg engine changes are new.
 
+Follow-up (2026-12-05): carries 0102 and 0147 are retired against upstream
+`380ab30` and `53a2faa`; see
+[docs/measurement/RETIRE-0102-0147.md](docs/measurement/RETIRE-0102-0147.md).
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

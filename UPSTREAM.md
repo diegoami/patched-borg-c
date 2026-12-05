@@ -223,6 +223,8 @@ engine, pinning engine/data/options/ABI and verifying both implementations. This
 repository remains C-only now; this is the agreed later-stage contract, not a
 claim that Rust is already integrated or permission for proactive Rust polling.
 
+A port brief for the v16 and v17 carries (0146 to 0154), with the evidence a Rust fix can reuse and a prompt for the Rust worker, is [docs/measurement/BORG-RS-CARRIES.md](docs/measurement/BORG-RS-CARRIES.md). It is a handoff only; this lane does no Rust work.
+
 Interface references inspected only at the owner's request:
 - https://github.com/diegoami/borg-rs/blob/main/borg-rs/Cargo.toml
 - https://github.com/diegoami/borg-rs/blob/main/angband/CMakeLists.txt

@@ -2783,6 +2783,24 @@
       "verification": "docs/measurement/LIGHTMAP-644.md",
       "credit": "Diego Amicabile (source fix and evidence)",
       "verification_status": "Distance-based source #660 chosen over radius-only official #6872 after measured geometry comparison; bounded by engine sight and list capacity. All 70 saved observations, seven geometry checks, 966/966 + 5/5 native and 371 matrix cases passed. Four expected lighting-only log deltas. No population comparison."
+    },
+    {
+      "id": "RECALLREST-F514618",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/576",
+      "source_issue": "not located from this lane (official commit f5146180785e286e175eab3e2e897086b16bc06e)",
+      "source_head": "f5146180785e286e175eab3e2e897086b16bc06e",
+      "source_commits": [
+        "f5146180785e286e175eab3e2e897086b16bc06e"
+      ],
+      "applied_commits": [
+        "2264471e1ac5580895961ff6ca689e4ccbfef378"
+      ],
+      "patch": "patches/0151-recall-rest-affliction.patch",
+      "patch_active": true,
+      "evidence_ref": "2264471e1ac5580895961ff6ca689e4ccbfef378",
+      "verification": "docs/measurement/RECALL-REST-F514618.md",
+      "credit": "diegoami (official fix); native fixture and evidence by the consumer lane",
+      "verification_status": "Verified on a new native fixture, 32 cases (eight per profile in unrestricted, munchkin, Lunal and normal): poisoned or cut, calm or fleeing, no cure in the pack, queue the Recall rest before and none after in every profile; healthy, cure-in-pack and real-danger controls identical before and after. Native 967/967 + 5/5; 331 local matrix logs byte-identical. The second hunk (heal while fleeing and waiting) showed no difference on any fixture. Whole-run effect not measured."
     }
   ],
   "upstream_import": {

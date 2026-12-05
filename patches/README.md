@@ -49,6 +49,10 @@ of its hunk; `0147` was already byte-identical. See
 [the retirement record](../docs/measurement/RETIRE-0102-0147.md). The patch
 files are kept for history.
 
+Carry `0151` is official `f514618` (no Recall rest while poisoned or cut),
+adopted from the audit of the commits the import skipped; see
+[the record](../docs/measurement/RECALL-REST-F514618.md).
+
 For each carry add its consumer/source issue URLs, original reviewed source
 commit, applied product commit, immutable patch path and verification/evidence
 link. Store a copyable C-only `.patch` here (for example `git format-patch -1

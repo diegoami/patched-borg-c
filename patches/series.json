@@ -2864,6 +2864,24 @@
       "verification": "docs/measurement/HASTE-2512255.md",
       "credit": "Adam Goodman (official commit, taken without its move of the message block); pain-message guard, fixture and evidence by the consumer lane",
       "verification_status": "Verified on a new native fixture: haste, sprint, terror, slow, stone skin and a control, in the unrestricted, munchkin, Lunal and normal profiles (24 cases). Before, all five effects misread (terror 115, slow and stone skin unread, haste and sprint and terror flags left set after the end message); after, all 24 right. Negative control: the commit without the pain-message guard leaves haste and slow stuck. Native 967/967 + 5/5; 331 matrix rows, only the three knockout reaction counts move by one (deltas unchanged). Danger hunk and haste-cast hunk not observable on the fixtures. Whole-run effect not measured in any configuration."
+    },
+    {
+      "id": "CRUSHINJ-84BF248",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/595",
+      "source_issue": "none: official commit by agoodman00, found by the consumer audit of the 87994255b import (#591; Finding B in #594); the same commit's v2 = 0 line is carried as 0108 (source https://github.com/diegoami/neo-angband-tracker/issues/66)",
+      "source_head": "84bf248d31647be79c4609dd7e2272d33915a4a0",
+      "source_commits": [
+        "84bf248d31647be79c4609dd7e2272d33915a4a0"
+      ],
+      "applied_commits": [
+        "99e3d14fc6e2c6411fa4caebb636992c98914ddd"
+      ],
+      "patch": "patches/0155-crush-current-hp-once.patch",
+      "patch_active": true,
+      "evidence_ref": "0ea3131e6aeba8994d02d9ded31707a178db69e8",
+      "verification": "docs/measurement/CRUSH-INJURY-84BF248.md",
+      "credit": "Adam Goodman (official commit, adapted to kill->power); native fixture and evidence by the consumer lane",
+      "verification_status": "Decision-level fixture, 36 cases (nine in each profile: unrestricted, munchkin, Lunal, normal). Two cases in which Crush cannot kill flip from a cast that leaves the monster unharmed (the Borg loses 33 and 10 of 132 HP) to no cast. One case in which Crush would kill a giant at 95 HP flips from a cast to no cast, because the health bar rounds its HP to the limit: the trade. Four cases are byte-identical. Sweeps over every HP value: before, Crush is chosen up to 158 HP on a 265-HP giant and up to 231 HP on a 1159-HP golem; after, up to 79 HP and never. Native 967/967 + 5/5; 371 matrix logs byte-identical. Whole-fight and whole-run effect not measured. Necromancer only; unreachable by construction for every other class."
     }
   ],
   "upstream_import": {

@@ -80,6 +80,13 @@ control and five regression-matrix groups (including `slay/nonanimal` 19 -> 10
 from unconverted `d <= kill->power` checks). See
 [the import and retirement record](../docs/measurement/IMPORT-87994255.md).
 
+Carry `0155` is official `84bf248d3` (Crush is judged on the monster's
+current HP once), adapted to this tree's `kill->power`; see
+[the record](../docs/measurement/CRUSH-INJURY-84BF248.md). It is a trade:
+every Crush the Borg casts now kills, but Crush is cast one health-bar step
+later than before and never at a monster with ten times the limit in
+maximum HP.
+
 Patch artifact `0018` (detect panel bounds) predates carry `0152`, which renamed
 the global `borg_failure` to `borg.status.failure`: two of its hunks use that
 identifier as context, so the file no longer reverse-applies. The fix itself is

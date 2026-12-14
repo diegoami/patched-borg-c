@@ -28,7 +28,7 @@
     "angband": "angband/angband",
     "source-tracker": "diegoami/neo-angband-tracker",
     "imported_head": "87994255bc60265f8176d23d2da5ed655e7a6c3d",
-    "last_checked_note": "Imported official 87994255b (16 commits past 57ec343de) preferring our Borg under #591: src/borg kept as product version, eaf5912fd + 84bf248d3 audited and skipped (0148 kept), 0151-0153 retired, 0150 and 0154 kept. Ledger 151 entries, 137 active. See UPSTREAM.md and docs/measurement/IMPORT-87994255.md."
+    "last_checked_note": "Imported official 87994255b (16 commits past 57ec343de) preferring our Borg under #591: src/borg kept as product version, eaf5912fd + 84bf248d3 audited and skipped (0148 kept), 0151-0153 retired, 0150 and 0154 kept. Ledger 151 entries, 137 active. Follow-up 2026-12-14: carry 0155 (official 84bf248d3, Crush judged on the monster's current HP once; adapted; #595) adds one active unit, 152 entries, 138 active; it is a trade, see docs/measurement/CRUSH-INJURY-84BF248.md. See UPSTREAM.md and docs/measurement/IMPORT-87994255.md."
   },
   "verification": "python3 tools/verify-native.py",
   "automatic_deployment": false,

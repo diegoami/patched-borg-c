@@ -1,28 +1,44 @@
-/* Diagnostic observer for the Crush double-injury check fixed in official
- * commit 84bf248d3 (src/borg/borg-danger.c, borg_danger_one_kill()).
+/* Diagnostic observer for the Crush check changed in official commit
+ * 84bf248d3 (src/borg/borg-danger.c, borg_danger_one_kill()).
  *
- * borg_danger_one_kill() currently tests whether Crush kills a monster using
+ * Before the carry both Crush blocks test
  *     (kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4
- * in both the melee (v1) and ranged (v2) blocks.  kill->power is already the
- * current estimated hp from the health bar, so multiplying by (100 - injury) /
- * 100 applies the wound twice.  Angband's Crush (project_monster_handler_MON_CRUSH)
- * kills strictly when hp < 4 * level and otherwise leaves the monster unharmed
- * while hurting the player for d(2 * level).
+ * kill->power is already the current estimated hp from the health bar, so
+ * the wound is applied twice.  Angband's Crush
+ * (project_monster_handler_MON_CRUSH) kills exactly when hp < 4 * level and
+ * otherwise leaves the monster unharmed, while the caster still pays the
+ * turn, 6 mana and 1d(2 * level) hit points.
+ *
+ * The carry tests kill->power < 4 * level instead.  The health bar rounds
+ * hp up, so this is a trade and not a one-way repair:
+ *  - before, Crush is cast at monsters it cannot kill (the defect);
+ *  - after, every Crush cast kills, but a monster whose tracked hp is
+ *    rounded to the limit or above is no longer crushed although Crush
+ *    would kill it; Crush is then used one health-bar step lower.
  *
  * Level-26 Necromancer (Crush limit 104, seed 84).  Modes:
- *   ranged-band    dark dwarven lord (rolled maxhp 159, dist 5) at hp 110:
- *                  power 111 >= 104, injury 30, double_wounded 77 < 104 (defect)
- *   melee-band     hill giant (rolled maxhp 265, dist 1) at hp 120:
- *                  power 132 >= 104, injury 50, double_wounded 66 < 104 (defect)
- *   ranged-below   dark dwarven lord (dist 5) at hp 70:
- *                  power 79 < 104 (control: genuinely crushable, dies in both)
- *   ranged-full    dark dwarven lord (dist 5) at full rolled hp (159):
- *                  injury 0 (control: too tough in both, byte-identical)
- *   melee-full     hill giant (dist 1) at full rolled hp (265):
- *                  injury 0 (control: too tough in both, byte-identical)
+ *   ranged-band    dark dwarven lord (dist 5) at hp 110: tracked hp at or
+ *                  above the limit, double-wounded value below it.  Crush is
+ *                  cast and the monster is unharmed before; not cast after.
+ *   melee-band     hill giant (dist 1) at hp 120: same.
+ *   late-band      hill giant (dist 1) at hp 95, below the limit: tracked hp
+ *                  is rounded to 106.  Crush is cast and kills before; not
+ *                  cast after.
+ *   below-band     hill giant (dist 1) at hp 79: tracked 79, one health-bar
+ *                  step lower.  Cast and kill in both.
+ *   ranged-below   dark dwarven lord (dist 5) at hp 70: tracked 79.  Cast
+ *                  and kill in both.
+ *   ranged-full    dark dwarven lord (dist 5) at full hp: no Crush in both.
+ *   melee-full     hill giant (dist 1) at full hp: no Crush in both.
+ *   sweep          hill giant (dist 1): no cast is performed.  The record is
+ *                  refreshed by the production update at every hp from the
+ *                  maximum down to 0, and the chooser is asked at each.
+ *   sweep-big      Eog golem (maxhp 1050, dist 1, no spells): same.  Above
+ *                  ten times the limit the carried test never casts.
  *
  * Env: CRUSHINJ_PROFILE (user dir with borg.txt),
- *      CRUSHINJ_MODE (ranged-band|melee-band|ranged-below|ranged-full|melee-full).
+ *      CRUSHINJ_MODE (ranged-band|melee-band|late-band|below-band|
+ *                    ranged-below|ranged-full|melee-full|sweep|sweep-big).
  */
 #include "unit-test.h"
 #include "test-utils.h"
@@ -65,6 +81,7 @@
 #include "borg/borg-item.h"
 #include "borg/borg-magic.h"
 #include "borg/borg-think.h"
+#include "borg/borg-update.h"
 #include "borg/borg-trait.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -99,9 +116,13 @@ static int mode_spec(const char *mode, const char **race, int *hp, struct loc *p
 {
     if (streq(mode, "ranged-band"))  { *race = "dark dwarven lord"; *hp = 110; *pos = loc(11, 16); return 0; }
     if (streq(mode, "melee-band"))   { *race = "hill giant";        *hp = 120; *pos = loc(11, 12); return 0; }
+    if (streq(mode, "late-band"))    { *race = "hill giant";        *hp = 95;  *pos = loc(11, 12); return 0; }
+    if (streq(mode, "below-band"))   { *race = "hill giant";        *hp = 79;  *pos = loc(11, 12); return 0; }
     if (streq(mode, "ranged-below")) { *race = "dark dwarven lord"; *hp = 70;  *pos = loc(11, 16); return 0; }
     if (streq(mode, "ranged-full"))  { *race = "dark dwarven lord"; *hp = -1;  *pos = loc(11, 16); return 0; }
     if (streq(mode, "melee-full"))   { *race = "hill giant";        *hp = -1;  *pos = loc(11, 12); return 0; }
+    if (streq(mode, "sweep"))        { *race = "hill giant";        *hp = -1;  *pos = loc(11, 12); return 0; }
+    if (streq(mode, "sweep-big"))    { *race = "Eog golem";         *hp = -1;  *pos = loc(11, 12); return 0; }
     return -1;
 }
 
@@ -146,6 +167,12 @@ int setup_tests(void **state)
         borg_grids[y][x].info |= BORG_OKAY | BORG_VIEW;
     }
     update_view(cave, player);
+    if (streq(mode, "sweep") || streq(mode, "sweep-big")) {
+        /* The sweep refreshes the record with the production update, whose
+         * first call takes the new-level reset. */
+        borg_alloc_detection();
+        borg_update();
+    }
     mon = t_add_monster(cave, mon_pos, race);
     if (!mon) { printf("SETUPFAIL monster\n"); return 1; }
     if (hp >= 0) mon->hp = hp;
@@ -169,11 +196,60 @@ int teardown_tests(void *state)
     cleanup_angband(); term_nuke(&screen); angband_term[0] = NULL; return 0;
 }
 
+/* Is the queued command a cast of Crush?  (The chooser's keys are read,
+ * not performed.) */
+static int queued_crush(const keycode_t *keys, int len)
+{
+    int crush = 0;
+    if (len >= 3 && keys[0] == 'm' && gear_to_label(player, rituals) == (char)keys[1]) {
+        int *spells = NULL;
+        int n = spell_collect_from_book(player, rituals, &spells);
+        int pos = (int)keys[2] - 'a';
+        if (pos >= 0 && pos < n)
+            crush = streq(spell_by_index(player, spells[pos])->name, "Crush");
+        mem_free(spells);
+    }
+    return crush;
+}
+
+static int sweep(void)
+{
+    /* Walk the monster's hp from its maximum to 0.  At each value the
+     * production update refreshes the record and the production attack
+     * chooser is asked what it would do. */
+    int full = mon->maxhp, limit = borg.trait[BI_CLEVEL] * 4;
+    int highest = -1, lowest = -1, count = 0;
+    keycode_t keys[64];
+    for (int hp = full; hp >= 0; --hp) {
+        int len = 0;
+        keycode_t key;
+        mon->hp = hp;
+        borg_update();
+        borg_notice(true);
+        (void)borg_attack(false);
+        while ((key = borg_inkey(true)) != 0 && len < 64) keys[len++] = key;
+        if (queued_crush(keys, len)) {
+            if (highest < 0) highest = hp;
+            lowest = hp;
+            ++count;
+        }
+    }
+    printf("SWEEP race=%s maxhp=%d limit=%d crush_hp_max=%d crush_hp_min=%d "
+        "crush_hp_count=%d hp_values=%d\n",
+        mon->race->name, full, limit, highest, lowest, count, full + 1);
+    printf("OUTCOME sweep_crush_hp_max=%d sweep_crush_hp_min=%d sweep_crush_hp_count=%d "
+        "sweep_hp_values=%d\n", highest, lowest, count, full + 1);
+    /* Carried contract: Crush is chosen only where it kills (hp < limit). */
+    require(highest < limit);
+    ok;
+}
+
 static int scenario(void *state)
 {
     const char *mode = getenv("CRUSHINJ_MODE");
     keycode_t keys[64];
     int len = 0;
+    if (streq(mode, "sweep") || streq(mode, "sweep-big")) return sweep();
     int k = borg_grids[mon->grid.y][mon->grid.x].kill;
     borg_kill *kill = &borg_kills[k];
     int limit = borg.trait[BI_CLEVEL] * 4;
@@ -188,9 +264,9 @@ static int scenario(void *state)
     borg_crush_spell = false;
 
     printf("\nTRACK race=%s maxhp=%d game_hp=%d power=%d injury=%d limit=%d "
-        "double_wounded=%d without_crush=%d with_crush=%d k1=%d k2=%d\n",
+        "double_wounded=%d engine_kills=%d without_crush=%d with_crush=%d k1=%d k2=%d\n",
         mon->race->name, mon->maxhp, mon->hp, kill->power, kill->injury, limit,
-        double_wounded, p1, p2, k1, k2);
+        double_wounded, (mon->hp < limit) ? 1 : 0, p1, p2, k1, k2);
 
     bool acted = borg_attack(false);
     keycode_t key;
@@ -231,10 +307,18 @@ static int scenario(void *state)
     printf("OUTCOME without_crush=%d with_crush=%d cast_crush=%d monster_alive=%d "
         "player_hp_lost=%d\n",
         p1, p2, cast_crush, alive, php_before - player->chp);
+    /* The carried contract.  On a build without the carry the two band
+     * cases and the late case fail here, each by casting Crush. */
     if (streq(mode, "ranged-band") || streq(mode, "melee-band")) {
+        /* Crush cannot kill: it must not be cast. */
         require(p2 == p1);
         require(!cast_crush);
-    } else if (streq(mode, "ranged-below")) {
+    } else if (streq(mode, "late-band")) {
+        /* Crush would kill but the tracked hp is rounded to the limit. */
+        require(p2 == p1);
+        require(!cast_crush);
+    } else if (streq(mode, "below-band") || streq(mode, "ranged-below")) {
+        /* Tracked hp below the limit: cast, and the monster dies. */
         require(p2 == 0);
         require(cast_crush && !alive);
     } else {

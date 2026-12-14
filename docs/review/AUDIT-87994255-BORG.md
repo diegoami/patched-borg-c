@@ -4,10 +4,15 @@
 [Import issue #591](https://github.com/diegoami/patched-borg-c/issues/591) ·
 [PR #592](https://github.com/diegoami/patched-borg-c/pull/592)
 
-**Status: working notes and reproducible evidence awaiting independent review
-under the 2026-11-09 non-carried bug-work rule.** No `src/` change, no
-disposition, no outbound `diegoami/neo-angband-tracker` issue, and no
-`angband/angband` post lands before the review verdict.
+**Status:** working notes and reproducible evidence.
+
+- **Finding A** has no carry: it is a `diegoami/neo-angband-tracker` report
+  and awaits independent review under the 2026-11-09 non-carried bug-work
+  rule. Nothing has been posted to the tracker or to `angband/angband`.
+- **Finding B** has a carry, which the owner directed on 2026-12-14
+  ([#595](https://github.com/diegoami/patched-borg-c/issues/595)). Its
+  verification showed that the carry is a trade (C9, added below), so the
+  carry PR is held for the owner's decision on that trade.
 
 ## Scope and pins
 
@@ -103,8 +108,13 @@ unharmed while still costing a turn, 6 mana, and `1d(2 * player->lev)` self-dama
 
 Therefore, for any wounded monster in the band
 `4 * clevel <= kill->power` and `(kill->power * (100 - kill->injury)) / 100 < 4 * clevel`,
-the Borg falsely clears the monster's danger (`v1` or `v2`) to 0, believes
-Crush will kill it, and casts Crush for self-damage and zero effect.
+the Borg clears the monster's danger (`v1` or `v2`) to 0, believes Crush will
+kill it, and casts Crush.
+
+*Correction (2026-12-14, found while verifying the carry):* this paragraph first
+said every cast in that band has zero effect. It does not. The health bar rounds
+HP up, so in part of the band the monster's real HP is below `4 * clevel` and
+the cast kills. The carried test stops those casts as well; see C9.
 
 Official commit `84bf248d3` fixes both lines upstream (`if (kill->cur_hp < borg.trait[BI_CLEVEL] * 4)`),
 and also contains the `v1 = 0 -> v2 = 0` fix already carried here as `0108`
@@ -131,6 +141,15 @@ Necromancer, Crush limit `104`, self-damage `1d52`):
 | `ranged-full` (control: full rolled `hp=159`, `injury=0`) | `2000 -> 2000`, `cast_crush=0` | **byte-identical** |
 | `melee-full` (control: full rolled `hp=265`, `injury=0`) | `384 -> 384`, `cast_crush=0` | **byte-identical** |
 
+The other direction, measured with the extended fixture
+(`tools/verify-crush-injury.py`, nine cases in each of the four profiles):
+
+| Case (every profile) | `main` | With the fix |
+| --- | --- | --- |
+| Hill giant at 95 HP, adjacent: tracked 106, double-wounded 42, so Crush would kill | casts Crush; giant dies; Borg loses 34 HP | attacks in melee; giant stays at 95 HP |
+| Sweep over every HP of a hill giant (265): Crush chosen at HP | 0 to 158 | 0 to 79 |
+| Sweep over every HP of an Eog golem (1159): Crush chosen at HP | 0 to 231 | never |
+
 Full 371-case accumulated regression matrix on `prod-crushfix`:
 **121 groups / 371 cases, zero failures, `ok: True`, 371/371 byte-identical**
 to `docs/measurement/impact-v17/regression-summary.json` (0 log/row/ok diffs,
@@ -146,6 +165,7 @@ including `crushv2-66` 4/4).
 - **C6 (Finding B, failure and controls):** Across all four mode profiles (unrestricted, munchkin-only, Lunal-only, normal-only), `tools/crush-injury-scenario.c` reproduces futile self-damaging Crush casts on `0bd3a45ee` in both `ranged-band` (`player_hp_lost=33`, `monster_alive=1`) and `melee-band` (`player_hp_lost=10`, `monster_alive=1`), passes both with the 2-line fix, and keeps all three controls (`ranged-below`, `ranged-full`, `melee-full`) byte-identical.
 - **C7 (Finding B, matrix):** The 2-line fix passes the native gate (967/967 + 5/5) and all 371 regression-matrix cases with 0 diffs against `impact-v17/regression-summary.json`.
 - **C8 (Mode attribution and limits):** Both mechanisms live in unconditional shared code (no mode gate; reachable in all four configurations). Whole-run survival/progress effect is not measured here; normal builds only (no ASan/UBSan).
+- **C9 (Finding B, the other direction; added 2026-12-14):** The health bar rounds HP up, so the fix does not only remove futile casts. It casts in a subset of the old test's situations: over character levels 1 to 50, maximum HP 1 to 5000 and every HP value (625 million states) there is no state in which only the fixed test casts. Among the situations it removes, the cast kills whenever the monster's real HP is below `4 * level`. Measured: a hill giant at 95 HP (tracked 106) is crushed and killed on `main` and attacked in melee with the fix, in all four profiles; Crush is chosen up to 158 HP on a 265-HP giant before and up to 79 HP after; up to 231 HP on a 1159-HP Eog golem before and never after.
 
 ## Reproduction
 
@@ -167,17 +187,17 @@ From a checkout containing this review package and the read-only `angband` remot
 #    then run `tools/regression-matrix.py` on the fixed build.
 ```
 
-## Proposed dispositions (NOT yet taken — awaiting review verdict)
+## Dispositions
 
 1. **Finding A (`eaf5912fd`):** file a canonical source-tracker defect on `diegoami/neo-angband-tracker` referencing `eaf5912fd` and the 9 sites + reproducers (no post to `angband/angband` under the standing pause; no `borg-rs` route needed as this is C-expressible).
-2. **Finding B (`84bf248d3` Crush double-injury):** carry the 2-line `kill->power < borg.trait[BI_CLEVEL] * 4` fix on `patched-borg-c` as carry `0155` (official `84bf248d3` adapted to `kill->power`, leaving `0108` active until `84bf248d3` is taken verbatim or owner directs retirement — or retire `0108` once `0155` lands since the product's Crush blocks then match `84bf248d3`'s semantics).
+2. **Finding B (`84bf248d3` Crush check):** the owner directed the carry on 2026-12-14; it is carry `0155` ([#595](https://github.com/diegoami/patched-borg-c/issues/595), official `84bf248d3` adapted to `kill->power`), prepared and verified. Because C9 shows it is a trade, the carry PR waits for the owner's decision on the trade instead of merging on the evidence review alone. `0108` stays active until the carry is merged and its retirement against `84bf248d3` is decided.
 
 ## Review prompt
 
 ```text
 Review the 87994255b skipped-Borg findings package in diegoami/patched-borg-c
 (docs/review/AUDIT-87994255-BORG.md, tools/eaf5912-wake-scenario.c,
-tools/crush-injury-scenario.c). Independently verify claims C1 through C8 on
+tools/crush-injury-scenario.c). Independently verify claims C1 through C9 on
 fresh builds of pristine 57ec343de, pristine 87994255b, 87994255b with the 9
 `d <= kill->power` sites changed to `d <= kill->cur_hp`, consumer main
 0bd3a45ee, and 0bd3a45ee with the 2-line Crush double-injury fix. Check that

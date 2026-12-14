@@ -1,0 +1,248 @@
+/* Diagnostic observer for the Crush double-injury check fixed in official
+ * commit 84bf248d3 (src/borg/borg-danger.c, borg_danger_one_kill()).
+ *
+ * borg_danger_one_kill() currently tests whether Crush kills a monster using
+ *     (kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4
+ * in both the melee (v1) and ranged (v2) blocks.  kill->power is already the
+ * current estimated hp from the health bar, so multiplying by (100 - injury) /
+ * 100 applies the wound twice.  Angband's Crush (project_monster_handler_MON_CRUSH)
+ * kills strictly when hp < 4 * level and otherwise leaves the monster unharmed
+ * while hurting the player for d(2 * level).
+ *
+ * Level-26 Necromancer (Crush limit 104, seed 84).  Modes:
+ *   ranged-band    dark dwarven lord (rolled maxhp 159, dist 5) at hp 110:
+ *                  power 111 >= 104, injury 30, double_wounded 77 < 104 (defect)
+ *   melee-band     hill giant (rolled maxhp 265, dist 1) at hp 120:
+ *                  power 132 >= 104, injury 50, double_wounded 66 < 104 (defect)
+ *   ranged-below   dark dwarven lord (dist 5) at hp 70:
+ *                  power 79 < 104 (control: genuinely crushable, dies in both)
+ *   ranged-full    dark dwarven lord (dist 5) at full rolled hp (159):
+ *                  injury 0 (control: too tough in both, byte-identical)
+ *   melee-full     hill giant (dist 1) at full rolled hp (265):
+ *                  injury 0 (control: too tough in both, byte-identical)
+ *
+ * Env: CRUSHINJ_PROFILE (user dir with borg.txt),
+ *      CRUSHINJ_MODE (ranged-band|melee-band|ranged-below|ranged-full|melee-full).
+ */
+#include "unit-test.h"
+#include "test-utils.h"
+#include "cave.h"
+#include "cmd-core.h"
+#include "cmds.h"
+#include "game-event.h"
+#include "game-world.h"
+#include "init.h"
+#include "mon-make.h"
+#include "mon-util.h"
+#include "monster.h"
+#include "obj-gear.h"
+#include "obj-knowledge.h"
+#include "obj-make.h"
+#include "obj-pile.h"
+#include "obj-tval.h"
+#include "obj-util.h"
+#include "option.h"
+#include "player.h"
+#include "player-birth.h"
+#include "player-calcs.h"
+#include "player-spell.h"
+#include "player-timed.h"
+#include "player-util.h"
+#include "ui-input.h"
+#include "ui-menu.h"
+#include "ui-term.h"
+#include "borg/borg.h"
+#include "borg/borg-cave.h"
+#include "borg/borg-cave-view.h"
+#include "borg/borg-danger.h"
+#include "borg/borg-fight-attack.h"
+#include "borg/borg-flow-kill.h"
+#include "borg/borg-flow.h"
+#include "borg/borg-init.h"
+#include "borg/borg-inventory.h"
+#include "borg/borg-io.h"
+#include "borg/borg-item-use.h"
+#include "borg/borg-item.h"
+#include "borg/borg-magic.h"
+#include "borg/borg-think.h"
+#include "borg/borg-trait.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+static term screen;
+static struct monster *mon;
+static struct object *rituals;
+static struct loc mon_pos;
+
+static void print_message(game_event_type type, game_event_data *data, void *user)
+{
+    if (data && data->message.msg) printf("MSG %s\n", data->message.msg);
+}
+
+static struct object *known_item(int tval, const char *name, int number)
+{
+    struct object *obj = object_new();
+    struct object_kind *kind = lookup_kind(tval, lookup_sval(tval, name));
+    if (!kind) quit("fixture item kind missing");
+    object_prep(obj, kind, 50, MAXIMISE);
+    obj->number = number;
+    obj->known = object_new();
+    object_set_base_known(player, obj);
+    object_flavor_aware(player, obj);
+    inven_carry(player, obj, false, false);
+    object_touch(player, obj);
+    player_know_object(player, obj);
+    return obj;
+}
+
+static int mode_spec(const char *mode, const char **race, int *hp, struct loc *pos)
+{
+    if (streq(mode, "ranged-band"))  { *race = "dark dwarven lord"; *hp = 110; *pos = loc(11, 16); return 0; }
+    if (streq(mode, "melee-band"))   { *race = "hill giant";        *hp = 120; *pos = loc(11, 12); return 0; }
+    if (streq(mode, "ranged-below")) { *race = "dark dwarven lord"; *hp = 70;  *pos = loc(11, 16); return 0; }
+    if (streq(mode, "ranged-full"))  { *race = "dark dwarven lord"; *hp = -1;  *pos = loc(11, 16); return 0; }
+    if (streq(mode, "melee-full"))   { *race = "hill giant";        *hp = -1;  *pos = loc(11, 12); return 0; }
+    return -1;
+}
+
+int setup_tests(void **state)
+{
+    const char *profile = getenv("CRUSHINJ_PROFILE");
+    const char *mode = getenv("CRUSHINJ_MODE");
+    const char *race = NULL;
+    int hp = 0;
+    if (!profile || !mode || mode_spec(mode, &race, &hp, &mon_pos) < 0) return 1;
+    set_file_paths();
+    string_free(ANGBAND_DIR_USER); ANGBAND_DIR_USER = string_make(profile);
+    string_free(ANGBAND_DIR_SAVE); ANGBAND_DIR_SAVE = string_make(format("%s/save", profile));
+    string_free(ANGBAND_DIR_PANIC); ANGBAND_DIR_PANIC = string_make(format("%s/panic", profile));
+    string_free(ANGBAND_DIR_SCORES); ANGBAND_DIR_SCORES = string_make(format("%s/scores", profile));
+    string_free(ANGBAND_DIR_ARCHIVE); ANGBAND_DIR_ARCHIVE = string_make(format("%s/archive", profile));
+    if (!init_angband()) { printf("SETUPFAIL init\n"); return 1; }
+    create_needed_dirs();
+    Rand_quick = false; Rand_state_init(84);
+    if (!player_make_simple("Human", "Necromancer", "CrushInjury")) { printf("SETUPFAIL birth\n"); return 1; }
+    term_init(&screen, 255, 60, 256); Term_activate(&screen); angband_term[0] = &screen;
+    cave = t_build_arena(40, 40); player->cave = cave_new(40, 40);
+    player->depth = player->max_depth = cave->depth = player->cave->depth = 20;
+    character_dungeon = true;
+    rituals = known_item(TV_SHADOW_BOOK, "[Dark Rituals]", 1);
+    player_place(cave, player, loc(11, 11));
+    player_exp_gain(player, player_exp[24] * player->expfact / 100);
+    while (player_stat_inc(player, STAT_INT)) {}
+    player_learn_all_runes(player); calc_inventory(player);
+    player->upkeep->update |= PU_BONUS | PU_TORCH | PU_HP | PU_MANA | PU_SPELLS;
+    update_stuff(player);
+    for (int i = 0; i < player->class->magic.total_spells; ++i)
+        if (streq(spell_by_index(player, i)->name, "Crush")) spell_learn(i);
+    player->chp = player->mhp; player->csp = player->msp;
+    borg_init();
+    if (borg_init_failure || borg_cfg[BORG_CHEAT_DEATH] || OPT(player, cheat_live)) { printf("SETUPFAIL borg\n"); return 1; }
+    borg_equipment(); borg_inventory(); borg_do_spell = true; borg_notice(true);
+    borg.c = player->grid; borg.avoidance = player->chp; borg.ready_morgoth = 0;
+    borg_cheat_spells();
+    for (int y = 0; y < 40; ++y) for (int x = 0; x < 40; ++x) {
+        borg_grids[y][x].feat = square(cave, loc(x, y))->feat;
+        borg_grids[y][x].info |= BORG_OKAY | BORG_VIEW;
+    }
+    update_view(cave, player);
+    mon = t_add_monster(cave, mon_pos, race);
+    if (!mon) { printf("SETUPFAIL monster\n"); return 1; }
+    if (hp >= 0) mon->hp = hp;
+    mflag_on(mon->mflag, MFLAG_AWARE); update_mon(mon, cave, true);
+    if (!mflag_has(mon->mflag, MFLAG_VISIBLE)) { printf("SETUPFAIL visible\n"); return 1; }
+    if (!observe_kill_diff(mon->grid.y, mon->grid.x, 0, 0)) { printf("SETUPFAIL observe\n"); return 1; }
+    int k = borg_grids[mon->grid.y][mon->grid.x].kill;
+    if (k <= 0) { printf("SETUPFAIL kill_index\n"); return 1; }
+    borg_kills[k].awake = 1;
+    borg.status.active = true;
+    borg_update_entrypoint(true);
+    printf("SETUP mode=%s class=%s level=%d crush_limit=%d hp=%d/%d\n",
+        mode, player->class->name, player->lev, borg.trait[BI_CLEVEL] * 4,
+        player->chp, player->mhp);
+    return 0;
+}
+
+int teardown_tests(void *state)
+{
+    borg_update_entrypoint(false);
+    cleanup_angband(); term_nuke(&screen); angband_term[0] = NULL; return 0;
+}
+
+static int scenario(void *state)
+{
+    const char *mode = getenv("CRUSHINJ_MODE");
+    keycode_t keys[64];
+    int len = 0;
+    int k = borg_grids[mon->grid.y][mon->grid.x].kill;
+    borg_kill *kill = &borg_kills[k];
+    int limit = borg.trait[BI_CLEVEL] * 4;
+    int double_wounded = (kill->power * (100 - kill->injury)) / 100;
+
+    borg_crush_spell = false;
+    int p1 = borg_danger(borg.c.y, borg.c.x, 4, true, false);
+    int k1 = borg_danger_one_kill(borg.c.y, borg.c.x, 4, k, true, true);
+    borg_crush_spell = true;
+    int p2 = borg_danger(borg.c.y, borg.c.x, 4, true, false);
+    int k2 = borg_danger_one_kill(borg.c.y, borg.c.x, 4, k, true, true);
+    borg_crush_spell = false;
+
+    printf("\nTRACK race=%s maxhp=%d game_hp=%d power=%d injury=%d limit=%d "
+        "double_wounded=%d without_crush=%d with_crush=%d k1=%d k2=%d\n",
+        mon->race->name, mon->maxhp, mon->hp, kill->power, kill->injury, limit,
+        double_wounded, p1, p2, k1, k2);
+
+    bool acted = borg_attack(false);
+    keycode_t key;
+    while ((key = borg_inkey(true)) != 0 && len < 64) keys[len++] = key;
+    printf("DECISION acted=%d keys=%d sequence=", acted ? 1 : 0, len);
+    for (int i = 0; i < len; ++i) {
+        if (keys[i] == ESCAPE) printf("<Escape>"); else printf("%c", (char)keys[i]);
+    }
+    putchar('\n');
+
+    int cast = 0, spell_index = -1, mon_hp_before = mon->hp, php_before = player->chp;
+    const char *spell_name = "-";
+    if (len >= 3 && keys[0] == 'm' && gear_to_label(player, rituals) == (char)keys[1]) {
+        int *spells = NULL;
+        int n = spell_collect_from_book(player, rituals, &spells);
+        int pos = (int)keys[2] - 'a';
+        if (pos >= 0 && pos < n) spell_index = spells[pos];
+        mem_free(spells);
+    }
+    if (spell_index >= 0) {
+        spell_name = spell_by_index(player, spell_index)->name;
+        player->upkeep->energy_use = 0;
+        event_add_handler(EVENT_MESSAGE, print_message, NULL);
+        cmdq_push(CMD_CAST);
+        cmd_set_arg_choice(cmdq_peek(), "spell", spell_index);
+        cmdq_execute(CTX_GAME);
+        event_remove_handler(EVENT_MESSAGE, print_message, NULL);
+        cast = 1;
+    }
+    struct monster *after_mon = square_monster(cave, mon_pos);
+    int alive = after_mon != NULL ? 1 : 0;
+    int mon_hp_after = alive ? after_mon->hp : -1;
+    int cast_crush = cast && streq(spell_name, "Crush");
+    printf("ENGINE spell=%s cast=%d monster_alive=%d monster_hp=%d->%d "
+        "player_hp=%d->%d energy_used=%d\n",
+        spell_name, cast, alive, mon_hp_before, mon_hp_after, php_before,
+        player->chp, (int)player->upkeep->energy_use);
+    printf("OUTCOME without_crush=%d with_crush=%d cast_crush=%d monster_alive=%d "
+        "player_hp_lost=%d\n",
+        p1, p2, cast_crush, alive, php_before - player->chp);
+    if (streq(mode, "ranged-band") || streq(mode, "melee-band")) {
+        require(p2 == p1);
+        require(!cast_crush);
+    } else if (streq(mode, "ranged-below")) {
+        require(p2 == 0);
+        require(cast_crush && !alive);
+    } else {
+        require(p2 == p1);
+        require(!cast_crush);
+    }
+    ok;
+}
+
+const char *suite_name = "native-c/crush-injury-84bf248";
+struct test tests[] = {{"crush_judges_current_hp_once", scenario}, {NULL, NULL}};

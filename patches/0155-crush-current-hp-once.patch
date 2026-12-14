@@ -1,0 +1,49 @@
+From 99e3d14fc6e2c6411fa4caebb636992c98914ddd Mon Sep 17 00:00:00 2001
+From: agoodman00 <goodman.adam@gmail.com>
+Date: Wed, 2 Dec 2026 13:03:36 -0800
+Subject: [PATCH] borg: for some reason I thought power was max hp when coding
+ crush
+
+(cherry picked from commit 84bf248d31647be79c4609dd7e2272d33915a4a0)
+
+Adaptation: this tree has no kill->cur_hp (eaf5912fd is not taken), so
+both Crush tests read kill->power, which is the health-bar HP estimate
+that upstream's cur_hp holds.  The commit's comment change in
+borg_thrust_damage_one() is not taken: it describes power as the damage
+needed to kill, which is not what power means here.  The second block's
+v2 = 0 is already carried as 0108.  Refs #595.
+---
+ src/borg/borg-danger.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/src/borg/borg-danger.c b/src/borg/borg-danger.c
+index 92d072ca1..bba539855 100644
+--- a/src/borg/borg-danger.c
++++ b/src/borg/borg-danger.c
+@@ -2516,9 +2516,8 @@ int borg_danger_one_kill(
+     }
+     if (borg_crush_spell) {
+         /* Either it dies or it doesn't.  For it to die it must have less */
+-        /* than 4x the borgs leve in hp and be in view.  */
+-        /* So power(total hp) times (100-injury(percent injured)) divided by 100 */
+-        if ((kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4) {
++        /* than 4x the borgs level in hp and be in view.  */
++        if (kill->power < borg.trait[BI_CLEVEL] * 4) {
+             borg_grid *ag = &borg_grids[y9][x9];
+             if (ag->info & BORG_VIEW && borg_cave_floor_grid(ag))
+                 v1 = 0;
+@@ -2775,9 +2774,8 @@ int borg_danger_one_kill(
+ 
+     if (borg_crush_spell) {
+         /* Either it dies or it doesn't.  For it to die it must have less */
+-        /* than 4x the borgs leve in hp and be in view.  */
+-        /* So power(total hp) times (100 - injury(percent injured)) divided by 100 */
+-        if ((kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4) {
++        /* than 4x the borgs level in hp and be in view.  */
++        if (kill->power < borg.trait[BI_CLEVEL] * 4) {
+             borg_grid* ag = &borg_grids[y9][x9];
+             if (ag->info & BORG_VIEW && borg_cave_floor_grid(ag))
+                 v2 = 0;
+-- 
+2.53.0
+

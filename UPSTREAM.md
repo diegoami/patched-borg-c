@@ -191,6 +191,53 @@ retired, because official `d6649b9` contains the same hunk; see
 commit `2512255`'s relocation of the message block is reported on the source
 tracker as #695.
 
+## Import of official master 87994255b (2026-12-14)
+
+Merged angband/angband master `87994255bc60265f8176d23d2da5ed655e7a6c3d`
+(`4.2.6-333-g87994255b`, 16 commits past `57ec343de`: 2 Borg, 14 non-Borg)
+tracked in [consumer #591](https://github.com/diegoami/patched-borg-c/issues/591),
+keeping the "prefer our Borg" policy. Every file under `src/borg/` keeps the
+pre-import product version (`b645b3ac6`): `borg-fight-attack.c` conflicted with
+carry `0148`, and the four cleanly merging Borg files (`borg-danger.c`,
+`borg-flow-kill.c`, `borg-flow-kill.h`, `borg-projection.c`) were also kept as
+ours. All 30 non-Borg files take upstream cleanly (module cleanup refactor,
+`o*.h` doxygen markup, SDL2 disabled controls, chest-trap parser leaks/init and
+unit test tweaks, monster lore counters/flags/recall text, `character_dungeon`
+clear timing, idle animation and recall redraw cleanup, curse timeout decrement
+and savefile load filter).
+
+Patch-retirement audit ([docs/measurement/IMPORT-87994255.md](docs/measurement/IMPORT-87994255.md)):
+
+- **Retired:** `0151` (`f514618`), `0152` (`9e4fdff`) and `0153` (`d6649b9`).
+  All three official commits were already in the product tree verbatim
+  (`git cherry-pick --no-commit` empty on `main`), and their unchanged fixtures
+  pass on the `87994255b` build across all four mode profiles (32/32, 96/96,
+  44/44). `0154` (`2512255`) stays active because it omits upstream's
+  message-block relocation defect (tracker #695) and keeps the pain-message
+  guard (24/24 on `87994255b`). Ledger moves to 151 entries, 137 active.
+- **Kept (`ZEROHP-681`, `0148`, #558):** upstream `eaf5912fd` + `84bf248d3`
+  were not taken. Tested against the `0148`-reversed `87994255b` base, carry
+  `0148` passes all 150 `ZERO-HP-ATTACK` observations + 50 controls and tracker
+  `zero-681` (`ant_zero` 0 -> 6, controls identical). Upstream `eaf5912fd` +
+  `84bf248d3` fixes the 0-HP decisions and gives `ant_zero` = 6, but fails the
+  unchanged `ZERO-HP-ATTACK` fixture (48 mismatches, 50 differing controls from
+  `power = cur_hp + 1`), shifts `zero-681`'s `ant_one` control (6 -> 8), and
+  fails 5 matrix groups (9 cases, 49 log diffs), including a real regression in
+  `slay/nonanimal` (`19 -> 10`) where `eaf5912fd` left 9 of 10 `d <= kill->power`
+  non-kill checks in `borg-fight-attack.c` unconverted. Because `84bf248d3` is
+  not taken, `0108` (`CRUSHV2-66`, whose `v2 = 0` hunk appears in `84bf248d3`
+  alongside the crush injury change) also stays active.
+- **Re-confirmed kept:** `0150` (`LIGHTMAP-644`, #561; no upstream light-map
+  changes after `559d1c5`, 7/7 geometry checks pass on `87994255b`) and `0146`
+  (`BACKUPRING-683`, #553; no upstream `borg-item-wear.c` change, 12/12 ring
+  checks pass).
+
+Gates on `823729434`: native unit 967/967, frontend 5/5, tooling 148/148;
+full regression matrix 121 groups / 371 cases, zero failures, 371/371
+byte-identical to pre-import `main` and frozen Milestone 17 receipt. Whole-run
+per-mode effect was not measured (owed to `borg-zoo`). Historical baselines
+(`e473720ed` through `57ec343de`) remain immutable for old records.
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

@@ -70,6 +70,16 @@ which deletes the same line (found by the milestone 17 review); see
 [the record](../docs/measurement/RETIRE-0029.md). Its patch file stays for
 history.
 
+The `87994255b` import (consumer #591, keeping our Borg) retires `0151`
+(`f514618`), `0152` (`9e4fdff`) and `0153` (`d6649b9`), which were already in
+the product tree verbatim; their patch files stay for history. `0154`
+(`2512255`), `0148` (`ZEROHP-681`), `0150` (`LIGHTMAP-644`), `0146`
+(`BACKUPRING-683`) and `0108` (`CRUSHV2-66`) stay active; upstream `eaf5912fd`
++ `84bf248d3` failed the unchanged `ZERO-HP-ATTACK` fixture, `zero-681`
+control and five regression-matrix groups (including `slay/nonanimal` 19 -> 10
+from unconverted `d <= kill->power` checks). See
+[the import and retirement record](../docs/measurement/IMPORT-87994255.md).
+
 Patch artifact `0018` (detect panel bounds) predates carry `0152`, which renamed
 the global `borg_failure` to `borg.status.failure`: two of its hunks use that
 identifier as context, so the file no longer reverse-applies. The fix itself is

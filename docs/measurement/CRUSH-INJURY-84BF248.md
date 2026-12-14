@@ -38,7 +38,8 @@ hunks need nothing: its `v2 = 0` is already carried as `0108`, and its
 comment change in `borg_thrust_damage_one()` describes `power` as the
 damage needed to kill, which is not what `power` means here. Taken as
 `99e3d14fc` (`cherry-pick -x`, author kept, the adaptation written into the
-commit message).
+commit message) and merged in PR #596 as `d73fb1219`, the owner having
+chosen on 2026-12-14 to take the trade as it is.
 
 **This is a trade, not a one-way repair.** The health bar rounds HP up:
 the tracked value is never below the monster's real HP and can be up to a

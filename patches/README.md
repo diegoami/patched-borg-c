@@ -87,6 +87,12 @@ every Crush the Borg casts now kills, but Crush is cast one health-bar step
 later than before and never at a monster with ten times the limit in
 maximum HP.
 
+Carry `0108` (`CRUSHV2-66`) is retired by official `84bf248d3`, which makes
+the same `v2 = 0` change and is carried as `0155`; see
+[the record](../docs/measurement/RETIRE-0108.md). Its patch file stays for
+history and, like `0018`, no longer reverse-applies: `0155` changed its
+context lines.
+
 Patch artifact `0018` (detect panel bounds) predates carry `0152`, which renamed
 the global `borg_failure` to `borg.status.failure`: two of its hunks use that
 identifier as context, so the file no longer reverse-applies. The fix itself is

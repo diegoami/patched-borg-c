@@ -237,8 +237,9 @@ is carried as `0155`, adapted to `kill->power` (author kept); see
 [docs/measurement/CRUSH-INJURY-84BF248.md](docs/measurement/CRUSH-INJURY-84BF248.md).
 It is a trade: the Borg no longer casts a Crush that cannot kill, and
 casts Crush one health-bar step later than before, never at a monster with
-ten times the limit in maximum HP. `eaf5912fd` stays skipped. `0108` remains
-active until its retirement against `84bf248d3` is decided.
+ten times the limit in maximum HP. `eaf5912fd` stays skipped. `0108` is
+retired against `84bf248d3`, whose `v2 = 0` line is part of `0155`'s hunk
+([docs/measurement/RETIRE-0108.md](docs/measurement/RETIRE-0108.md)).
 
 Gates on `823729434`: native unit 967/967, frontend 5/5, tooling 148/148;
 full regression matrix 121 groups / 371 cases, zero failures, 371/371

@@ -11,8 +11,8 @@
   rule. Nothing has been posted to the tracker or to `angband/angband`.
 - **Finding B** has a carry, which the owner directed on 2026-12-14
   ([#595](https://github.com/diegoami/patched-borg-c/issues/595)). Its
-  verification showed that the carry is a trade (C9, added below), so the
-  carry PR is held for the owner's decision on that trade.
+  verification showed that the carry is a trade (C9, added below); the
+  owner chose on 2026-12-14 to merge it as it was (PR #596, `d73fb1219`).
 
 ## Scope and pins
 
@@ -190,7 +190,7 @@ From a checkout containing this review package and the read-only `angband` remot
 ## Dispositions
 
 1. **Finding A (`eaf5912fd`):** file a canonical source-tracker defect on `diegoami/neo-angband-tracker` referencing `eaf5912fd` and the 9 sites + reproducers (no post to `angband/angband` under the standing pause; no `borg-rs` route needed as this is C-expressible).
-2. **Finding B (`84bf248d3` Crush check):** the owner directed the carry on 2026-12-14; it is carry `0155` ([#595](https://github.com/diegoami/patched-borg-c/issues/595), official `84bf248d3` adapted to `kill->power`), prepared and verified. Because C9 shows it is a trade, the carry PR waits for the owner's decision on the trade instead of merging on the evidence review alone. `0108` stays active until the carry is merged and its retirement against `84bf248d3` is decided.
+2. **Finding B (`84bf248d3` Crush check):** the owner directed the carry on 2026-12-14; it is carry `0155` ([#595](https://github.com/diegoami/patched-borg-c/issues/595), official `84bf248d3` adapted to `kill->power`), prepared and verified. Because C9 shows it is a trade, it was put to the owner, who chose to merge it as it was (PR #596, `d73fb1219`). `0108` is retired against `84bf248d3` ([record](../measurement/RETIRE-0108.md)).
 
 ## Review prompt
 

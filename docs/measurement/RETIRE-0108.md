@@ -9,10 +9,18 @@ Carry `0108` (`CRUSHV2-66`) changed one line in the second Crush block of
 `borg_danger_one_kill()`: `v1 = 0` became `v2 = 0`. Official `84bf248d3`
 ([`84bf248d31647be79c4609dd7e2272d33915a4a0`](https://github.com/angband/angband/commit/84bf248d31647be79c4609dd7e2272d33915a4a0))
 makes the same change. That commit is now carried as `0155`, adapted to
-`kill->power`. Its hunk covers both Crush blocks, and the two blocks in the
-product differ from official `87994255b` only in `kill->power` against
-`kill->cur_hp`. The one-line artifact of `0108` is therefore redundant with
-an active carry, and the ledger marks `0108` inactive.
+`kill->power`, and the two Crush blocks in the product differ from official
+`87994255b` only in `kill->power` against `kill->cur_hp`. The ledger marks
+`0108` inactive: its line is upstream's and is verified in the product.
+
+One precision (review F7 of #594). The artifact of `0155`,
+`patches/0155-crush-current-hp-once.patch`, carries `v2 = 0` as an unchanged
+context line, because `0108` had already put it there; it does not add it.
+So with `0108` inactive, no file under `patches/` adds that line. Nothing
+depends on that: the product has the line, and the release patch is
+`git diff` from the official base (`tools/make-release.py`), which carries
+it. The retirement follows the precedent of `0029`, retired by `d6649b9`
+carried as `0153` ([RETIRE-0029.md](RETIRE-0029.md)).
 
 The patch file stays for history.
 

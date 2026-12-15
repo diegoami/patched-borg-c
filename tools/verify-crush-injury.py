@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check which monsters the Borg casts Crush at, in every mode profile."""
+"""Check which monsters the Borg casts Crush at, in every mode profile and through the munchkin attack."""
 import argparse
 import os
 from pathlib import Path
@@ -25,6 +25,9 @@ PROFILES = {
 #                 After: only below it.
 #   "sweep-big":  Eog golem, more than ten times the limit.  Before: as the
 #                 giant.  After: never.
+# The munchkin cases ask borg_munchkin_mage() with munchkin mode on, as a
+# level-11 Necromancer on a staircase; they run under every profile setting
+# and the rows do not depend on it.
 MODES = {
     "ranged-band": "defect",
     "melee-band": "defect",
@@ -35,6 +38,8 @@ MODES = {
     "melee-full": "control",
     "sweep": "sweep",
     "sweep-big": "sweep-big",
+    "munchkin-band": "defect",
+    "munchkin-below": "kills",
 }
 SWEEPS = ("sweep", "sweep-big")
 CHANGING = ("defect", "trade", "sweep", "sweep-big")

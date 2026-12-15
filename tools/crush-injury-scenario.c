@@ -33,12 +33,28 @@
  *   sweep          hill giant (dist 1): no cast is performed.  The record is
  *                  refreshed by the production update at every hp from the
  *                  maximum down to 0, and the chooser is asked at each.
- *   sweep-big      Eog golem (maxhp 1050, dist 1, no spells): same.  Above
- *                  ten times the limit the carried test never casts.
+ *   sweep-big      Eog golem (rolled maxhp 1159 at seed 84, dist 1, no
+ *                  spells): same.  Above ten times the limit the carried
+ *                  test never casts.
+ *
+ * The cases above drive borg_attack(), the chooser of the normal and brave
+ * think.  Munchkin mode picks its attacks in borg_munchkin_mage(), which is
+ * entered only below character level 12, so it needs a lower-level
+ * Necromancer: level 11 (Crush limit 44), standing on a staircase, with a
+ * stone golem 2 grids away.  (The Necromancer sees 2 + level / 6 grids
+ * without a light, so 3 at that level; and the munchkin attack refuses an
+ * adjacent monster.)  Munchkin mode is switched on for these.
+ *   munchkin-band  stone golem at hp 50: tracked 52 or more, double-wounded
+ *                  below 44.  Crush is cast and the golem is unharmed
+ *                  before; borg_munchkin_mage() finds nothing to do after.
+ *   munchkin-below stone golem at hp 30: tracked below 44.  Cast and kill in
+ *                  both.
+ * These two use seed 2 (see mode_spec).
  *
  * Env: CRUSHINJ_PROFILE (user dir with borg.txt),
  *      CRUSHINJ_MODE (ranged-band|melee-band|late-band|below-band|
- *                    ranged-below|ranged-full|melee-full|sweep|sweep-big).
+ *                    ranged-below|ranged-full|melee-full|sweep|sweep-big|
+ *                    munchkin-band|munchkin-below).
  */
 #include "unit-test.h"
 #include "test-utils.h"
@@ -68,6 +84,7 @@
 #include "ui-menu.h"
 #include "ui-term.h"
 #include "borg/borg.h"
+#include "borg/borg-attack-munchkin.h"
 #include "borg/borg-cave.h"
 #include "borg/borg-cave-view.h"
 #include "borg/borg-danger.h"
@@ -112,8 +129,13 @@ static struct object *known_item(int tval, const char *name, int number)
     return obj;
 }
 
-static int mode_spec(const char *mode, const char **race, int *hp, struct loc *pos)
+/* mode -> monster, its hp (-1: the rolled maximum), where it stands, the
+ * character level, whether the munchkin attack routine is asked, and the
+ * fixed seed. */
+static int mode_spec(const char *mode, const char **race, int *hp, struct loc *pos,
+    int *level, bool *munchkin, int *seed)
 {
+    *level = 26; *munchkin = false; *seed = 84;
     if (streq(mode, "ranged-band"))  { *race = "dark dwarven lord"; *hp = 110; *pos = loc(11, 16); return 0; }
     if (streq(mode, "melee-band"))   { *race = "hill giant";        *hp = 120; *pos = loc(11, 12); return 0; }
     if (streq(mode, "late-band"))    { *race = "hill giant";        *hp = 95;  *pos = loc(11, 12); return 0; }
@@ -123,6 +145,10 @@ static int mode_spec(const char *mode, const char **race, int *hp, struct loc *p
     if (streq(mode, "melee-full"))   { *race = "hill giant";        *hp = -1;  *pos = loc(11, 12); return 0; }
     if (streq(mode, "sweep"))        { *race = "hill giant";        *hp = -1;  *pos = loc(11, 12); return 0; }
     if (streq(mode, "sweep-big"))    { *race = "Eog golem";         *hp = -1;  *pos = loc(11, 12); return 0; }
+    /* Crush fails its cast roll at seed 84 for a level-11 caster; at seed 2
+     * the cast succeeds in both cases. */
+    if (streq(mode, "munchkin-band"))  { *race = "stone golem"; *hp = 50; *pos = loc(11, 13); *level = 11; *munchkin = true; *seed = 2; return 0; }
+    if (streq(mode, "munchkin-below")) { *race = "stone golem"; *hp = 30; *pos = loc(11, 13); *level = 11; *munchkin = true; *seed = 2; return 0; }
     return -1;
 }
 
@@ -131,8 +157,9 @@ int setup_tests(void **state)
     const char *profile = getenv("CRUSHINJ_PROFILE");
     const char *mode = getenv("CRUSHINJ_MODE");
     const char *race = NULL;
-    int hp = 0;
-    if (!profile || !mode || mode_spec(mode, &race, &hp, &mon_pos) < 0) return 1;
+    int hp = 0, level = 26, seed = 84;
+    bool munchkin = false;
+    if (!profile || !mode || mode_spec(mode, &race, &hp, &mon_pos, &level, &munchkin, &seed) < 0) return 1;
     set_file_paths();
     string_free(ANGBAND_DIR_USER); ANGBAND_DIR_USER = string_make(profile);
     string_free(ANGBAND_DIR_SAVE); ANGBAND_DIR_SAVE = string_make(format("%s/save", profile));
@@ -141,7 +168,7 @@ int setup_tests(void **state)
     string_free(ANGBAND_DIR_ARCHIVE); ANGBAND_DIR_ARCHIVE = string_make(format("%s/archive", profile));
     if (!init_angband()) { printf("SETUPFAIL init\n"); return 1; }
     create_needed_dirs();
-    Rand_quick = false; Rand_state_init(84);
+    Rand_quick = false; Rand_state_init(seed);
     if (!player_make_simple("Human", "Necromancer", "CrushInjury")) { printf("SETUPFAIL birth\n"); return 1; }
     term_init(&screen, 255, 60, 256); Term_activate(&screen); angband_term[0] = &screen;
     cave = t_build_arena(40, 40); player->cave = cave_new(40, 40);
@@ -149,8 +176,12 @@ int setup_tests(void **state)
     character_dungeon = true;
     rituals = known_item(TV_SHADOW_BOOK, "[Dark Rituals]", 1);
     player_place(cave, player, loc(11, 11));
-    player_exp_gain(player, player_exp[24] * player->expfact / 100);
+    /* player_exp[i] is the experience for level i + 2. */
+    player_exp_gain(player, player_exp[level - 2] * player->expfact / 100);
     while (player_stat_inc(player, STAT_INT)) {}
+    /* The munchkin attack refuses spells that would leave the caster near
+     * 50 hp, so its caster needs the hit points a high constitution gives. */
+    if (munchkin) while (player_stat_inc(player, STAT_CON)) {}
     player_learn_all_runes(player); calc_inventory(player);
     player->upkeep->update |= PU_BONUS | PU_TORCH | PU_HP | PU_MANA | PU_SPELLS;
     update_stuff(player);
@@ -165,6 +196,12 @@ int setup_tests(void **state)
     for (int y = 0; y < 40; ++y) for (int x = 0; x < 40; ++x) {
         borg_grids[y][x].feat = square(cave, loc(x, y))->feat;
         borg_grids[y][x].info |= BORG_OKAY | BORG_VIEW;
+    }
+    if (munchkin) {
+        /* borg_munchkin_mage() acts only from a staircase.  The view is
+         * computed below, after the feature is set. */
+        square_set_feat(cave, player->grid, FEAT_MORE);
+        borg_grids[player->grid.y][player->grid.x].feat = FEAT_MORE;
     }
     update_view(cave, player);
     if (streq(mode, "sweep") || streq(mode, "sweep-big")) {
@@ -184,9 +221,11 @@ int setup_tests(void **state)
     borg_kills[k].awake = 1;
     borg.status.active = true;
     borg_update_entrypoint(true);
-    printf("SETUP mode=%s class=%s level=%d crush_limit=%d hp=%d/%d\n",
+    /* borg_think_dungeon() sets this before it calls the munchkin attacks. */
+    if (munchkin) borg.munchkin_mode = true;
+    printf("SETUP mode=%s class=%s level=%d crush_limit=%d hp=%d/%d mana=%d/%d\n",
         mode, player->class->name, player->lev, borg.trait[BI_CLEVEL] * 4,
-        player->chp, player->mhp);
+        player->chp, player->mhp, player->csp, player->msp);
     return 0;
 }
 
@@ -250,6 +289,10 @@ static int scenario(void *state)
     keycode_t keys[64];
     int len = 0;
     if (streq(mode, "sweep") || streq(mode, "sweep-big")) return sweep();
+    const char *race = NULL;
+    int hp = 0, level = 26, seed = 84;
+    bool munchkin = false;
+    (void)mode_spec(mode, &race, &hp, &mon_pos, &level, &munchkin, &seed);
     int k = borg_grids[mon->grid.y][mon->grid.x].kill;
     borg_kill *kill = &borg_kills[k];
     int limit = borg.trait[BI_CLEVEL] * 4;
@@ -268,7 +311,17 @@ static int scenario(void *state)
         mon->race->name, mon->maxhp, mon->hp, kill->power, kill->injury, limit,
         double_wounded, (mon->hp < limit) ? 1 : 0, p1, p2, k1, k2);
 
-    bool acted = borg_attack(false);
+    if (munchkin) {
+        /* The gates of borg_munchkin_mage(), as it reads them. */
+        printf("MUNCHKIN mode=%d on_stair=%d danger=%d at_most=%d hp=%d at_least=%d "
+            "kills=%d scary=%d\n",
+            borg.munchkin_mode ? 1 : 0,
+            borg_grids[borg.c.y][borg.c.x].feat == FEAT_MORE ? 1 : 0,
+            borg_danger(borg.c.y, borg.c.x, 1, true, true), borg.avoidance * 7 / 10,
+            borg.trait[BI_CURHP], borg.trait[BI_MAXHP] / 3, borg_kills_cnt,
+            borg.mon.scary ? 1 : 0);
+    }
+    bool acted = munchkin ? borg_munchkin_mage() : borg_attack(false);
     keycode_t key;
     while ((key = borg_inkey(true)) != 0 && len < 64) keys[len++] = key;
     printf("DECISION acted=%d keys=%d sequence=", acted ? 1 : 0, len);
@@ -309,7 +362,8 @@ static int scenario(void *state)
         p1, p2, cast_crush, alive, php_before - player->chp);
     /* The carried contract.  On a build without the carry the two band
      * cases and the late case fail here, each by casting Crush. */
-    if (streq(mode, "ranged-band") || streq(mode, "melee-band")) {
+    if (streq(mode, "ranged-band") || streq(mode, "melee-band")
+        || streq(mode, "munchkin-band")) {
         /* Crush cannot kill: it must not be cast. */
         require(p2 == p1);
         require(!cast_crush);
@@ -317,7 +371,8 @@ static int scenario(void *state)
         /* Crush would kill but the tracked hp is rounded to the limit. */
         require(p2 == p1);
         require(!cast_crush);
-    } else if (streq(mode, "below-band") || streq(mode, "ranged-below")) {
+    } else if (streq(mode, "below-band") || streq(mode, "ranged-below")
+        || streq(mode, "munchkin-below")) {
         /* Tracked hp below the limit: cast, and the monster dies. */
         require(p2 == 0);
         require(cast_crush && !alive);

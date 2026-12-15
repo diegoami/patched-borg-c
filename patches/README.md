@@ -88,7 +88,8 @@ later than before and never at a monster with ten times the limit in
 maximum HP.
 
 Carry `0108` (`CRUSHV2-66`) is retired by official `84bf248d3`, which makes
-the same `v2 = 0` change and is carried as `0155`; see
+the same `v2 = 0` change and is carried as `0155` (that carry's artifact
+carries the line as context and does not add it); see
 [the record](../docs/measurement/RETIRE-0108.md). Its patch file stays for
 history and, like `0018`, no longer reverse-applies: `0155` changed its
 context lines.

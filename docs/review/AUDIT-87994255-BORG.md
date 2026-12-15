@@ -4,7 +4,13 @@
 [Import issue #591](https://github.com/diegoami/patched-borg-c/issues/591) ·
 [PR #592](https://github.com/diegoami/patched-borg-c/pull/592)
 
-**Status:** working notes and reproducible evidence.
+**Status:** working notes and reproducible evidence, reviewed.
+
+- **Verdict (2026-12-15, independent reviewer MiniMax-M4): approve with
+  corrections.** All nine claims reproduced on the reviewer's own builds.
+  The findings F1 to F7 are applied in this revision: records, the Finding A
+  reproduction script and the arithmetic check. No product file changes.
+  Finding A's disposition may proceed.
 
 - **Finding A** has no carry: it is a `diegoami/neo-angband-tracker` report
   and awaits independent review under the 2026-11-09 non-carried bug-work
@@ -59,9 +65,16 @@ line 3345 in `87994255b`, changed to `d <= kill->cur_hp`), and left the other
 | 3599 | `borg_attack_aux_vampire_strike()` | Sleeping-monster wake veto (`return 0`) |
 | 3611 | `borg_attack_aux_vampire_strike()` | Partial-kill danger bonus reduction (`p = p / 10`) |
 
-Other readers of `kill->power` in `87994255b` (`borg-caution.c:820`
-`>= kill->power`, `borg-fight-attack.c:1318` `< kill->power`, `:1338`
-`>= kill->power`, `:2594` `> dam + 4`) are consistent with `power = cur_hp + 1`.
+The other ten uses of `kill->power` in `87994255b` are all in
+`src/borg/borg-fight-attack.c` and consistent with `power = cur_hp + 1`: the
+two caps of twice `power` (lines 201 to 202 and 1148 to 1149), `MIN(dam,
+kill->power)` for Tap Unlife (1109), the bolt veto `d < kill->power` (1314)
+and the kill bonus `d >= kill->power` (1334), which are the right tests when
+`power` is the damage needed to kill, and the spell cap `kill->power > dam +
+4` (2589). (`borg-caution.c:820`, `borg_thrust_damage_one(i) >= kill->power`,
+is this repository's own line, from improvement I-001 `fe205198d`; the first
+version of this map cited it and three wrong line numbers as upstream's.)
+(F1.)
 
 ### Reproducible evidence on pristine official Angband
 
@@ -158,38 +171,44 @@ including `crushv2-66` 4/4).
 ## Numbered claims for independent review
 
 - **C1 (Finding A, source):** In `87994255b:src/borg/borg-fight-attack.c`, `eaf5912fd` sets `kill->power = kill->cur_hp + 1`, converts line 3345 to `d <= kill->cur_hp`, and leaves the nine listed `d <= kill->power` lines unconverted.
-- **C2 (Finding A, `slay/nonanimal`):** On pristine official builds, `docs/audit/c-reports/slay/scenario.c` (`nonanimal`) moves `19 -> 10` from `57ec343de` to `87994255b` and returns `10 -> 19` when the 9 lines are changed to `d <= kill->cur_hp`; `slay/animal` is unchanged between `87994255b` and `+9fix` (`22 / 17 / 22`).
+- **C2 (Finding A, `slay/nonanimal`):** On pristine official builds, `docs/audit/c-reports/slay/scenario.c` (`nonanimal`) moves `19 -> 10` from `57ec343de` to `87994255b` and returns `10 -> 19` when the 9 lines are changed to `d <= kill->cur_hp`; `slay/animal` moves `20 -> 22 -> 22`. This fixture corroborates by value only: its own contract passes on all three trees. The fail-before/pass-after evidence is C3.
 - **C3 (Finding A, sleeping veto):** On pristine official builds, `tools/eaf5912-wake-scenario.c` moves `awake` `19 -> 10 -> 19` and `sleeping` `15 -> 0 -> 15` across `57ec343de` / `87994255b` / `87994255b + 9fix`.
 - **C4 (Finding A, product safety):** Consumer `main` (`0bd3a45ee`) does not suffer from Finding A because `eaf5912fd` was skipped and `0148` was kept.
 - **C5 (Finding B, source):** On `0bd3a45ee:src/borg/borg-danger.c`, lines 2521 and 2780 apply `(100 - kill->injury) / 100` to `kill->power` even though `kill->power` is already current estimated HP; no other `kill->injury` site in `src/borg/` double-applies injury.
-- **C6 (Finding B, failure and controls):** Across all four mode profiles (unrestricted, munchkin-only, Lunal-only, normal-only), `tools/crush-injury-scenario.c` reproduces futile self-damaging Crush casts on `0bd3a45ee` in both `ranged-band` (`player_hp_lost=33`, `monster_alive=1`) and `melee-band` (`player_hp_lost=10`, `monster_alive=1`), passes both with the 2-line fix, and keeps all three controls (`ranged-below`, `ranged-full`, `melee-full`) byte-identical.
+- **C6 (Finding B, failure and controls):** Run under the four profile settings (unrestricted, munchkin, Lunal, normal), `tools/crush-injury-scenario.c` reproduces futile self-damaging Crush casts on `0bd3a45ee` in both `ranged-band` (`player_hp_lost=33`, `monster_alive=1`) and `melee-band` (`player_hp_lost=10`, `monster_alive=1`) and passes both with the 2-line fix. The cases that must not change are byte-identical between the builds: `ranged-below`, `ranged-full` and `melee-full` (12 pairs), plus `below-band` and `munchkin-below`, added with C9 and the review corrections (20 pairs in all). (F5.)
 - **C7 (Finding B, matrix):** The 2-line fix passes the native gate (967/967 + 5/5) and all 371 regression-matrix cases with 0 diffs against `impact-v17/regression-summary.json`.
-- **C8 (Mode attribution and limits):** Both mechanisms live in unconditional shared code (no mode gate; reachable in all four configurations). Whole-run survival/progress effect is not measured here; normal builds only (no ASan/UBSan).
-- **C9 (Finding B, the other direction; added 2026-12-14):** The health bar rounds HP up, so the fix does not only remove futile casts. It casts in a subset of the old test's situations: over character levels 1 to 50, maximum HP 1 to 5000 and every HP value (625 million states) there is no state in which only the fixed test casts. Among the situations it removes, the cast kills whenever the monster's real HP is below `4 * level`. Measured: a hill giant at 95 HP (tracked 106) is crushed and killed on `main` and attacked in melee with the fix, in all four profiles; Crush is chosen up to 158 HP on a 265-HP giant before and up to 79 HP after; up to 231 HP on a 1159-HP Eog golem before and never after.
+- **C8 (Mode attribution and limits; corrected, F2):** *Finding B:* the two changed lines have no mode gate. Two choosers evaluate them: `borg_attack()`, used by the normal and the brave think, and `borg_munchkin_mage()`, the caster attack of the munchkin think. The level-26 cases ran under the four profile settings, but munchkin mode is off at that level in every one of them (it is entered only while the maximum character level is below 12, `borg-think-dungeon.c:1482`) and the Lunal think takes no attack decision of its own, so those runs are one configuration repeated and their logs are byte-identical. The munchkin path is measured separately, by two cases added with the corrections: a level-11 Necromancer with munchkin mode on asks `borg_munchkin_mage()` about a stone golem at 50 of 130 HP (tracked 52, limit 44) and casts a useless Crush on `0bd3a45ee` (golem 50 to 50, 7 HP lost), finding nothing to do with the fix; at 30 HP both cast and kill, byte-identically. *Finding A:* five of the nine sites (316, 3231, 3329, 3449, 3599) are skipped while munchkin mode is on (`&& !borg.munchkin_mode`); they act whenever it is off. The other four need `BI_MAXCLEVEL > 15`. Finding A was measured in one configuration only: the slay profile's `borg.txt` (`borg_munchkin_start = FALSE`, `borg_lunal_mode = FALSE`) for the slay runs, and an empty `borg.txt`, the defaults, for the wake runs, which also force `borg.munchkin_mode = false`. Whole-run survival/progress effect is not measured for either finding; normal builds only (no ASan/UBSan).
+- **C9 (Finding B, the other direction; added 2026-12-14):** The health bar rounds HP up, so the fix does not only remove futile casts. It casts in a subset of the old test's situations: over character levels 1 to 50, maximum HP 1 to 5000 and every HP value (625 million states) there is no state in which only the fixed test casts (`tools/check-crush-arithmetic.py` reproduces the counts; F3). Among the situations it removes, the cast kills whenever the monster's real HP is below `4 * level`. Measured: a hill giant at 95 HP (tracked 106) is crushed and killed on `main` and attacked in melee with the fix, in all four profiles; Crush is chosen up to 158 HP on a 265-HP giant before and up to 79 HP after; up to 231 HP on a 1159-HP Eog golem before and never after.
 
 ## Reproduction
 
-From a checkout containing this review package and the read-only `angband` remote:
+From a checkout on `main` at `0bd3a45ee` or later, with the official commits
+present (`git fetch angband master`). (F4: the first version of this section
+was prose.)
 
 ```sh
-# 1. Build pristine 57ec343de, pristine 87994255b, and pristine 87994255b with
-#    all 9 `d <= kill->power` in src/borg/borg-fight-attack.c changed to `d <= kill->cur_hp`.
-#    Link docs/audit/c-reports/slay/scenario.c and tools/eaf5912-wake-scenario.c
-#    against each build's OurCoreLib + OurUnitTestLib objects and run:
-#      S239_MODE=nonanimal|animal  and  WAKE_MODE=awake|sleeping.
-#
-# 2. Build consumer main (0bd3a45ee) and a scratch worktree replacing the two
-#    `(kill->power * (100 - kill->injury)) / 100 < borg.trait[BI_CLEVEL] * 4`
-#    checks in src/borg/borg-danger.c with `kill->power < borg.trait[BI_CLEVEL] * 4`.
-#    Link tools/crush-injury-scenario.c against each build and run
-#    CRUSHINJ_MODE in {ranged-band, melee-band, ranged-below, ranged-full, melee-full}
-#    across the four mode profiles (borg_munchkin_by_class=FALSE, munchkin/lunal pairs),
-#    then run `tools/regression-matrix.py` on the fixed build.
+# Finding A: exports, builds and measures the three official trees
+# (57ec343de, 87994255b, 87994255b with the nine conversions) and prints
+# the table; exits 0 when every reading matches.
+flock /tmp/angband-validation.lock python3 tools/repro-eaf5912-wake.py \
+  --output <new-dir> --jobs 8
+
+# Finding B: the product before the carry against the product with it.
+flock /tmp/angband-validation.lock python3 tools/verify-crush-injury.py \
+  --build /path/to/0bd3a45ee/build/native --phase before --output <dir>
+flock /tmp/angband-validation.lock python3 tools/verify-crush-injury.py \
+  --phase fixed --compare-with <dir> --output <other-dir>
+flock /tmp/angband-validation.lock python3 tools/verify-native.py
+flock /tmp/angband-validation.lock python3 tools/regression-matrix.py \
+  --build build/native --output <dir>
+
+# C9: the exhaustive count.
+python3 tools/check-crush-arithmetic.py
 ```
 
 ## Dispositions
 
-1. **Finding A (`eaf5912fd`):** file a canonical source-tracker defect on `diegoami/neo-angband-tracker` referencing `eaf5912fd` and the 9 sites + reproducers (no post to `angband/angband` under the standing pause; no `borg-rs` route needed as this is C-expressible).
+1. **Finding A (`eaf5912fd`):** a canonical `diegoami/neo-angband-tracker` issue, with the corrected citations, the reproduction script, the statement that this product is unaffected and keeps carry `0148`, and the limits (no frequency in play; one configuration measured). Nothing goes to `angband/angband` under the standing pause, and no `borg-rs` proposal is owed: the fix is C-expressible. Filed after the verdict.
 2. **Finding B (`84bf248d3` Crush check):** the owner directed the carry on 2026-12-14; it is carry `0155` ([#595](https://github.com/diegoami/patched-borg-c/issues/595), official `84bf248d3` adapted to `kill->power`), prepared and verified. Because C9 shows it is a trade, it was put to the owner, who chose to merge it as it was (PR #596, `d73fb1219`). `0108` is retired against `84bf248d3` ([record](../measurement/RETIRE-0108.md)).
 
 ## Review prompt

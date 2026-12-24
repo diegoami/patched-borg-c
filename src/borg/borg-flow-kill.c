@@ -138,7 +138,7 @@ static void borg_update_kill_new(int i)
     /* Extract the monster speed */
     kill->speed = (m_ptr->mspeed);
 
-    /* #663: the engine grants a hasted monster +10 speed and takes
+    /* The engine grants a hasted monster +10 speed and takes
      * 2 x effect level from a slowed one before giving energy; track the
      * observed net speed so danger and retreat compare like with like. */
     if (m_ptr->m_timed[MON_TMD_FAST])
@@ -330,7 +330,7 @@ static void borg_update_kill_old(int i)
     /* Extract the monster speed */
     kill->speed = (m_ptr->mspeed);
 
-    /* #663: the engine grants a hasted monster +10 speed and takes
+    /* The engine grants a hasted monster +10 speed and takes
      * 2 x effect level from a slowed one before giving energy; track the
      * observed net speed so danger and retreat compare like with like.
      * Off-screen monsters keep the last observed value. */

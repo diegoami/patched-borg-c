@@ -1,0 +1,50 @@
+From 23450e8f407471083b1d6e5f54cf123b432933ca Mon Sep 17 00:00:00 2001
+From: Diego Amicabile <diego.amicabile@soprasteria.com>
+Date: Sat, 14 Nov 2026 23:50:03 +0100
+Subject: [PATCH] Borg: skip veins the borg cannot dig when building the vein
+ flow
+
+borg_flow_vein() checks once, at its gate, whether the borg can dig the
+minimum vein kind - a minimum that drops from quartz to magma once the
+borg has twitched - and then enqueues every tracked vein with no
+per-target check. A borg whose digging covers magma but not quartz is
+admitted by the lowered gate and can commit a flow toward a quartz vein
+it has no hope of digging; borg_play_step() then refuses the dig and
+the committed flow makes no progress.
+
+The correction adds the donor fork's per-target check (dos350/
+gourmandoangband cf30135): each vein is tested with borg_can_dig() while
+the target list is built, so the borg commits only toward veins it can
+dig. A quartz-capable borg mines quartz exactly as before.
+
+Measured natively (native-c/veinmode-280): a magma-capable borg with
+digging 13, no swap digger and no Stone to Mud, twitching at 27, three
+grids from an undiggable quartz vein and four from a diggable magma
+vein, commits toward the quartz vein (step 8) on the original and toward
+the magma vein (step 6) with the check; the magma-only and all-diggable
+controls are byte-identical. Investigates
+diegoami/neo-angband-tracker#280.
+
+(cherry picked from commit 083dd7b0af3097aec2ed47759dead7224f52a8f8)
+---
+ src/borg/borg-flow-misc.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/borg/borg-flow-misc.c b/src/borg/borg-flow-misc.c
+index b1aae0f81..774a3bafa 100644
+--- a/src/borg/borg-flow-misc.c
++++ b/src/borg/borg-flow-misc.c
+@@ -411,6 +411,13 @@ bool borg_flow_vein(bool viewable, int nearness)
+         if (viewable && !(ag->info & BORG_VIEW))
+             continue;
+ 
++        /* Skip veins this borg cannot dig: the gate above only checked
++         * the minimum vein kind, so after the twitch fallback a
++         * magma-capable borg would otherwise commit a flow toward a
++         * quartz vein it can never dig. */
++        if (!borg_can_dig(true, ag->feat))
++            continue;
++
+         /* Clear the flow codes */
+         borg_flow_clear();
+ 

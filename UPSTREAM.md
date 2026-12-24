@@ -248,6 +248,13 @@ byte-identical to pre-import `main` and frozen Milestone 17 receipt. Whole-run
 per-mode effect was not measured (owed to `borg-zoo`). Historical baselines
 (`e473720ed` through `57ec343de`) remain immutable for old records.
 
+## Check of official master df767401d (2026-12-24)
+
+31 commits past the imported `87994255b`; not imported. The Borg code changes
+are `6f414b6` (Phase Door waste) and `05e89a3` (message block). Both need the
+usual import audit. See
+[the source batch record](docs/measurement/SOURCE-BATCH-20261224.md).
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

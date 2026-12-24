@@ -1,0 +1,102 @@
+From f2a0d41023c388f55776f5f078190ca60df6a5f8 Mon Sep 17 00:00:00 2001
+From: diegoami <diegoami@users.noreply.github.com>
+Date: Thu, 26 Nov 2026 12:07:10 +0100
+Subject: [PATCH] Borg: apply worn stat curses to the derived stats
+
+The equipment scan reads the four stat curses (dullness, sickliness,
+weakness, clumsiness) after its skip for known-cursed non-artifact
+items, so the traits are never set for ordinary cursed gear, and the
+penalties were applied to the current-stat traits that the effective
+stat pass overwrites with the game's own base stat. The engine adds the
+curse's own modifiers into stat_add, so its effective stats include the
+penalties while the borg's derived stats, stat indexes, carry allowance
+and mana adjustments did not. Read the four curses before the skip and
+apply their penalties to the equipment bonuses, mirroring stat_add.
+
+(cherry picked from commit e56b1dbb92c82d8bb01b24ed2a3a6255d2b34472)
+---
+ src/borg/borg-trait.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
+
+diff --git a/src/borg/borg-trait.c b/src/borg/borg-trait.c
+index 54781b807..448dffb70 100644
+--- a/src/borg/borg-trait.c
++++ b/src/borg/borg-trait.c
+@@ -1423,6 +1423,18 @@ static void borg_notice_equipment(void)
+                 borg.trait[BI_FIRST_CURSED] = i + 1;
+         }
+ 
++        /* The stat curses are tracked per worn item: a known-cursed
++         * non-artifact is skipped below, but its curses still act while
++         * it is worn, so read them before the skip. */
++        if (item->curses[BORG_CURSE_DULLNESS])
++            borg.trait[BI_CRSDULL] = true;
++        if (item->curses[BORG_CURSE_SICKLINESS])
++            borg.trait[BI_CRSSICK] = true;
++        if (item->curses[BORG_CURSE_WEAKNESS])
++            borg.trait[BI_CRSWEAK] = true;
++        if (item->curses[BORG_CURSE_CLUMSINESS])
++            borg.trait[BI_CRSCLUM] = true;
++
+         /* skip cursed non-artifacts */
+         if (cursed_nonartifact(item))
+             continue;
+@@ -1580,25 +1592,18 @@ static void borg_notice_equipment(void)
+             borg.trait[BI_CRSDRAIN_XP] = true;
+ 
+         /* curses that don't have flags or stat changes that are tracked
+-         * elsewhere */
++         * elsewhere (the four stat curses are read before the
++         * cursed-non-artifact skip above) */
+         if (item->curses[BORG_CURSE_VULNERABILITY])
+             borg.trait[BI_CRSVULN] = true;
+         if (item->curses[BORG_CURSE_TELEPORTATION])
+             borg.trait[BI_CRSTELE] = true;
+-        if (item->curses[BORG_CURSE_DULLNESS])
+-            borg.trait[BI_CRSDULL] = true;
+-        if (item->curses[BORG_CURSE_SICKLINESS])
+-            borg.trait[BI_CRSSICK] = true;
+         if (item->curses[BORG_CURSE_ENVELOPING])
+             borg.trait[BI_CRSENVELOPING] = true;
+         if (item->curses[BORG_CURSE_IRRITATION]) {
+             borg.trait[BI_CRSAGRV]       = true;
+             borg.trait[BI_CRSIRRITATION] = true;
+         }
+-        if (item->curses[BORG_CURSE_WEAKNESS])
+-            borg.trait[BI_CRSWEAK] = true;
+-        if (item->curses[BORG_CURSE_CLUMSINESS])
+-            borg.trait[BI_CRSCLUM] = true;
+         if (item->curses[BORG_CURSE_SLOWNESS])
+             borg.trait[BI_CRSSLOW] = true;
+         if (item->curses[BORG_CURSE_ANNOYANCE])
+@@ -1799,19 +1804,23 @@ static void borg_notice_equipment(void)
+         borg.trait[BI_CRSAGRV] = true;
+         borg.trait[BI_ARMOR] -= 50;
+     }
++    /* Stat curses lower the stats through the equipment bonuses, the
++     * way the engine adds the curse's own modifiers to stat_add; the
++     * derived stats, stat indexes, carry allowance and mana adjustments
++     * then include the penalties. */
+     if (borg.trait[BI_CRSDULL]) {
+-        borg.trait[BI_CINT] -= 5;
+-        borg.trait[BI_CWIS] -= 5;
++        borg.trait[BI_AINT] -= 5;
++        borg.trait[BI_AWIS] -= 5;
+     }
+     if (borg.trait[BI_CRSSICK]) {
+-        borg.trait[BI_CSTR] -= 5;
+-        borg.trait[BI_CDEX] -= 5;
+-        borg.trait[BI_CCON] -= 5;
++        borg.trait[BI_ASTR] -= 5;
++        borg.trait[BI_ADEX] -= 5;
++        borg.trait[BI_ACON] -= 5;
+     }
+     if (borg.trait[BI_CRSWEAK])
+-        borg.trait[BI_CSTR] -= 10;
++        borg.trait[BI_ASTR] -= 10;
+     if (borg.trait[BI_CRSCLUM])
+-        borg.trait[BI_CDEX] -= 10;
++        borg.trait[BI_ADEX] -= 10;
+     if (borg.trait[BI_CRSSLOW])
+         borg.trait[BI_SPEED] -= 5;
+     if (borg.trait[BI_CRSANNOY]) {

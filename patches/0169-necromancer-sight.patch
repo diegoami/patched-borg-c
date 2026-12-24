@@ -1,0 +1,168 @@
+From 082fb7d71e466545aeece06468f7173783c57326 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 21:25:47 +0000
+Subject: [PATCH] borg: map the sight of an unlit Necromancer
+
+The game lets a Necromancer without a light see 1 + level / 6 grids, less
+the strength of any dim light.  The borg's light map stayed empty without a
+light, and otherwise used a fixed radius.  Keep the equipment's real light
+strength, work out the sight radius from it, and mark the viewed grids within
+that radius.  Refresh the map when the radius changes with a level gain.
+
+(cherry picked from commit 95cddc5ad01f8699a3f94fa35dd0d25f78da99a8)
+---
+ src/borg/borg-cave-light.c | 49 ++++++++++++++++++++++----------------
+ src/borg/borg-cave-light.h |  2 ++
+ src/borg/borg-trait.c      |  2 ++
+ src/borg/borg-update.c     | 10 +++++---
+ src/borg/borg.h            |  2 ++
+ 5 files changed, 41 insertions(+), 24 deletions(-)
+
+diff --git a/src/borg/borg-cave-light.c b/src/borg/borg-cave-light.c
+index c52edc7da..b1bd9fd48 100644
+--- a/src/borg/borg-cave-light.c
++++ b/src/borg/borg-cave-light.c
+@@ -59,6 +59,26 @@ uint8_t borg_glow_y[AUTO_LIGHT_MAX];
+     borg_light_x[borg_light_n] = (x);                                          \
+     borg_light_n++
+ 
++bool borg_uses_unlight(void)
++{
++    return borg.trait[BI_CLASS] == CLASS_NECROMANCER
++        && borg.light_strength <= 1;
++}
++
++/*
++ * How many grids the player can see without the grid being lit.  The engine
++ * lights one grid less than the light's strength.
++ */
++int borg_sight_radius(void)
++{
++    /* An unlit Necromancer sees further with level (update_view_one). */
++    if (borg_uses_unlight())
++        return MIN(1 + borg.trait[BI_CLEVEL] / 6 - borg.light_strength,
++            z_info->max_sight);
++
++    return MAX(borg.trait[BI_LIGHT] - 1, 0);
++}
++
+ /*
+  * Update the set of grids "illuminated" by the player's lite.
+  *
+@@ -86,7 +106,7 @@ void borg_update_light(void)
+     borg_light_n = 0;
+ 
+     /* Player has no lite */
+-    if (borg_items[INVEN_LIGHT].iqty <= 0)
++    if (borg_items[INVEN_LIGHT].iqty <= 0 && !borg_uses_unlight())
+         return;
+ 
+     /*** Collect the new "lite" grids ***/
+@@ -94,27 +114,14 @@ void borg_update_light(void)
+     /* Player grid */
+     borg_cave_light_hack(borg.c.y, borg.c.x);
+ 
+-    /* The engine lights one grid less than the light's strength:
+-     * calc_lighting() uses radius = ABS(light) - 1 and add_light()
+-     * lights every grid with distance() no greater than that radius
+-     * which has line of sight from the player (see cave-view.c).
+-     * Using the strength itself made the borg expect to see monsters
+-     * standing in the dark ring just outside its real light, and
+-     * forget them when they were not on screen.  A Necromancer
+-     * standing in unlight sees by the unlight instead, so keep the
+-     * radius the borg always used for that case.
++    /* The engine lights every grid with distance() no greater than the
++     * radius which has line of sight from the player (see cave-view.c).
++     * A larger radius made the borg expect to see monsters standing in
++     * the dark ring just outside its real light, and forget them when
++     * they were not on screen.  A smaller one made a Necromancer go on
++     * believing in monsters it could see had left.
+      */
+-    radius = borg.trait[BI_LIGHT] - 1;
+-
+-    /* Never below zero */
+-    if (radius < 0)
+-        radius = 0;
+-
+-    /* Necromancers see by unlight */
+-    if (borg.trait[BI_CLASS] == CLASS_NECROMANCER
+-        && borg.trait[BI_LIGHT] <= 1) {
+-        radius = borg.trait[BI_LIGHT];
+-    }
++    radius = borg_sight_radius();
+ 
+     /* Only collect grids within sight. The coordinate list has fixed capacity. */
+     radius = MIN(radius, z_info->max_sight);
+diff --git a/src/borg/borg-cave-light.h b/src/borg/borg-cave-light.h
+index ee77132ae..c14a692d8 100644
+--- a/src/borg/borg-cave-light.h
++++ b/src/borg/borg-cave-light.h
+@@ -49,6 +49,8 @@ extern uint8_t borg_glow_x[AUTO_LIGHT_MAX];
+  * Update the "lite"
+  */
+ extern void borg_update_light(void);
++extern int borg_sight_radius(void);
++extern bool borg_uses_unlight(void);
+ 
+ #endif
+ #endif
+diff --git a/src/borg/borg-trait.c b/src/borg/borg-trait.c
+index 448dffb70..dfd729507 100644
+--- a/src/borg/borg-trait.c
++++ b/src/borg/borg-trait.c
+@@ -1794,6 +1794,8 @@ static void borg_notice_equipment(void)
+         borg.trait[BI_TODAM] += item->to_d;
+     }
+ 
++    borg.light_strength = borg.trait[BI_LIGHT];
++
+     /* if the player has unlight count them as having light if they have none */
+     if ((borg.trait[BI_CLASS] == CLASS_NECROMANCER)
+         && borg.trait[BI_LIGHT] <= 0)
+diff --git a/src/borg/borg-update.c b/src/borg/borg-update.c
+index 2eb778786..1c06a56af 100644
+--- a/src/borg/borg-update.c
++++ b/src/borg/borg-update.c
+@@ -1547,6 +1547,7 @@ static int intcomp(const void *a, const void *b)
+  */
+ void borg_update(void)
+ {
++    static int old_unlight_radius = -1;
+     int          i, ii, k, x, y, max_x, max_y, dx, dy;
+     unsigned int u_i;
+ 
+@@ -2558,15 +2559,18 @@ void borg_update(void)
+     if (borg_do_update_view) {
+         /* Update the view */
+         borg_update_view();
++        if (borg_uses_unlight())
++            borg_do_update_lite = true;
+ 
+         /* Take note */
+         borg_do_update_view = false;
+     }
+ 
+-    /* Update the lite */
+-    if (borg_do_update_lite) {
+-        /* Update the lite */
++    /* The unlight radius can change when the player levels up in place. */
++    int unlight_radius = borg_uses_unlight() ? borg_sight_radius() : -1;
++    if (borg_do_update_lite || unlight_radius != old_unlight_radius) {
+         borg_update_light();
++        old_unlight_radius = unlight_radius;
+ 
+         /* Take note */
+         borg_do_update_lite = false;
+diff --git a/src/borg/borg.h b/src/borg/borg.h
+index 80217ac99..6a255b446 100644
+--- a/src/borg/borg.h
++++ b/src/borg/borg.h
+@@ -102,6 +102,8 @@ struct borg_struct {
+ 
+     /* current traits, set in borg_notice */
+     int *trait;
++    /* Equipment light before the minimum BI_LIGHT for Necromancers. */
++    int light_strength;
+     /* items the borg is carrying or wearing */
+     int *has;
+     /* activations for artifacts the borg has */

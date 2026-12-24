@@ -1,0 +1,40 @@
+From 966018cee9bef9567096c80a8a3961282a006125 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:14:38 +0000
+Subject: [PATCH] borg: notice when a speed effect has ended
+
+The flags for haste, sprint, terror, stone skin and slowness were set from
+the player's timers, but only cleared by a message.  If the borg missed it,
+for instance because it was stopped at the time, it kept the wrong speed.
+
+(cherry picked from commit a475aa586cd572f86707f9e759c162ba227cda39)
+---
+ src/borg/borg-trait.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/src/borg/borg-trait.c b/src/borg/borg-trait.c
+index acfd9b8e0..54781b807 100644
+--- a/src/borg/borg-trait.c
++++ b/src/borg/borg-trait.c
+@@ -3084,16 +3084,11 @@ void borg_notice_player(void)
+         borg.goal.recalling = 0;
+     if (!borg.temp.prot_from_evil && player->timed[TMD_PROTEVIL])
+         borg.temp.prot_from_evil = (player->timed[TMD_PROTEVIL] ? true : false);
+-    if (!borg.temp.fast && player->timed[TMD_FAST])
+-        borg.temp.fast = true;
+-    if (!borg.temp.sprint && player->timed[TMD_SPRINT])
+-        borg.temp.sprint = true;
+-    if (!borg.temp.terror && player->timed[TMD_TERROR])
+-        borg.temp.terror = true;
+-    if (!borg.temp.stone_skin && player->timed[TMD_STONESKIN])
+-        borg.temp.stone_skin = true;
+-    if (!borg.temp.slow && player->timed[TMD_SLOW])
+-        borg.temp.slow = true;
++    borg.temp.fast       = (player->timed[TMD_FAST] ? true : false);
++    borg.temp.sprint     = (player->timed[TMD_SPRINT] ? true : false);
++    borg.temp.terror     = (player->timed[TMD_TERROR] ? true : false);
++    borg.temp.stone_skin = (player->timed[TMD_STONESKIN] ? true : false);
++    borg.temp.slow       = (player->timed[TMD_SLOW] ? true : false);
+     borg.temp.res_acid = (player->timed[TMD_OPP_ACID] ? true : false);
+     borg.temp.res_elec = (player->timed[TMD_OPP_ELEC] ? true : false);
+     borg.temp.res_fire = (player->timed[TMD_OPP_FIRE] ? true : false);

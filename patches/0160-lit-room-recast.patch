@@ -1,0 +1,38 @@
+From a10d8b964a2fde0b09e498edf3d0569e0e3924e7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:34:25 +0000
+Subject: [PATCH] borg: do not light an area that is already lit
+
+With a light of strength 2 or less, the borg only checked that it was in a
+room, not whether the room was dark.  It spent a scroll, charge or spell
+every few turns.  Stronger lights already had such a check.
+
+(cherry picked from commit 9f1a7b955491aab68ccb6b95d397c384156f1048)
+---
+ src/borg/borg-light.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/src/borg/borg-light.c b/src/borg/borg-light.c
+index 95be7e399..f1b69b548 100644
+--- a/src/borg/borg-light.c
++++ b/src/borg/borg-light.c
+@@ -181,6 +181,19 @@ bool borg_check_light_only(void)
+         /* This is quite an arbitrary cutoff */
+         if (corners > 2)
+             return false;
++
++        /* Don't bother if everything around is lit already */
++        bool dark = !square_isglow(cave, borg.c);
++        for (i = 0; i < 8 && !dark; i++) {
++            struct loc grid = loc_sum(borg.c, ddgrid_ddd[i]);
++
++            if (square_in_bounds_fully(cave, grid)
++                && borg_cave_floor_grid(&borg_grids[grid.y][grid.x])
++                && !square_isglow(cave, grid))
++                dark = true;
++        }
++        if (!dark)
++            return false;
+     } else if (borg.trait[BI_LIGHT] > 2) {
+         int x, y;
+         int floors = 0;

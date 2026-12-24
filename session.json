@@ -2,6 +2,13 @@
   "schema": "angband/session@1",
   "repository": "diegoami/patched-borg-c",
   "role": "native-c-consumer",
+  "source_batch_20261224": {
+    "carries": "0156-0170",
+    "issues": "599-613",
+    "branch": "claude/focused-dijkstra-shhji7",
+    "record": "docs/measurement/SOURCE-BATCH-20261224.md",
+    "state": "applied and verified on the branch, not merged; official df767401d checked, not imported"
+  },
   "zoo_stall_investigation": {
     "issue": "https://github.com/diegoami/patched-borg-c/issues/204",
     "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/403",
@@ -51,8 +58,8 @@
     "branch": "master",
     "remote": "angband (push disabled)",
     "cadence": "Each active integration cycle and before importing/delivering game changes",
-    "last_checked_date": "2026-12-14",
-    "last_checked_head": "87994255bc60265f8176d23d2da5ed655e7a6c3d",
+    "last_checked_date": "2026-12-24",
+    "last_checked_head": "df767401d73577d5164d635fe8203eb5c95d0470",
     "historical_records": "Immutable original source/build/binary/data identities",
     "last_checked_note": "Added push-disabled angband remote and fetched official master 87994255b (4.2.6-333-g87994255b, 16 commits past 57ec343de). Imported under #591 preferring our Borg (967/967 + 5/5, 371/371 matrix byte-identical to v17), retired 0151-0153, kept 0148/0150/0154 after fixture audit (docs/measurement/IMPORT-87994255.md)."
   },

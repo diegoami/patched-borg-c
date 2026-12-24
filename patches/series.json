@@ -2055,7 +2055,6 @@
       "verification": "docs/measurement/CRUSHV2-66.md",
       "credit": "Diego Amicabile (native proposal/evidence)",
       "verification_status": "verified stepwise on the unchanged source fixture; native gate at before and tip; the caster and archer modes flip from doing nothing to killing the monster with Crush, and the melee/tough controls are byte-identical. Unconditional change in the danger model shared by every mode: per-mode cohort attribution belongs to the batch (borg-zoo issue 54). carried/open+patch-active after merge; RETIRED 2026-12-14: official 84bf248d3 makes the same v2 = 0 change and is carried as 0155 (adapted to kill->power); the artifact of 0155 carries the line as an unchanged context line and does not add it, while the product and the release diff have it On the merged product the unchanged crushv2-66 fixture passes 4/4; with the line put back to v1 = 0 its caster and archer cases fail and its two controls are byte-identical",
-      "patch_active": false,
       "retired_by_upstream": "angband/angband 84bf248d31647be79c4609dd7e2272d33915a4a0 (carried adapted as 0155)",
       "retirement_verification": "docs/measurement/RETIRE-0108.md"
     },
@@ -2885,6 +2884,292 @@
       "verification": "docs/measurement/CRUSH-INJURY-84BF248.md",
       "credit": "Adam Goodman (official commit, adapted to kill->power); native fixture and evidence by the consumer lane",
       "verification_status": "Decision-level fixture, 36 cases (nine in each profile: unrestricted, munchkin, Lunal, normal). Two cases in which Crush cannot kill flip from a cast that leaves the monster unharmed (the Borg loses 33 and 10 of 132 HP) to no cast. One case in which Crush would kill a giant at 95 HP flips from a cast to no cast, because the health bar rounds its HP to the limit: the trade. Four cases are byte-identical. Sweeps over every HP value: before, Crush is chosen up to 158 HP on a 265-HP giant and up to 231 HP on a 1159-HP golem; after, up to 79 HP and never. Native 967/967 + 5/5; 371 matrix logs byte-identical. Whole-fight and whole-run effect not measured. Necromancer only; unreachable by construction for every other class."
+    },
+    {
+      "id": "CAVEMSG-704",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/599",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/704",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/705",
+      "source_head": "8b817de44f85a2cc034f8b0bb90a8bf1c8b81dc3",
+      "source_commits": [
+        "8b817de44f85a2cc034f8b0bb90a8bf1c8b81dc3"
+      ],
+      "applied_commits": [
+        "fa01fec0101649c0d8c424b3c8a1cfe29d1e4a09"
+      ],
+      "patch": "patches/0156-cave-monster-messages.patch",
+      "patch_active": true,
+      "evidence_ref": "f2907a571ed42524042b8a5612d920ec18618eb1",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit cavemsg-704, five profiles: 30 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "SPEEDFLAG-646",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/600",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/646",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/707",
+      "source_head": "a475aa586cd572f86707f9e759c162ba227cda39",
+      "source_commits": [
+        "a475aa586cd572f86707f9e759c162ba227cda39"
+      ],
+      "applied_commits": [
+        "966018cee9bef9567096c80a8a3961282a006125"
+      ],
+      "patch": "patches/0157-speed-flag-expiry.patch",
+      "patch_active": true,
+      "evidence_ref": "b8b07f4f286d061763b9f1bc6e0282868bb09267",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit speedflag-646, five profiles: 25 of 35 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "RUBBLEVIEW-654",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/601",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/654",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/708",
+      "source_head": "6be91b13c15e6cc741f9ee9570d74d3315aa980b",
+      "source_commits": [
+        "6be91b13c15e6cc741f9ee9570d74d3315aa980b"
+      ],
+      "applied_commits": [
+        "b1868f1657ec81076f48c21037caa1c0027080db"
+      ],
+      "patch": "patches/0158-passable-rubble-sight.patch",
+      "patch_active": true,
+      "evidence_ref": "cbab98cbd3ec543be660e20898b91004469f848e",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit rubbleview-654, five profiles: 15 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "BEAMRUBBLE-653",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/602",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/653",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/711",
+      "source_head": "960a61bea010579b38cd2e028fc90c3a72a24f89",
+      "source_commits": [
+        "960a61bea010579b38cd2e028fc90c3a72a24f89"
+      ],
+      "applied_commits": [
+        "9d65af30fef193f95191a1edcf201fea8fd15c66"
+      ],
+      "patch": "patches/0159-light-beam-rubble.patch",
+      "patch_active": true,
+      "evidence_ref": "b162b0b3a2e41bdfc5d290633458944eb0a8347c",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit beamrubble-653, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "LITROOM-658",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/603",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/658",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/712",
+      "source_head": "9f1a7b955491aab68ccb6b95d397c384156f1048",
+      "source_commits": [
+        "9f1a7b955491aab68ccb6b95d397c384156f1048"
+      ],
+      "applied_commits": [
+        "a10d8b964a2fde0b09e498edf3d0569e0e3924e7"
+      ],
+      "patch": "patches/0160-lit-room-recast.patch",
+      "patch_active": true,
+      "evidence_ref": "b683df96be8d2b4e4cc18ac3d32ed09f33f1883e",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit litroom-658, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "RESTWALK-650",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/604",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/650",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/710",
+      "source_head": "69f761ab3452bed0442678a898cdfa0ed1f96e56",
+      "source_commits": [
+        "69f761ab3452bed0442678a898cdfa0ed1f96e56"
+      ],
+      "applied_commits": [
+        "5ab956e9612aeadcfa5129db6fd751afc5742838"
+      ],
+      "patch": "patches/0161-calm-rest-walk.patch",
+      "patch_active": true,
+      "evidence_ref": "df63af2353cde6294a7a5b79417de9fd72268d35",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit restwalk-650, five profiles: 3 of 15 cases go from wrong to right, the rest as expected in both phases. Not reachable in Lunal mode: `borg_flow_recover()` returns at once there. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "STALEDIVE-655",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/605",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/655",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/702",
+      "source_head": "4b06fb6bfc377a691d55a3eabb22a1aaf97805a8",
+      "source_commits": [
+        "4b06fb6bfc377a691d55a3eabb22a1aaf97805a8"
+      ],
+      "applied_commits": [
+        "9f9cd84f9d104ccef2da701ab332781cad4f063b"
+      ],
+      "patch": "patches/0162-stale-dive-check.patch",
+      "patch_active": true,
+      "evidence_ref": "3a57bef16421eaf223ad0870786b9b82a977189b",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit staledive-655, five profiles: 11 of 40 cases go from wrong to right, the rest as expected in both phases. Partly exempt in Lunal mode: the dive gate does not ask `borg_prepared()` there, so two of the three cases are unchanged. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "VEINMODE-280",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/606",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/280",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/634",
+      "source_head": "083dd7b0af3097aec2ed47759dead7224f52a8f8",
+      "source_commits": [
+        "083dd7b0af3097aec2ed47759dead7224f52a8f8"
+      ],
+      "applied_commits": [
+        "23450e8f407471083b1d6e5f54cf123b432933ca"
+      ],
+      "patch": "patches/0163-undiggable-vein-flow.patch",
+      "patch_active": true,
+      "evidence_ref": "7129434494a5be14a12fcf87087a2eb38bef9961",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit veinmode-280, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "STATCURSE-645",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/607",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/645",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/667",
+      "source_head": "e56b1dbb92c82d8bb01b24ed2a3a6255d2b34472",
+      "source_commits": [
+        "e56b1dbb92c82d8bb01b24ed2a3a6255d2b34472"
+      ],
+      "applied_commits": [
+        "f2a0d41023c388f55776f5f078190ca60df6a5f8"
+      ],
+      "patch": "patches/0164-stat-curse-traits.patch",
+      "patch_active": true,
+      "evidence_ref": "b76ab4e30fa36eb4c4de0e1a850733b41f96c817",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit statcurse-645, five profiles: 20 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "LANTERN-657",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/608",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/657",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/670",
+      "source_head": "d149c192c0e8aeb9b2375f161fb81d964940bc79",
+      "source_commits": [
+        "d149c192c0e8aeb9b2375f161fb81d964940bc79"
+      ],
+      "applied_commits": [
+        "10919ea0301e948e2236fba8f6621c16ade78f2b"
+      ],
+      "patch": "patches/0165-spent-lantern.patch",
+      "patch_active": true,
+      "evidence_ref": "13ba2ecdab2ffe0a40ef2ea72b742917774605a7",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit lantern-657, five profiles: 10 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "KILLSPEED-663",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/609",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/663",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/674",
+      "source_head": "91285793b7bc08d866c71884a223635ef28ce473",
+      "source_commits": [
+        "91285793b7bc08d866c71884a223635ef28ce473"
+      ],
+      "applied_commits": [
+        "9d42c961c5aa655509feb2b2fad60fcac3651603",
+        "ec64ff32c84ce0be622f342834d0052da5521663"
+      ],
+      "patch": "patches/0166-observed-monster-speed.patch",
+      "patch_active": true,
+      "evidence_ref": "6d2c69f1790d917b3359f748dc5826c29b1faabb",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit killspeed-663, five profiles: 20 of 30 cases go from wrong to right, the rest as expected in both phases. Two code comments lose their tracker number. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "DARKVEIN-652",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/610",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/652",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/703",
+      "source_head": "fe6aa0fc01f089f39ec8d4be084799e84f4a9fb6",
+      "source_commits": [
+        "fe6aa0fc01f089f39ec8d4be084799e84f4a9fb6"
+      ],
+      "applied_commits": [
+        "5ac153cef78633719f3708ad533f6e4e5a6fe736"
+      ],
+      "patch": "patches/0167-dark-flow-veins.patch",
+      "patch_active": true,
+      "evidence_ref": "1a9a233619e8463ba6f1e52c62f1b6a5a45f1c0e",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit darkvein-652, five profiles: 5 of 20 cases go from wrong to right, the rest as expected in both phases. Conflict in one comment only: the product wording from carry `0127` (no \"visible trap\") is kept. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "GROUPMSG-649",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/611",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/649",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/709",
+      "source_head": "0dbbd9b432cf756243245b79c3039a60c1bf0b6d",
+      "source_commits": [
+        "0dbbd9b432cf756243245b79c3039a60c1bf0b6d"
+      ],
+      "applied_commits": [
+        "67e7d191b3e1c8265d82e03054971d78c793c3c8"
+      ],
+      "patch": "patches/0168-group-messages.patch",
+      "patch_active": true,
+      "evidence_ref": "af89cd74c29c3ecda2e20b2a81fd3e12678f3689",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit groupmsg-649, five profiles: 25 of 30 cases go from wrong to right, the rest as expected in both phases. Conflict in one condition: the product's exact match on \"It\" (carry `0007`) is kept and the group test is added to it. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "NECROSIGHT-692",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/612",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/692",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/700",
+      "source_head": "95cddc5ad01f8699a3f94fa35dd0d25f78da99a8",
+      "source_commits": [
+        "95cddc5ad01f8699a3f94fa35dd0d25f78da99a8"
+      ],
+      "applied_commits": [
+        "082fb7d71e466545aeece06468f7173783c57326"
+      ],
+      "patch": "patches/0169-necromancer-sight.patch",
+      "patch_active": true,
+      "evidence_ref": "32ea1dfab89f35880b4941be49d647b156b8ba2a",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit necrosight-692, five profiles: 10 of 20 cases go from wrong to right, the rest as expected in both phases. The product already has its own light scan (carry 0150). Only the sight radius is taken; the source's ring-by-ring code is not. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "DARKFRONTIER-693",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/613",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/693",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/701",
+      "source_head": "77a7a4cb95cf76e71e67928c25d1ef961d932040",
+      "source_commits": [
+        "77a7a4cb95cf76e71e67928c25d1ef961d932040"
+      ],
+      "applied_commits": [
+        "faf98792d7f5671991baeaa80a06a70fb903f2a5"
+      ],
+      "patch": "patches/0170-dark-frontier-radius.patch",
+      "patch_active": true,
+      "evidence_ref": "32ea1dfab89f35880b4941be49d647b156b8ba2a",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit necrosight-692, five profiles: 5 of 10 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
     }
   ],
   "upstream_import": {

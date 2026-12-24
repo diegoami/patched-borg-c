@@ -1,0 +1,284 @@
+From b1868f1657ec81076f48c21037caa1c0027080db Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:14:38 +0000
+Subject: [PATCH] borg: do not see or shoot through passable rubble
+
+Passable rubble can be walked on, but it blocks sight and stops missiles
+and spells.  The borg's view, line of sight and three of its four projection
+checks treated it as open floor.  A monster standing on it can still be hit.
+
+(cherry picked from commit 6be91b13c15e6cc741f9ee9570d74d3315aa980b)
+---
+ src/borg/borg-cave-util.c  | 16 ++++++++++++++++
+ src/borg/borg-cave-util.h  |  6 ++++++
+ src/borg/borg-cave-view.c  | 22 +++++++++++-----------
+ src/borg/borg-projection.c | 32 ++++++++++++++++++++++----------
+ 4 files changed, 55 insertions(+), 21 deletions(-)
+
+diff --git a/src/borg/borg-cave-util.c b/src/borg/borg-cave-util.c
+index d159353fb..d51263269 100644
+--- a/src/borg/borg-cave-util.c
++++ b/src/borg/borg-cave-util.c
+@@ -52,6 +52,22 @@ bool borg_cave_floor_grid(borg_grid *ag)
+     return false;
+ }
+ 
++/*
++ * Can I see through this grid.  Passable rubble can be stepped on, but it
++ * blocks sight and stops missiles and spells.
++ */
++bool borg_cave_sight_bold(int y, int x)
++{
++    return borg_cave_floor_bold(y, x)
++           && borg_grids[y][x].feat != FEAT_PASS_RUBBLE;
++}
++
++/* the same, for a grid that may be unknown or lava */
++bool borg_cave_sight_grid(borg_grid *ag)
++{
++    return borg_cave_floor_grid(ag) && ag->feat != FEAT_PASS_RUBBLE;
++}
++
+ /*
+  * Checks if a grid doesn't need a glyph to protect it
+  */
+diff --git a/src/borg/borg-cave-util.h b/src/borg/borg-cave-util.h
+index 8ac170ede..4d8276007 100644
+--- a/src/borg/borg-cave-util.h
++++ b/src/borg/borg-cave-util.h
+@@ -35,6 +35,12 @@ extern bool borg_cave_floor_bold(int y, int X);
+  */
+ extern bool borg_cave_floor_grid(borg_grid *ag);
+ 
++/*
++ * can I see through this grid
++ */
++extern bool borg_cave_sight_bold(int y, int x);
++extern bool borg_cave_sight_grid(borg_grid *ag);
++
+ /*
+  * A square is protected (doesn't need a glyph)
+  */
+diff --git a/src/borg/borg-cave-view.c b/src/borg/borg-cave-view.c
+index 2db20bd6b..24810301e 100644
+--- a/src/borg/borg-cave-view.c
++++ b/src/borg/borg-cave-view.c
+@@ -98,8 +98,8 @@ static bool borg_update_view_aux(int y, int x, int y1, int x1, int y2, int x2)
+     g2_ag = &borg_grids[y2][x2];
+ 
+     /* Check for walls */
+-    f1 = (borg_cave_floor_grid(g1_ag));
+-    f2 = (borg_cave_floor_grid(g2_ag));
++    f1 = (borg_cave_sight_grid(g1_ag));
++    f2 = (borg_cave_sight_grid(g2_ag));
+ 
+     /* Totally blocked by physical walls */
+     if (!f1 && !f2)
+@@ -117,7 +117,7 @@ static bool borg_update_view_aux(int y, int x, int y1, int x1, int y2, int x2)
+     ag = &borg_grids[y][x];
+ 
+     /* Check for walls */
+-    wall = (!borg_cave_floor_grid(ag));
++    wall = (!borg_cave_sight_grid(ag));
+ 
+     /* Check the "ease" of visibility */
+     vis1 = (v1 && (g1_ag->info & BORG_XTRA));
+@@ -237,7 +237,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y + d][x + d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y + d, x + d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -250,7 +250,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y + d][x - d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y + d, x - d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -263,7 +263,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y - d][x + d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y - d, x + d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -276,7 +276,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y - d][x - d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y - d, x - d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -290,7 +290,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y + d][x];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y + d, x);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -306,7 +306,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y - d][x];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y - d, x);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -321,7 +321,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y][x + d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y, x + d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+@@ -337,7 +337,7 @@ void borg_update_view(void)
+         ag = &borg_grids[y][x - d];
+         ag->info |= BORG_XTRA;
+         borg_cave_view_hack(ag, y, x - d);
+-        if (!borg_cave_floor_grid(ag))
++        if (!borg_cave_sight_grid(ag))
+             break;
+     }
+ 
+diff --git a/src/borg/borg-projection.c b/src/borg/borg-projection.c
+index ae0556dad..6134bfc7a 100644
+--- a/src/borg/borg-projection.c
++++ b/src/borg/borg-projection.c
+@@ -87,7 +87,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* South -- check for walls */
+         if (dy > 0) {
+             for (ty = y1 + 1; ty < y2; ty++) {
+-                if (!borg_cave_floor_bold(ty, x1))
++                if (!borg_cave_sight_bold(ty, x1))
+                     return false;
+             }
+         }
+@@ -95,7 +95,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* North -- check for walls */
+         else {
+             for (ty = y1 - 1; ty > y2; ty--) {
+-                if (!borg_cave_floor_bold(ty, x1))
++                if (!borg_cave_sight_bold(ty, x1))
+                     return false;
+             }
+         }
+@@ -109,7 +109,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* East -- check for walls */
+         if (dx > 0) {
+             for (tx = x1 + 1; tx < x2; tx++) {
+-                if (!borg_cave_floor_bold(y1, tx))
++                if (!borg_cave_sight_bold(y1, tx))
+                     return false;
+             }
+         }
+@@ -117,7 +117,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* West -- check for walls */
+         else {
+             for (tx = x1 - 1; tx > x2; tx--) {
+-                if (!borg_cave_floor_bold(y1, tx))
++                if (!borg_cave_sight_bold(y1, tx))
+                     return false;
+             }
+         }
+@@ -133,7 +133,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+     /* Vertical "knights" */
+     if (ax == 1) {
+         if (ay == 2) {
+-            if (borg_cave_floor_bold(y1 + sy, x1))
++            if (borg_cave_sight_bold(y1 + sy, x1))
+                 return true;
+         }
+     }
+@@ -141,7 +141,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+     /* Horizontal "knights" */
+     else if (ay == 1) {
+         if (ax == 2) {
+-            if (borg_cave_floor_bold(y1, x1 + sx))
++            if (borg_cave_sight_bold(y1, x1 + sx))
+                 return true;
+         }
+     }
+@@ -171,7 +171,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* Note (below) the case (qy == f2), where */
+         /* the LOS exactly meets the corner of a tile. */
+         while (x2 - tx) {
+-            if (!borg_cave_floor_bold(ty, tx))
++            if (!borg_cave_sight_bold(ty, tx))
+                 return false;
+ 
+             qy += m;
+@@ -180,7 +180,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+                 tx += sx;
+             } else if (qy > f2) {
+                 ty += sy;
+-                if (!borg_cave_floor_bold(ty, tx))
++                if (!borg_cave_sight_bold(ty, tx))
+                     return false;
+                 qy -= f1;
+                 tx += sx;
+@@ -210,7 +210,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+         /* Note (below) the case (qx == f2), where */
+         /* the LOS exactly meets the corner of a tile. */
+         while (y2 - ty) {
+-            if (!borg_cave_floor_bold(ty, tx))
++            if (!borg_cave_sight_bold(ty, tx))
+                 return false;
+ 
+             qx += m;
+@@ -219,7 +219,7 @@ bool borg_los(int y1, int x1, int y2, int x2)
+                 ty += sy;
+             } else if (qx > f2) {
+                 tx += sx;
+-                if (!borg_cave_floor_bold(ty, tx))
++                if (!borg_cave_sight_bold(ty, tx))
+                     return false;
+                 qx -= f1;
+                 ty += sy;
+@@ -309,6 +309,10 @@ bool borg_projectable(int y1, int x1, int y2, int x2)
+         if ((x == x2) && (y == y2))
+             return true;
+ 
++        /* Passable rubble can be hit, but not passed */
++        if (dist && ag->feat == FEAT_PASS_RUBBLE)
++            break;
++
+         /* Calculate the new location */
+         borg_inc_motion(&y, &x, y1, x1, y2, x2);
+     }
+@@ -396,6 +400,10 @@ bool borg_projectable_pure(int y1, int x1, int y2, int x2)
+         if ((x == x2) && (y == y2))
+             return true;
+ 
++        /* Passable rubble can be hit, but not passed */
++        if (dist && ag->feat == FEAT_PASS_RUBBLE)
++            break;
++
+         /* Stop at monsters */
+         if (dist && ag->kill)
+             break;
+@@ -445,6 +453,10 @@ bool borg_projectable_dark(int y1, int x1, int y2, int x2)
+         if ((x == x2) && (y == y2) && unknown >= 1)
+             return true;
+ 
++        /* Passable rubble can be hit, but not passed */
++        if (dist && ag->feat == FEAT_PASS_RUBBLE)
++            break;
++
+         /* Stop at monsters */
+         if (ag->kill)
+             break;

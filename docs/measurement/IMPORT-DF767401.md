@@ -51,4 +51,8 @@ the Borg therefore reads 23 scrolls with or without the change. This is not corr
 None is retired: no upstream commit in this range replaces one. The ledger stays at 172
 entries, 157 active. `eaf5912fd` stays skipped, as decided at the previous import.
 
-Whole games are measured in [borg-zoo#1033](https://github.com/diegoami/borg-zoo/issues/1033)'s follow-up.
+## Whole games
+
+Pilot of 72 paired starts against v18: 28 to 31 deaths, no new kind of stall or crash
+([borg-zoo#1037](https://github.com/diegoami/borg-zoo/issues/1037)). Too small to show or exclude a regression.
+Merged as `ade23f006` ([PR #624](https://github.com/diegoami/patched-borg-c/pull/624)).

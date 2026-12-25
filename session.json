@@ -329,5 +329,16 @@
     "ledger": "172 entries, 157 active; 0155-0175 added, 0108 and 0151-0153 retired",
     "review_state": "Reviewed 2026-12-25: approve with corrections (M18-F1 to M18-F4, documentation and ledger only), https://github.com/diegoami/patched-borg-c/issues/620#issuecomment-8068620283; corrections applied",
     "tag_state": "4.2.6-impact-v18 tag object 881443da1 pushed by the owner 2026-12-25 on 2b8350958; release published by the release workflow (run 51821082295); patch and source assets rebuilt byte-identical"
+  },
+  "milestone19_state": {
+    "base_snapshot": "7aba8060a75e8602ad82443ebc857999afdab065",
+    "runtime_snapshot": "ade23f006b9f06ebff409603a153f6a072e90fe7",
+    "official_head": "df767401d73577d5164d635fe8203eb5c95d0470",
+    "package": "docs/measurement/IMPACT-MILESTONE19.md",
+    "review_map": "docs/review/MILESTONE19.md",
+    "matrix": "371 cases, zero failed groups; receipt byte-identical to v18; run with the clock at 2026-12-11",
+    "ledger": "172 entries, 157 active, unchanged",
+    "review_state": "package ready, independent review pending (https://github.com/diegoami/patched-borg-c/issues/625)",
+    "tag_state": "4.2.6-impact-v19 not placed; draft release notes ready"
   }
 }

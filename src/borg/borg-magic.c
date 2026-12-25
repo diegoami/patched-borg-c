@@ -495,21 +495,6 @@ bool borg_spell_okay(const enum borg_spells spell)
 }
 
 /*
- * Is the grid at borg.c lit?  The borg sometimes pretends to stand elsewhere,
- * even off the map (see borg_flow_kill_aim()), and then only knows about
- * permanent light and its own.
- */
-static bool borg_on_lit_grid(void)
-{
-    if (loc_eq(borg.c, player->grid))
-        return square_islit(cave, borg.c);
-
-    return borg.light_strength > 0
-        || (square_in_bounds(cave, borg.c)
-            && (borg_grids[borg.c.y][borg.c.x].info & BORG_GLOW));
-}
-
-/*
  * fail rate on a spell
  */
 int borg_spell_fail_rate(const enum borg_spells spell)
@@ -545,9 +530,13 @@ int borg_spell_fail_rate(const enum borg_spells spell)
     }
 
     /* Necromancers are punished by being on lit squares, whatever lights
-     * them (their own light, permanent light, a monster's light) */
+     * them (their own light, permanent light, a monster's light).  The
+     * recorded position can predate the map update of a freshly entered,
+     * smaller level and lie outside its bounds; treat such a square as
+     * unlit instead of reading outside the array. */
     if (borg.trait[BI_CLASS] == CLASS_NECROMANCER &&
-        borg_on_lit_grid()) {
+        square_in_bounds(cave, borg.c) &&
+        square_islit(cave, borg.c)) {
         chance += 25;
 
     }

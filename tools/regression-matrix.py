@@ -34,6 +34,10 @@ declines spells it previously cast on the undershot estimate; attributed
 by rerunning both groups at every carry build 0091-0098 and the 0099
 build, with the new rows pinned by rows_must.
 
+The game reads the system clock: from 24 to 26 December its seasonal monsters
+change the random numbers, and the four `knockout` cases then miss their
+recorded counts.  Rerun on another date before treating that as a failure.
+
 Usage (under the shared validation lock):
   python3 tools/regression-matrix.py --build build/native --output artifacts/m7-matrix
 Every local group's fixture is committed under docs/audit/c-reports/, so

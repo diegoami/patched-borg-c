@@ -7,7 +7,7 @@ Carries `0156` to `0175`, applied on branch `claude/focused-dijkstra-shhji7` fro
 
 - Every fix does what its source kit says: 237 of 515 cases go from wrong to right, and none goes the other way.
 - Nothing else in the regression matrix changes outcome.
-- No survival gain is shown. In 320 games on a neutral date deaths went from 60 to 46 (p = 0.15), so there is no sign of a regression, but one is not excluded (see below).
+- No survival gain is shown. In the zoo, 900 paired normal-mode starts at 100000 turns went from 243 deaths to 218 with all twenty carries (p = 0.14). There is no sign of a regression, but one is not excluded (see [Zoo ladder](#zoo-ladder)).
 
 | Carry | Source | Issue | What was wrong | Cases fixed |
 | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ product, which prices the amulet right. `tools/sell-refused-sweep.c` tries every
 stock item: 3 planned sales of worthless items before (a badly damaged lantern, an
 artificial item), 0 after.
 
-The revised kits cover all of these. The whole games below ran before the updates and before `0171` to `0175`, on `753fc1ec`.
+The revised kits cover all of these. The local observer games below ran before the updates and before `0171` to `0175`, on `753fc1ec`. The zoo ladder ran after them, on `a6fa8bb47`.
 
 ## Not carried
 
@@ -137,6 +137,11 @@ the merged one, on a fixed game date (2026-12-11) at 100000 turns, paired by sta
 In normal mode the death rate changes by -2.8 points, with an upper one-sided 95% limit
 of +0.2. There is no sign of a regression. The agreed rule calls one excluded only after
 all 1800 starts, and 900 have been played. The pilots (18 starts) are not pooled in.
+
+Every normal-mode game finished. In the munchkin profile most Blackguards did not, because
+of a known stair loop ([borg-zoo#865](https://github.com/diegoami/borg-zoo/issues/865)): 36 of 40 before (28 wall timeouts, 8 stalls) and
+25 of 40 after (15 and 10). Without Blackguards that row is 320 starts, 139 to 122 deaths,
+53 new and 70 avoided, p = 0.15.
 
 Not measured: each carry alone, games past 100000 turns, and Lunal beyond an 18-start pilot. The deaths in these samples have no Cemetery records.
 

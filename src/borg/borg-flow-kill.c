@@ -22,7 +22,9 @@
 #ifdef ALLOW_BORG
 
 #include "../game-world.h"
+#include "../mon-desc.h"
 #include "../monster.h"
+#include "../mon-timed.h"
 #include "../ui-term.h"
 
 #include "borg-cave-util.h"
@@ -135,6 +137,17 @@ static void borg_update_kill_new(int i)
 
     /* Extract the monster speed */
     kill->speed = (m_ptr->mspeed);
+
+    /* The engine grants a hasted monster +10 speed and takes
+     * 2 x effect level from a slowed one before giving energy; track the
+     * observed net speed so danger and retreat compare like with like. */
+    if (m_ptr->m_timed[MON_TMD_FAST])
+        kill->speed += 10;
+    if (m_ptr->m_timed[MON_TMD_SLOW]) {
+        int net = (int)kill->speed
+            - 2 * monster_effect_level(m_ptr, MON_TMD_SLOW);
+        kill->speed = (net > 0) ? (uint8_t)net : 0;
+    }
 
     /* Extract max hitpoints */
     /* This is a cheat.  Borg does not look
@@ -316,6 +329,18 @@ static void borg_update_kill_old(int i)
 
     /* Extract the monster speed */
     kill->speed = (m_ptr->mspeed);
+
+    /* The engine grants a hasted monster +10 speed and takes
+     * 2 x effect level from a slowed one before giving energy; track the
+     * observed net speed so danger and retreat compare like with like.
+     * Off-screen monsters keep the last observed value. */
+    if (m_ptr->m_timed[MON_TMD_FAST])
+        kill->speed += 10;
+    if (m_ptr->m_timed[MON_TMD_SLOW]) {
+        int net = (int)kill->speed
+            - 2 * monster_effect_level(m_ptr, MON_TMD_SLOW);
+        kill->speed = (net > 0) ? (uint8_t)net : 0;
+    }
 
     /* Player energy per game turn */
     e = extract_energy[borg.trait[BI_SPEED]];
@@ -549,6 +574,12 @@ void borg_follow_kill(int i)
     /* Old location */
     ox = kill->pos.x;
     oy = kill->pos.y;
+
+    /* Not here, even if I could not have seen it */
+    if (ox == borg.c.x && oy == borg.c.y) {
+        borg_delete_kill(i);
+        return;
+    }
 
     /* Out of sight */
     if (!borg_follow_kill_aux(i, oy, ox))
@@ -1092,6 +1123,49 @@ bool observe_kill_move(int y, int x, int d, uint8_t a, wchar_t c, bool flag)
 }
 
 /*
+ * Convert the name of a group of monsters, such as "3 wolves", to a race.
+ * The plural is made as in get_subject() in mon-msg.c.
+ */
+static unsigned int borg_guess_group_name(const char *who)
+{
+    unsigned int i, b_i = 0;
+    int          s, b_s = 0;
+
+    /* Skip the number */
+    while (isdigit((unsigned char)*who))
+        who++;
+    if (*who == ' ')
+        who++;
+
+    for (i = 1; i < (unsigned int)z_info->r_max - 1; i++) {
+        struct monster_race *r_ptr = &r_info[i];
+        char                 name[80];
+
+        /* Uniques do not come in groups */
+        if (!r_ptr->name || rf_has(r_ptr->flags, RF_UNIQUE))
+            continue;
+
+        if (r_ptr->plural) {
+            my_strcpy(name, r_ptr->plural, sizeof(name));
+        } else {
+            my_strcpy(name, r_ptr->name, sizeof(name));
+            plural_aux(name, sizeof(name));
+        }
+        if (!streq(who, name))
+            continue;
+
+        /* Prefer the race that is closest to this depth */
+        s = 1000 - ABS(r_ptr->level - borg.trait[BI_CDEPTH]);
+        if (!b_i || s > b_s) {
+            b_i = i;
+            b_s = s;
+        }
+    }
+
+    return b_i;
+}
+
+/*
  * Attempt to convert a monster name into a race index
  *
  * First we check for all possible "unique" monsters, including
@@ -1163,6 +1237,14 @@ static unsigned int borg_guess_race_name(char *who)
 
         /* Message */
         borg_note(format("# Handling offscreen monster (%s)", who));
+    }
+
+    /* A group of monsters */
+    if (isdigit((unsigned char)who[0])) {
+        unsigned int group = borg_guess_group_name(who);
+
+        if (group)
+            return group;
     }
 
     /* Assume player ghost */
@@ -1273,9 +1355,10 @@ int borg_locate_kill(char *who, struct loc c, int r)
 
     struct monster_race *r_ptr;
 
-    /* Handle invisible monsters */
+    /* Handle invisible monsters, alone or in a group ("3 monsters") */
     if (my_strnicmp(who, "Something", 9) == 0
-        || my_stricmp(who, "It") == 0) {
+        || my_stricmp(who, "It") == 0
+        || (isdigit((unsigned char)who[0]) && strstr(who, " monsters"))) {
         /* Note */
         borg_note("# Invisible monster nearby.");
         /* if I can, cast detect inviso--time stamp it

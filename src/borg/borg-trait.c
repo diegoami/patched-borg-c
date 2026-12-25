@@ -1423,6 +1423,18 @@ static void borg_notice_equipment(void)
                 borg.trait[BI_FIRST_CURSED] = i + 1;
         }
 
+        /* The stat curses are tracked per worn item: a known-cursed
+         * non-artifact is skipped below, but its curses still act while
+         * it is worn, so read them before the skip. */
+        if (item->curses[BORG_CURSE_DULLNESS])
+            borg.trait[BI_CRSDULL] = true;
+        if (item->curses[BORG_CURSE_SICKLINESS])
+            borg.trait[BI_CRSSICK] = true;
+        if (item->curses[BORG_CURSE_WEAKNESS])
+            borg.trait[BI_CRSWEAK] = true;
+        if (item->curses[BORG_CURSE_CLUMSINESS])
+            borg.trait[BI_CRSCLUM] = true;
+
         /* skip cursed non-artifacts */
         if (cursed_nonartifact(item))
             continue;
@@ -1580,25 +1592,18 @@ static void borg_notice_equipment(void)
             borg.trait[BI_CRSDRAIN_XP] = true;
 
         /* curses that don't have flags or stat changes that are tracked
-         * elsewhere */
+         * elsewhere (the four stat curses are read before the
+         * cursed-non-artifact skip above) */
         if (item->curses[BORG_CURSE_VULNERABILITY])
             borg.trait[BI_CRSVULN] = true;
         if (item->curses[BORG_CURSE_TELEPORTATION])
             borg.trait[BI_CRSTELE] = true;
-        if (item->curses[BORG_CURSE_DULLNESS])
-            borg.trait[BI_CRSDULL] = true;
-        if (item->curses[BORG_CURSE_SICKLINESS])
-            borg.trait[BI_CRSSICK] = true;
         if (item->curses[BORG_CURSE_ENVELOPING])
             borg.trait[BI_CRSENVELOPING] = true;
         if (item->curses[BORG_CURSE_IRRITATION]) {
             borg.trait[BI_CRSAGRV]       = true;
             borg.trait[BI_CRSIRRITATION] = true;
         }
-        if (item->curses[BORG_CURSE_WEAKNESS])
-            borg.trait[BI_CRSWEAK] = true;
-        if (item->curses[BORG_CURSE_CLUMSINESS])
-            borg.trait[BI_CRSCLUM] = true;
         if (item->curses[BORG_CURSE_SLOWNESS])
             borg.trait[BI_CRSSLOW] = true;
         if (item->curses[BORG_CURSE_ANNOYANCE])
@@ -1789,6 +1794,8 @@ static void borg_notice_equipment(void)
         borg.trait[BI_TODAM] += item->to_d;
     }
 
+    borg.light_strength = borg.trait[BI_LIGHT];
+
     /* if the player has unlight count them as having light if they have none */
     if ((borg.trait[BI_CLASS] == CLASS_NECROMANCER)
         && borg.trait[BI_LIGHT] <= 0)
@@ -1799,19 +1806,23 @@ static void borg_notice_equipment(void)
         borg.trait[BI_CRSAGRV] = true;
         borg.trait[BI_ARMOR] -= 50;
     }
+    /* Stat curses lower the stats through the equipment bonuses, the
+     * way the engine adds the curse's own modifiers to stat_add; the
+     * derived stats, stat indexes, carry allowance and mana adjustments
+     * then include the penalties. */
     if (borg.trait[BI_CRSDULL]) {
-        borg.trait[BI_CINT] -= 5;
-        borg.trait[BI_CWIS] -= 5;
+        borg.trait[BI_AINT] -= 5;
+        borg.trait[BI_AWIS] -= 5;
     }
     if (borg.trait[BI_CRSSICK]) {
-        borg.trait[BI_CSTR] -= 5;
-        borg.trait[BI_CDEX] -= 5;
-        borg.trait[BI_CCON] -= 5;
+        borg.trait[BI_ASTR] -= 5;
+        borg.trait[BI_ADEX] -= 5;
+        borg.trait[BI_ACON] -= 5;
     }
     if (borg.trait[BI_CRSWEAK])
-        borg.trait[BI_CSTR] -= 10;
+        borg.trait[BI_ASTR] -= 10;
     if (borg.trait[BI_CRSCLUM])
-        borg.trait[BI_CDEX] -= 10;
+        borg.trait[BI_ADEX] -= 10;
     if (borg.trait[BI_CRSSLOW])
         borg.trait[BI_SPEED] -= 5;
     if (borg.trait[BI_CRSANNOY]) {
@@ -3084,16 +3095,11 @@ void borg_notice_player(void)
         borg.goal.recalling = 0;
     if (!borg.temp.prot_from_evil && player->timed[TMD_PROTEVIL])
         borg.temp.prot_from_evil = (player->timed[TMD_PROTEVIL] ? true : false);
-    if (!borg.temp.fast && player->timed[TMD_FAST])
-        borg.temp.fast = true;
-    if (!borg.temp.sprint && player->timed[TMD_SPRINT])
-        borg.temp.sprint = true;
-    if (!borg.temp.terror && player->timed[TMD_TERROR])
-        borg.temp.terror = true;
-    if (!borg.temp.stone_skin && player->timed[TMD_STONESKIN])
-        borg.temp.stone_skin = true;
-    if (!borg.temp.slow && player->timed[TMD_SLOW])
-        borg.temp.slow = true;
+    borg.temp.fast       = (player->timed[TMD_FAST] ? true : false);
+    borg.temp.sprint     = (player->timed[TMD_SPRINT] ? true : false);
+    borg.temp.terror     = (player->timed[TMD_TERROR] ? true : false);
+    borg.temp.stone_skin = (player->timed[TMD_STONESKIN] ? true : false);
+    borg.temp.slow       = (player->timed[TMD_SLOW] ? true : false);
     borg.temp.res_acid = (player->timed[TMD_OPP_ACID] ? true : false);
     borg.temp.res_elec = (player->timed[TMD_OPP_ELEC] ? true : false);
     borg.temp.res_fire = (player->timed[TMD_OPP_FIRE] ? true : false);

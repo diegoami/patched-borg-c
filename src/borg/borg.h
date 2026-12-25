@@ -102,6 +102,8 @@ struct borg_struct {
 
     /* current traits, set in borg_notice */
     int *trait;
+    /* Equipment light before the minimum BI_LIGHT for Necromancers. */
+    int light_strength;
     /* items the borg is carrying or wearing */
     int *has;
     /* activations for artifacts the borg has */
@@ -218,6 +220,8 @@ struct borg_struct {
         borg_time detect_evil; /* When we last detected evil */
         borg_time detect_obj; /* When we last detected objects */
         borg_time last_kill_mult; /* When a multiplier was last killed */
+        borg_time flee_less; /* When last desperate for up stairs */
+        borg_time flee_more; /* When last desperate for down stairs */
     } time;
 
     /* time stamps for processing see invisible */

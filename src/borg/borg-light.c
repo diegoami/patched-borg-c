@@ -181,6 +181,19 @@ bool borg_check_light_only(void)
         /* This is quite an arbitrary cutoff */
         if (corners > 2)
             return false;
+
+        /* Don't bother if everything around is lit already */
+        bool dark = !square_isglow(cave, borg.c);
+        for (i = 0; i < 8 && !dark; i++) {
+            struct loc grid = loc_sum(borg.c, ddgrid_ddd[i]);
+
+            if (square_in_bounds_fully(cave, grid)
+                && borg_cave_floor_grid(&borg_grids[grid.y][grid.x])
+                && !square_isglow(cave, grid))
+                dark = true;
+        }
+        if (!dark)
+            return false;
     } else if (borg.trait[BI_LIGHT] > 2) {
         int x, y;
         int floors = 0;
@@ -660,9 +673,32 @@ enum borg_need borg_maintain_light(void)
         }
         return BORG_NO_NEED;
     } else {
-        i = borg_slot(TV_LIGHT, sv_light_lantern);
-        if (i < 0) {
+        /* Prefer a light source that is actually producing light.
+         * A spent lantern gives no light, and once it is worn the
+         * refuel branch above has no fuel left to offer, which
+         * locks out a perfectly good torch. */
+        for (i = 0; i < z_info->pack_size; i++) {
+            borg_item *item = &borg_items[i];
+
+            if (!item->iqty || !item->aware)
+                continue;
+            if (item->tval != TV_LIGHT
+                || item->sval != sv_light_lantern)
+                continue;
+            if (of_has(item->flags, OF_NO_FUEL) || item->timeout > 0)
+                break;
+        }
+        if (i >= z_info->pack_size) {
+            /* No producing lantern: torches never arrive spent. */
             i = borg_slot(TV_LIGHT, sv_light_torch);
+            if (i < 0) {
+                /* A spent lantern is only worth wearing if oil can
+                 * light it.  A fueled lantern would already have
+                 * been taken above. */
+                i = borg_slot(TV_LIGHT, sv_light_lantern);
+                if (i >= 0 && borg_slot(TV_FLASK, sv_flask_oil) < 0)
+                    i = -1;
+            }
         }
 
         if (i < 0) {
@@ -673,6 +709,18 @@ enum borg_need borg_maintain_light(void)
             return BORG_MET_NEED;
         }
     }
+}
+
+/*
+ * Can a light beam pass this grid, as far as the borg knows?  Passable rubble
+ * stops it, unless the borg is standing on it.
+ */
+static bool borg_beam_passes(int y, int x)
+{
+    if (borg_grids[y][x].feat == FEAT_PASS_RUBBLE)
+        return y == borg.c.y && x == borg.c.x;
+
+    return borg_cave_floor_bold(y, x) || borg_grids[y][x].feat == FEAT_NONE;
 }
 
 /*
@@ -720,8 +768,7 @@ bool borg_light_beam(bool simulation)
         if (panel_contains(borg.c.y - borg.trait[BI_LIGHT] - 1, borg.c.x)) {
             /* Check each grid in our light radius along the course */
             for (i = 0; i <= borg.trait[BI_LIGHT]; i++) {
-                if ((borg_cave_floor_bold(borg.c.y - i, borg.c.x) ||
-                    borg_grids[borg.c.y - i][borg.c.x].feat == FEAT_NONE)
+                if (borg_beam_passes(borg.c.y - i, borg.c.x)
                     && ag->feat == FEAT_NONE && blocked == false) {
                     /* note the direction */
                     dir = 8;
@@ -747,8 +794,7 @@ bool borg_light_beam(bool simulation)
             /* Check each grid in our light radius along the course */
             for (i = 0; i <= borg.trait[BI_LIGHT]; i++) {
                 /* all floors */
-                if ((borg_cave_floor_bold(borg.c.y + i, borg.c.x)
-                        || borg_grids[borg.c.y + i][borg.c.x].feat == FEAT_NONE)
+                if (borg_beam_passes(borg.c.y + i, borg.c.x)
                     && ag->feat == FEAT_NONE && blocked == false) {
                     /* note the direction */
                     dir = 2;
@@ -774,9 +820,7 @@ bool borg_light_beam(bool simulation)
             /* Check each grid in our light radius along the course */
             for (i = 0; i <= borg.trait[BI_LIGHT]; i++) {
                 /* all floors */
-                if ((borg_cave_floor_bold(borg.c.y, borg.c.x + i)
-                        || borg_grids[borg.c.y][borg.c.x + i].feat
-                               == FEAT_NONE)
+                if (borg_beam_passes(borg.c.y, borg.c.x + i)
                     && ag->feat == FEAT_NONE && blocked == false) {
                     /* note the direction */
                     dir = 6;
@@ -804,8 +848,7 @@ bool borg_light_beam(bool simulation)
                 /* Verify that there are no blockers in my light radius and
                  * the 1st grid beyond my light is not a floor nor a blocker
                  */
-                if ((borg_cave_floor_bold(borg.c.y, borg.c.x - i)
-                      || borg_grids[borg.c.y][borg.c.x - i].feat == FEAT_NONE)
+                if (borg_beam_passes(borg.c.y, borg.c.x - i)
                     && ag->feat == FEAT_NONE && blocked == false) {
                     /* note the direction */
                     dir = 4;

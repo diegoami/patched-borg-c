@@ -1,0 +1,168 @@
+From 67e7d191b3e1c8265d82e03054971d78c793c3c8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:34:24 +0000
+Subject: [PATCH] borg: understand messages about groups of monsters
+
+The game reports "3 wolves die." in one message.  The borg only knew names
+that start with "The ", so it blamed a player ghost and kept tracking the
+dead wolves.  Look up the plural as the game makes it, treat "3 monsters"
+like "It", and remove as many monsters as died or vanished.
+
+(cherry picked from commit 0dbbd9b432cf756243245b79c3039a60c1bf0b6d)
+---
+ src/borg/borg-flow-kill.c      | 57 ++++++++++++++++++++++++++++++++--
+ src/borg/borg-messages-react.c | 33 +++++++++++++-------
+ 2 files changed, 77 insertions(+), 13 deletions(-)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index b5e156735..9ba4b3818 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -22,6 +22,7 @@
+ #ifdef ALLOW_BORG
+ 
+ #include "../game-world.h"
++#include "../mon-desc.h"
+ #include "../monster.h"
+ #include "../mon-timed.h"
+ #include "../ui-term.h"
+@@ -1115,6 +1116,49 @@ bool observe_kill_move(int y, int x, int d, uint8_t a, wchar_t c, bool flag)
+     return false;
+ }
+ 
++/*
++ * Convert the name of a group of monsters, such as "3 wolves", to a race.
++ * The plural is made as in get_subject() in mon-msg.c.
++ */
++static unsigned int borg_guess_group_name(const char *who)
++{
++    unsigned int i, b_i = 0;
++    int          s, b_s = 0;
++
++    /* Skip the number */
++    while (isdigit((unsigned char)*who))
++        who++;
++    if (*who == ' ')
++        who++;
++
++    for (i = 1; i < (unsigned int)z_info->r_max - 1; i++) {
++        struct monster_race *r_ptr = &r_info[i];
++        char                 name[80];
++
++        /* Uniques do not come in groups */
++        if (!r_ptr->name || rf_has(r_ptr->flags, RF_UNIQUE))
++            continue;
++
++        if (r_ptr->plural) {
++            my_strcpy(name, r_ptr->plural, sizeof(name));
++        } else {
++            my_strcpy(name, r_ptr->name, sizeof(name));
++            plural_aux(name, sizeof(name));
++        }
++        if (!streq(who, name))
++            continue;
++
++        /* Prefer the race that is closest to this depth */
++        s = 1000 - ABS(r_ptr->level - borg.trait[BI_CDEPTH]);
++        if (!b_i || s > b_s) {
++            b_i = i;
++            b_s = s;
++        }
++    }
++
++    return b_i;
++}
++
+ /*
+  * Attempt to convert a monster name into a race index
+  *
+@@ -1189,6 +1233,14 @@ static unsigned int borg_guess_race_name(char *who)
+         borg_note(format("# Handling offscreen monster (%s)", who));
+     }
+ 
++    /* A group of monsters */
++    if (isdigit((unsigned char)who[0])) {
++        unsigned int group = borg_guess_group_name(who);
++
++        if (group)
++            return group;
++    }
++
+     /* Assume player ghost */
+     if (!prefix(who, "The ") && !prefix(who, "the ")) {
+         /* Message */
+@@ -1297,9 +1349,10 @@ int borg_locate_kill(char *who, struct loc c, int r)
+ 
+     struct monster_race *r_ptr;
+ 
+-    /* Handle invisible monsters */
++    /* Handle invisible monsters, alone or in a group ("3 monsters") */
+     if (my_strnicmp(who, "Something", 9) == 0
+-        || my_stricmp(who, "It") == 0) {
++        || my_stricmp(who, "It") == 0
++        || (isdigit((unsigned char)who[0]) && strstr(who, " monsters"))) {
+         /* Note */
+         borg_note("# Invisible monster nearby.");
+         /* if I can, cast detect inviso--time stamp it
+diff --git a/src/borg/borg-messages-react.c b/src/borg/borg-messages-react.c
+index f5f59966b..9022deb2f 100644
+--- a/src/borg/borg-messages-react.c
++++ b/src/borg/borg-messages-react.c
+@@ -23,6 +23,7 @@
+ 
+ #include "../cmds.h"
+ 
++#include "borg-flow-kill.h"
+ #include "borg-io.h"
+ #include "borg-log.h"
+ #include "borg-messages.h"
+@@ -39,7 +40,9 @@
+  */
+ void borg_react(const char *msg, const char *buf)
+ {
+-    int len;
++    int         len;
++    int         copies = 1;
++    const char *what   = strchr(buf, ':');
+ 
+     if (borg.dont_react || borg.trait[BI_ISPARALYZED]) {
+         borg_note("# Ignoring messages.");
+@@ -72,20 +75,28 @@ void borg_react(const char *msg, const char *buf)
+         return;
+     }
+ 
+-    /* Assume not used yet */
+-    borg_msg_use[borg_msg_num] = 0;
++    /* "3 wolves die." is about three of the monsters being tracked */
++    if (what && (prefix(buf, "DIED:") || prefix(buf, "BLINK:")))
++        copies = MAX(1, MIN(atoi(what + 1), borg_kills_cnt));
+ 
+-    /* Save the message position */
+-    borg_msg_pos[borg_msg_num] = borg_msg_len;
++    while (copies-- > 0 && borg_msg_num < borg_msg_max
++           && borg_msg_len + len + 1 <= borg_msg_siz) {
++        /* Assume not used yet */
++        borg_msg_use[borg_msg_num] = 0;
+ 
+-    /* Save the message text */
+-    my_strcpy(borg_msg_buf + borg_msg_len, buf, borg_msg_siz - borg_msg_len);
++        /* Save the message position */
++        borg_msg_pos[borg_msg_num] = borg_msg_len;
+ 
+-    /* Advance the buf */
+-    borg_msg_len += len + 1;
++        /* Save the message text */
++        my_strcpy(
++            borg_msg_buf + borg_msg_len, buf, borg_msg_siz - borg_msg_len);
+ 
+-    /* Advance the pos */
+-    borg_msg_num++;
++        /* Advance the buf */
++        borg_msg_len += len + 1;
++
++        /* Advance the pos */
++        borg_msg_num++;
++    }
+ }
+ 
+ /*

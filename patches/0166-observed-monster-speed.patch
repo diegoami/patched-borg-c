@@ -1,0 +1,110 @@
+From 9d42c961c5aa655509feb2b2fad60fcac3651603 Mon Sep 17 00:00:00 2001
+From: diegoami <diegoami@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 07:43:42 +0100
+Subject: [PATCH] borg: track a monster's observed net speed on both tracking
+ paths (#663)
+
+The C tracker copied the monster's base mspeed into kill->speed on
+both the new-record and the existing-record path, and the danger
+calculation turns that value into an energy rate while the retreat
+logic compares it with the player's speed.  The engine, before giving
+a monster energy, adds 10 for a hasted monster and subtracts twice
+the Slow effect level from a slowed one (mon-move.c), so a visibly
+hasted monster outran the borg sooner than the danger and retreat
+comparisons predict, and the borg's own Slow spell bought no credit.
+
+Both tracking paths now record the observed net speed, using the
+engine's own formula (and the same monster_effect_level() call),
+mirroring how the borg already cheats the sleep, fear, confusion and
+stun timed states next to the same lines.  Off-screen monsters keep
+the last observed value - the last defensible observation.
+
+(cherry picked from commit 91285793b7bc08d866c71884a223635ef28ce473)
+---
+ src/borg/borg-flow-kill.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index ed6bb01d7..b5e156735 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -23,6 +23,7 @@
+ 
+ #include "../game-world.h"
+ #include "../monster.h"
++#include "../mon-timed.h"
+ #include "../ui-term.h"
+ 
+ #include "borg-cave-util.h"
+@@ -136,6 +137,17 @@ static void borg_update_kill_new(int i)
+     /* Extract the monster speed */
+     kill->speed = (m_ptr->mspeed);
+ 
++    /* #663: the engine grants a hasted monster +10 speed and takes
++     * 2 x effect level from a slowed one before giving energy; track the
++     * observed net speed so danger and retreat compare like with like. */
++    if (m_ptr->m_timed[MON_TMD_FAST])
++        kill->speed += 10;
++    if (m_ptr->m_timed[MON_TMD_SLOW]) {
++        int net = (int)kill->speed
++            - 2 * monster_effect_level(m_ptr, MON_TMD_SLOW);
++        kill->speed = (net > 0) ? (uint8_t)net : 0;
++    }
++
+     /* Extract max hitpoints */
+     /* This is a cheat.  Borg does not look
+      * at the bar at the bottom and frankly that would take a lot of code.
+@@ -317,6 +329,18 @@ static void borg_update_kill_old(int i)
+     /* Extract the monster speed */
+     kill->speed = (m_ptr->mspeed);
+ 
++    /* #663: the engine grants a hasted monster +10 speed and takes
++     * 2 x effect level from a slowed one before giving energy; track the
++     * observed net speed so danger and retreat compare like with like.
++     * Off-screen monsters keep the last observed value. */
++    if (m_ptr->m_timed[MON_TMD_FAST])
++        kill->speed += 10;
++    if (m_ptr->m_timed[MON_TMD_SLOW]) {
++        int net = (int)kill->speed
++            - 2 * monster_effect_level(m_ptr, MON_TMD_SLOW);
++        kill->speed = (net > 0) ? (uint8_t)net : 0;
++    }
++
+     /* Player energy per game turn */
+     e = extract_energy[borg.trait[BI_SPEED]];
+ 
+From ec64ff32c84ce0be622f342834d0052da5521663 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:43:54 +0000
+Subject: [PATCH] Drop the tracker number from the monster speed comments
+
+Comment-only.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DzM9LR3nUX5g9Sfyjzq9cz
+---
+ src/borg/borg-flow-kill.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index 9ba4b3818..a8725fe6b 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -138,7 +138,7 @@ static void borg_update_kill_new(int i)
+     /* Extract the monster speed */
+     kill->speed = (m_ptr->mspeed);
+ 
+-    /* #663: the engine grants a hasted monster +10 speed and takes
++    /* The engine grants a hasted monster +10 speed and takes
+      * 2 x effect level from a slowed one before giving energy; track the
+      * observed net speed so danger and retreat compare like with like. */
+     if (m_ptr->m_timed[MON_TMD_FAST])
+@@ -330,7 +330,7 @@ static void borg_update_kill_old(int i)
+     /* Extract the monster speed */
+     kill->speed = (m_ptr->mspeed);
+ 
+-    /* #663: the engine grants a hasted monster +10 speed and takes
++    /* The engine grants a hasted monster +10 speed and takes
+      * 2 x effect level from a slowed one before giving energy; track the
+      * observed net speed so danger and retreat compare like with like.
+      * Off-screen monsters keep the last observed value. */

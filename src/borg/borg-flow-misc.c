@@ -34,6 +34,7 @@
 #include "borg-flow-kill.h"
 #include "borg-flow-stairs.h"
 #include "borg-flow.h"
+#include "borg-inventory.h"
 #include "borg-io.h"
 #include "borg-item-activation.h"
 #include "borg-item-use.h"
@@ -223,6 +224,37 @@ bool borg_happy_grid_bold(int y, int x)
 }
 
 /*
+ * Would borg_recover() rest at this grid, as far as danger goes?  It has three
+ * kinds of rest, each with its own limit.
+ */
+static bool borg_calm_enough(int y, int x)
+{
+    int p = borg_danger(y, x, 1, true, false);
+
+    /* Too much for any */
+    if (p > borg.avoidance / 4)
+        return false;
+
+    /* Recharge a rod */
+    if (((borg.has[kv_rod_healing]
+             && !borg_items[borg_slot(TV_ROD, sv_rod_healing)].pval)
+            || (borg.has[kv_rod_recall]
+                && !borg_items[borg_slot(TV_ROD, sv_rod_recall)].pval))
+        && !borg_spell_okay(RECHARGING))
+        return true;
+
+    /* Recover anything */
+    if (p <= borg_fear_region[y / 11][x / 11])
+        return true;
+
+    /* Recover mana */
+    return borg.trait[BI_MAXSP]
+        && (borg.trait[BI_CLEVEL] <= 40 || borg.trait[BI_CDEPTH] >= 85)
+        && borg.trait[BI_CURSP] < borg.trait[BI_MAXSP] * 8 / 10
+        && p < borg.avoidance / 10;
+}
+
+/*
  * Attempt to flow to a safe grid in order to rest up properly.  Following a
  * battle, a borg needs to heal up. He will attempt to heal up right where the
  * fight was, but if he cannot, then he needs to retreat a bit. This will help
@@ -306,6 +338,10 @@ bool borg_flow_recover(int dist)
 
             /* Can I rest on that one? */
             if (!borg_check_rest(y, x))
+                continue;
+
+            /* Will borg_recover() rest there? */
+            if (!borg_calm_enough(y, x))
                 continue;
 
             /* Careful -- Remember it */
@@ -403,6 +439,13 @@ bool borg_flow_vein(bool viewable, int nearness)
 
         /* Require line of sight if requested */
         if (viewable && !(ag->info & BORG_VIEW))
+            continue;
+
+        /* Skip veins this borg cannot dig: the gate above only checked
+         * the minimum vein kind, so after the twitch fallback a
+         * magma-capable borg would otherwise commit a flow toward a
+         * quartz vein it can never dig. */
+        if (!borg_can_dig(true, ag->feat))
             continue;
 
         /* Clear the flow codes */

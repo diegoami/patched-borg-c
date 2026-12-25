@@ -1,0 +1,196 @@
+From 5ac153cef78633719f3708ad533f6e4e5a6fe736 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:09:29 +0000
+Subject: [PATCH] borg: do not explore towards veins and walls it will not dig
+
+The exploration code picked veins with treasure and vault walls as targets,
+but borg_play_step() refuses to dig them while exploring.  Once next to one,
+the borg kept picking it and did nothing, so nothing else was explored.
+Leave them to the code that digs on purpose.
+
+(cherry picked from commit fe6aa0fc01f089f39ec8d4be084799e84f4a9fb6)
+---
+ src/borg/borg-flow-dark.c | 70 +++------------------------------------
+ 1 file changed, 4 insertions(+), 66 deletions(-)
+
+diff --git a/src/borg/borg-flow-dark.c b/src/borg/borg-flow-dark.c
+index 7aa6fefb3..d584c155a 100644
+--- a/src/borg/borg-flow-dark.c
++++ b/src/borg/borg-flow-dark.c
+@@ -38,15 +38,14 @@
+ /*
+  * Determine if a grid is "interesting" (and should be explored)
+  *
+- * A grid is "interesting" if it is a closed door, rubble, hidden treasure,
+- * or an "unknown" grid.
+- * or a non-perma-wall adjacent to a perma-wall. (GCV)
++ * A grid is "interesting" if it is a closed door, rubble, or an "unknown" grid.
+  *
++ * Veins and walls are not, because borg_play_step() does not dig them while
++ * exploring.  See borg_flow_vein() and borg_flow_vault() for those.
+  */
+ static bool borg_flow_dark_interesting(int y, int x)
+ {
+-    int oy;
+-    int ox, i;
++    int i;
+ 
+     borg_grid *ag;
+ 
+@@ -61,67 +60,6 @@ static bool borg_flow_dark_interesting(int y, int x)
+     if (ag->feat < FEAT_SECRET && ag->feat != FEAT_CLOSED)
+         return false;
+ 
+-    /* Explore "known treasure" */
+-    if ((ag->feat == FEAT_MAGMA_K) || (ag->feat == FEAT_QUARTZ_K)) {
+-        /* Do not dig when confused */
+-        if (borg.trait[BI_ISCONFUSED])
+-            return false;
+-
+-        /* Do not bother if super rich */
+-        if (borg.trait[BI_GOLD] >= 100000)
+-            return false;
+-
+-        /* Not when darkened */
+-        if (borg.trait[BI_LIGHT] == 0)
+-            return false;
+-
+-        /* don't try to dig if we can't */
+-        if (!borg_can_dig(false, ag->feat))
+-            return false;
+-
+-        /* Okay */
+-        return true;
+-    }
+-
+-    /* "Vaults" Explore non perma-walls adjacent to a perma wall */
+-    if (ag->feat == FEAT_GRANITE || ag->feat == FEAT_MAGMA
+-        || ag->feat == FEAT_QUARTZ) {
+-
+-        /* Do not attempt when confused */
+-        if (borg.trait[BI_ISCONFUSED])
+-            return false;
+-
+-        /* hack and cheat.  No vaults  on this level */
+-        if (!borg.status.vault)
+-            return false;
+-
+-        /* make sure we can dig */
+-        if (!borg_can_dig(false, ag->feat))
+-            return false;
+-
+-        /* Do not attempt on the edge */
+-        if (x < AUTO_MAX_X - 1 && y < AUTO_MAX_Y - 1 && x > 1 && y > 1) {
+-            /* scan the adjacent grids */
+-            for (ox = -1; ox <= 1; ox++) {
+-                for (oy = -1; oy <= 1; oy++) {
+-
+-                    /* Acquire location */
+-                    ag = &borg_grids[oy + y][ox + x];
+-
+-                    /* skip non perma grids wall */
+-                    if (ag->feat != FEAT_PERM)
+-                        continue;
+-
+-                    /* at least one perm wall next to this, dig it out */
+-                    return true;
+-                }
+-            }
+-        }
+-
+-        /* not adjacent to a GCV,  Restore Grid */
+-        ag = &borg_grids[y][x];
+-    }
+-
+     /* Explore "rubble" */
+     if (ag->feat == FEAT_RUBBLE && !borg.trait[BI_ISWEAK]) {
+         return true;
+From df3168cde115a6d8c12665b928999eff8c6be3c7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:49:32 +0000
+Subject: [PATCH] borg: explore towards distant vault walls again
+
+borg_flow_vault() only looks nearby.  Without exploration leading there, the
+borg never went back to a vault further away.  Keep that for a borg that can
+dig quartz, which is what borg_flow_vault() needs to take over.
+
+(cherry picked from commit 309a3fee279cee4455ed9a814c562d99465629ec)
+---
+ src/borg/borg-flow-dark.c | 53 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 49 insertions(+), 4 deletions(-)
+
+diff --git a/src/borg/borg-flow-dark.c b/src/borg/borg-flow-dark.c
+index 24e30dc3f..72dbcb5f6 100644
+--- a/src/borg/borg-flow-dark.c
++++ b/src/borg/borg-flow-dark.c
+@@ -38,14 +38,16 @@
+ /*
+  * Determine if a grid is "interesting" (and should be explored)
+  *
+- * A grid is "interesting" if it is a closed door, rubble, or an "unknown" grid.
++ * A grid is "interesting" if it is a closed door, rubble, an "unknown" grid,
++ * or a non-perma-wall adjacent to a perma-wall. (GCV)
+  *
+- * Veins and walls are not, because borg_play_step() does not dig them while
+- * exploring.  See borg_flow_vein() and borg_flow_vault() for those.
++ * Veins are not, because borg_play_step() does not dig them while exploring.
++ * See borg_flow_vein() for those.
+  */
+ static bool borg_flow_dark_interesting(int y, int x)
+ {
+-    int i;
++    int oy;
++    int ox, i;
+ 
+     borg_grid *ag;
+ 
+@@ -60,6 +62,49 @@ static bool borg_flow_dark_interesting(int y, int x)
+     if (ag->feat < FEAT_SECRET && ag->feat != FEAT_CLOSED)
+         return false;
+ 
++    /* "Vaults" Explore non perma-walls adjacent to a perma wall */
++    if (ag->feat == FEAT_GRANITE || ag->feat == FEAT_MAGMA
++        || ag->feat == FEAT_QUARTZ) {
++
++        /* Do not attempt when confused */
++        if (borg.trait[BI_ISCONFUSED])
++            return false;
++
++        /* hack and cheat.  No vaults  on this level */
++        if (!borg.status.vault)
++            return false;
++
++        /* borg_flow_vault() takes over nearby, if we can dig quartz */
++        if (!borg_can_dig(false, FEAT_QUARTZ))
++            return false;
++
++        /* make sure we can dig */
++        if (!borg_can_dig(false, ag->feat))
++            return false;
++
++        /* Do not attempt on the edge */
++        if (x < AUTO_MAX_X - 1 && y < AUTO_MAX_Y - 1 && x > 1 && y > 1) {
++            /* scan the adjacent grids */
++            for (ox = -1; ox <= 1; ox++) {
++                for (oy = -1; oy <= 1; oy++) {
++
++                    /* Acquire location */
++                    ag = &borg_grids[oy + y][ox + x];
++
++                    /* skip non perma grids wall */
++                    if (ag->feat != FEAT_PERM)
++                        continue;
++
++                    /* at least one perm wall next to this, dig it out */
++                    return true;
++                }
++            }
++        }
++
++        /* not adjacent to a GCV,  Restore Grid */
++        ag = &borg_grids[y][x];
++    }
++
+     /* Explore "rubble" */
+     if (ag->feat == FEAT_RUBBLE && !borg.trait[BI_ISWEAK]) {
+         return true;

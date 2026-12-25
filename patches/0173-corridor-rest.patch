@@ -1,0 +1,31 @@
+From 1de493b003f4fe49f4f8272cca1f73b10b570439 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 23:50:43 +0000
+Subject: [PATCH] borg: do not rest in a corridor next to an awake monster
+
+In an anti-summon corridor resting beats most other defences.  It was refused
+only for Morgoth and monsters with ranged attacks, so the borg stood still
+while something next to it attacked.
+
+(cherry picked from commit 7debb5cc04151672e63d841b11b0514ef3dee9b7)
+---
+ src/borg/borg-fight-defend.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/borg/borg-fight-defend.c b/src/borg/borg-fight-defend.c
+index 41e729c20..cdee24f5f 100644
+--- a/src/borg/borg-fight-defend.c
++++ b/src/borg/borg-fight-defend.c
+@@ -3004,6 +3004,12 @@ static int borg_defend_aux_rest(void)
+         if (d > z_info->max_range)
+             continue;
+ 
++        /* A corridor does not stop a monster that is next to me */
++        if (!borg.morgoth_position && d <= 1 && kill->awake) {
++            borg_note("# Not resting. There is a monster next to me.");
++            return 0;
++        }
++
+         /* If I can see Morgoth or a guy with Ranged Attacks, don't rest. */
+         if (borg_los(borg.c.y, borg.c.x, kill->pos.y, kill->pos.x)
+             && (kill->r_idx == borg.id.morgoth || kill->ranged_attack)

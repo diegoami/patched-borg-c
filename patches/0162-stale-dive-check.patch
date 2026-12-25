@@ -1,0 +1,101 @@
+From 9f9cd84f9d104ccef2da701ab332781cad4f063b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:09:29 +0000
+Subject: [PATCH] borg: check again before taking a staircase down
+
+The wish to go down is kept until the next level, also when no way down was
+found.  Stepping on a down staircase later, the borg descended even if it had
+become hungry, short of food or otherwise unprepared, which the search for
+stairs would have refused.  Share that check, and apply it before taking the
+staircase unless the borg is fleeing or in danger.
+
+(cherry picked from commit 4b06fb6bfc377a691d55a3eabb22a1aaf97805a8)
+---
+ src/borg/borg-caution.c     |  8 ++++++++
+ src/borg/borg-flow-stairs.c | 28 ++++++++++++++++++++--------
+ src/borg/borg-flow-stairs.h |  5 +++++
+ 3 files changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/src/borg/borg-caution.c b/src/borg/borg-caution.c
+index c2f636496..23472bf87 100644
+--- a/src/borg/borg-caution.c
++++ b/src/borg/borg-caution.c
+@@ -1225,6 +1225,14 @@ bool borg_caution(void)
+         }
+     }
+ 
++    /* The wish to go down may be left from an earlier turn.  Unless getting
++     * away from something, check that the borg is still fit to dive. */
++    if (borg.stair_more && borg.trait[BI_CDEPTH] && !borg.goal.fleeing
++        && !borg.goal.fleeing_lunal && !borg.goal.fleeing_munchkin
++        && !borg.mon.scary && pos_danger <= borg.avoidance
++        && !borg_may_dive(false))
++        borg.stair_more = false;
++
+     /* Take stairs down */
+     if (borg.stair_more && !borg.goal.recalling) {
+         /* Current grid */
+diff --git a/src/borg/borg-flow-stairs.c b/src/borg/borg-flow-stairs.c
+index 4eb775000..bb460f7dd 100644
+--- a/src/borg/borg-flow-stairs.c
++++ b/src/borg/borg-flow-stairs.c
+@@ -180,16 +180,10 @@ bool borg_flow_stair_less(int why, bool sneak)
+ }
+ 
+ /*
+- * Prepare to flow towards "down" stairs
++ * Check whether the borg is willing to go down a level.
+  */
+-bool borg_flow_stair_more(int why, bool sneak, bool brave)
++bool borg_may_dive(bool brave)
+ {
+-    int i;
+-
+-    /* None to flow to */
+-    if (!track_more.num)
+-        return false;
+-
+     /* if there are no down stairs, don't filter use of up stairs */
+     if (track_less.num) {
+         /* not unless safe or munchkin/Lunal Mode or brave */
+@@ -214,6 +208,24 @@ bool borg_flow_stair_more(int why, bool sneak, bool brave)
+             return false;
+     }
+ 
++    return true;
++}
++
++/*
++ * Prepare to flow towards "down" stairs
++ */
++bool borg_flow_stair_more(int why, bool sneak, bool brave)
++{
++    int i;
++
++    /* None to flow to */
++    if (!track_more.num)
++        return false;
++
++    /* Do not dive when unfit for it */
++    if (!borg_may_dive(brave))
++        return false;
++
+     /* don't head for the stairs if you are recalling,  */
+     /* even if you are fleeing. */
+     if (borg.goal.recalling)
+diff --git a/src/borg/borg-flow-stairs.h b/src/borg/borg-flow-stairs.h
+index 3e3eeddfb..a67276add 100644
+--- a/src/borg/borg-flow-stairs.h
++++ b/src/borg/borg-flow-stairs.h
+@@ -52,6 +52,11 @@ extern bool borg_flow_stair_both(int why, bool sneak);
+  */
+ extern bool borg_flow_stair_less(int why, bool sneak);
+ 
++/*
++ * Check whether the borg is willing to go down a level.
++ */
++extern bool borg_may_dive(bool brave);
++
+ /*
+  * Prepare to flow towards "down" stairs
+  */

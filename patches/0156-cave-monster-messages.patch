@@ -1,0 +1,29 @@
+From fa01fec0101649c0d8c424b3c8a1cfe29d1e4a09 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:14:37 +0000
+Subject: [PATCH] borg: do not take cave monsters for earthquakes
+
+Any message starting with "The cave " was handled as an earthquake, so the
+borg never learned that a cave spider, lizard, orc, bear, ogre or troll had
+hit it, died or recovered.  Match the three earthquake messages instead.
+
+(cherry picked from commit 8b817de44f85a2cc034f8b0bb90a8bf1c8b81dc3)
+---
+ src/borg/borg-messages.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/borg/borg-messages.c b/src/borg/borg-messages.c
+index 17375f41c..453a8f232 100644
+--- a/src/borg/borg-messages.c
++++ b/src/borg/borg-messages.c
+@@ -428,7 +428,9 @@ static void borg_parse_aux(char *msg, int len)
+         return;
+     }
+ 
+-    if (prefix(msg, "The cave ")) {
++    /* Earthquakes, but not "The cave troll dies." (etc) */
++    if (prefix(msg, "The cave ceiling ") || prefix(msg, "The cave floor ")
++        || prefix(msg, "The cave quakes")) {
+         borg_react(msg, "QUAKE:Somebody");
+         borg_needs_new_sea = true;
+         return;

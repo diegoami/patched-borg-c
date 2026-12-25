@@ -1,0 +1,176 @@
+From a8bfc375a3bd39087837159ac176d914488f9e8a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 23:50:43 +0000
+Subject: [PATCH] borg: take the stairs it fled to
+
+When desperate, the borg went to a nearby staircase but did not note that it
+wanted to use it.  Out of sight of the danger it went exploring again, back
+into the same danger.
+
+(cherry picked from commit 3aa15737dd9f5c346841762d60c514f33bbb0134)
+---
+ src/borg/borg-caution.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/borg/borg-caution.c b/src/borg/borg-caution.c
+index 23472bf87..ea4224f51 100644
+--- a/src/borg/borg-caution.c
++++ b/src/borg/borg-caution.c
+@@ -1393,6 +1393,9 @@ bool borg_caution(void)
+                 /* Note */
+                 borg_note("# Desperate for Stairs (one)");
+ 
++                /* Take them on arrival */
++                borg.stair_less = true;
++
+                 borg.status.desperate = false;
+                 return true;
+             }
+@@ -1406,6 +1409,9 @@ bool borg_caution(void)
+                 /* Note */
+                 borg_note("# Desperate for Stairs (two)");
+ 
++                /* Take them on arrival */
++                borg.stair_less = true;
++
+                 borg.status.desperate = false;
+                 return true;
+             }
+@@ -1445,6 +1451,9 @@ bool borg_caution(void)
+                     /* Note */
+                     borg_note("# Desperate for Stairs (three)");
+ 
++                    /* Take them on arrival */
++                    borg.stair_less = true;
++
+                     borg.status.desperate = false;
+                     return true;
+                 }
+@@ -1459,6 +1468,9 @@ bool borg_caution(void)
+                 /* Note */
+                 borg_note("# Desperate for Stairs (four)");
+ 
++                /* Take them on arrival */
++                borg.stair_more = true;
++
+                 borg.status.desperate = false;
+                 return true;
+             }
+From 44671c935783608adeddbdf153236440d5128dab Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:49:32 +0000
+Subject: [PATCH] borg: forget the wish for stairs once the danger is over
+
+Setting stair_less or stair_more lasted for the whole level, so a borg that
+never reached the stairs could leave the level much later without reason.
+Remember when it last fled instead, and take the stairs only a few steps
+after that.
+
+(cherry picked from commit fc96d0ee02c3b6146f134de846605911ddd67726)
+---
+ src/borg/borg-caution.c | 23 +++++++++++++++++------
+ src/borg/borg-update.c  |  1 +
+ src/borg/borg.h         |  2 ++
+ 3 files changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/src/borg/borg-caution.c b/src/borg/borg-caution.c
+index ea4224f51..61901fd2e 100644
+--- a/src/borg/borg-caution.c
++++ b/src/borg/borg-caution.c
+@@ -660,6 +660,15 @@ static bool borg_heal(int danger)
+     return false;
+ }
+ 
++/*
++ * Did I head for stairs in desperation within the last few steps?  If so, they
++ * should be taken even if the danger is out of sight.
++ */
++static bool borg_just_fled(borg_time when)
++{
++    return when && borg.time.now >= when && borg.time.now - when < 5;
++}
++
+ /*
+  * Be "cautious" and attempt to prevent death or dishonor.
+  *
+@@ -1208,7 +1217,8 @@ bool borg_caution(void)
+     }
+ 
+     /* Take stairs up */
+-    if (borg.stair_less && !OPT(player, birth_force_descend)) {
++    if ((borg.stair_less || borg_just_fled(borg.time.flee_less))
++        && !OPT(player, birth_force_descend)) {
+         /* Current grid */
+         borg_grid *ag = &borg_grids[borg.c.y][borg.c.x];
+ 
+@@ -1234,7 +1244,8 @@ bool borg_caution(void)
+         borg.stair_more = false;
+ 
+     /* Take stairs down */
+-    if (borg.stair_more && !borg.goal.recalling) {
++    if ((borg.stair_more || borg_just_fled(borg.time.flee_more))
++        && !borg.goal.recalling) {
+         /* Current grid */
+         borg_grid *ag = &borg_grids[borg.c.y][borg.c.x];
+ 
+@@ -1394,7 +1405,7 @@ bool borg_caution(void)
+                 borg_note("# Desperate for Stairs (one)");
+ 
+                 /* Take them on arrival */
+-                borg.stair_less = true;
++                borg.time.flee_less = borg.time.now;
+ 
+                 borg.status.desperate = false;
+                 return true;
+@@ -1410,7 +1421,7 @@ bool borg_caution(void)
+                 borg_note("# Desperate for Stairs (two)");
+ 
+                 /* Take them on arrival */
+-                borg.stair_less = true;
++                borg.time.flee_less = borg.time.now;
+ 
+                 borg.status.desperate = false;
+                 return true;
+@@ -1452,7 +1463,7 @@ bool borg_caution(void)
+                     borg_note("# Desperate for Stairs (three)");
+ 
+                     /* Take them on arrival */
+-                    borg.stair_less = true;
++                    borg.time.flee_less = borg.time.now;
+ 
+                     borg.status.desperate = false;
+                     return true;
+@@ -1469,7 +1480,7 @@ bool borg_caution(void)
+                 borg_note("# Desperate for Stairs (four)");
+ 
+                 /* Take them on arrival */
+-                borg.stair_more = true;
++                borg.time.flee_more = borg.time.now;
+ 
+                 borg.status.desperate = false;
+                 return true;
+diff --git a/src/borg/borg-update.c b/src/borg/borg-update.c
+index 1c06a56af..05582bc2f 100644
+--- a/src/borg/borg-update.c
++++ b/src/borg/borg-update.c
+@@ -2187,6 +2187,7 @@ void borg_update(void)
+ 
+         /* Do not use any stairs */
+         borg.stair_less = borg.stair_more = false;
++        borg.time.flee_less = borg.time.flee_more = 0;
+ 
+         /* Cannot rise past town */
+         if (!borg.trait[BI_CDEPTH])
+diff --git a/src/borg/borg.h b/src/borg/borg.h
+index 6a255b446..ae6b66bd0 100644
+--- a/src/borg/borg.h
++++ b/src/borg/borg.h
+@@ -220,6 +220,8 @@ struct borg_struct {
+         borg_time detect_evil; /* When we last detected evil */
+         borg_time detect_obj; /* When we last detected objects */
+         borg_time last_kill_mult; /* When a multiplier was last killed */
++        borg_time flee_less; /* When last desperate for up stairs */
++        borg_time flee_more; /* When last desperate for down stairs */
+     } time;
+ 
+     /* time stamps for processing see invisible */

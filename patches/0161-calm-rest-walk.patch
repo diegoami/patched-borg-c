@@ -1,0 +1,109 @@
+From 5ab956e9612aeadcfa5129db6fd751afc5742838 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 22:34:24 +0000
+Subject: [PATCH] borg: only walk to a resting place that is calm enough to
+ rest
+
+borg_flow_recover() accepted places that borg_recover() then found too
+dangerous to rest at.  A caster low on mana walked back and forth between
+two of them.  Apply the same limit when choosing the place.
+
+(cherry picked from commit 69f761ab3452bed0442678a898cdfa0ed1f96e56)
+---
+ src/borg/borg-flow-misc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/borg/borg-flow-misc.c b/src/borg/borg-flow-misc.c
+index 659c49fdb..b1aae0f81 100644
+--- a/src/borg/borg-flow-misc.c
++++ b/src/borg/borg-flow-misc.c
+@@ -308,6 +308,12 @@ bool borg_flow_recover(int dist)
+             if (!borg_check_rest(y, x))
+                 continue;
+ 
++            /* borg_recover() will not rest there if it is this dangerous */
++            int p = borg_danger(y, x, 1, true, false);
++            if (p >= borg.avoidance / 10
++                && p > borg_fear_region[y / 11][x / 11])
++                continue;
++
+             /* Careful -- Remember it */
+             borg_temp_x[borg_temp_n] = x;
+             borg_temp_y[borg_temp_n] = y;
+From 622ca9cc5fb18d3cd9ee3664909011067e2f0523 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:49:32 +0000
+Subject: [PATCH] borg: match all of the borg's own limits for resting
+
+There are three kinds of rest, each with its own limit.  Places calm enough
+to recharge a rod were skipped, and places calm enough only for mana were
+still picked by a borg that needs hit points.
+
+(cherry picked from commit eb60318e4a6c9cfdff8cda557f0ecd671f3c9042)
+---
+ src/borg/borg-flow-misc.c | 38 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 4 deletions(-)
+
+diff --git a/src/borg/borg-flow-misc.c b/src/borg/borg-flow-misc.c
+index 774a3bafa..8af34f16c 100644
+--- a/src/borg/borg-flow-misc.c
++++ b/src/borg/borg-flow-misc.c
+@@ -34,6 +34,7 @@
+ #include "borg-flow-kill.h"
+ #include "borg-flow-stairs.h"
+ #include "borg-flow.h"
++#include "borg-inventory.h"
+ #include "borg-io.h"
+ #include "borg-item-activation.h"
+ #include "borg-item-use.h"
+@@ -222,6 +223,37 @@ bool borg_happy_grid_bold(int y, int x)
+     return false;
+ }
+ 
++/*
++ * Would borg_recover() rest at this grid, as far as danger goes?  It has three
++ * kinds of rest, each with its own limit.
++ */
++static bool borg_calm_enough(int y, int x)
++{
++    int p = borg_danger(y, x, 1, true, false);
++
++    /* Too much for any */
++    if (p > borg.avoidance / 4)
++        return false;
++
++    /* Recharge a rod */
++    if (((borg.has[kv_rod_healing]
++             && !borg_items[borg_slot(TV_ROD, sv_rod_healing)].pval)
++            || (borg.has[kv_rod_recall]
++                && !borg_items[borg_slot(TV_ROD, sv_rod_recall)].pval))
++        && !borg_spell_okay(RECHARGING))
++        return true;
++
++    /* Recover anything */
++    if (p <= borg_fear_region[y / 11][x / 11])
++        return true;
++
++    /* Recover mana */
++    return borg.trait[BI_MAXSP]
++        && (borg.trait[BI_CLEVEL] <= 40 || borg.trait[BI_CDEPTH] >= 85)
++        && borg.trait[BI_CURSP] < borg.trait[BI_MAXSP] * 8 / 10
++        && p < borg.avoidance / 10;
++}
++
+ /*
+  * Attempt to flow to a safe grid in order to rest up properly.  Following a
+  * battle, a borg needs to heal up. He will attempt to heal up right where the
+@@ -308,10 +340,8 @@ bool borg_flow_recover(int dist)
+             if (!borg_check_rest(y, x))
+                 continue;
+ 
+-            /* borg_recover() will not rest there if it is this dangerous */
+-            int p = borg_danger(y, x, 1, true, false);
+-            if (p >= borg.avoidance / 10
+-                && p > borg_fear_region[y / 11][x / 11])
++            /* Will borg_recover() rest there? */
++            if (!borg_calm_enough(y, x))
+                 continue;
+ 
+             /* Careful -- Remember it */

@@ -59,6 +59,26 @@ uint8_t borg_glow_y[AUTO_LIGHT_MAX];
     borg_light_x[borg_light_n] = (x);                                          \
     borg_light_n++
 
+bool borg_uses_unlight(void)
+{
+    return borg.trait[BI_CLASS] == CLASS_NECROMANCER
+        && borg.light_strength <= 1;
+}
+
+/*
+ * How many grids the player can see without the grid being lit.  The engine
+ * lights one grid less than the light's strength.
+ */
+int borg_sight_radius(void)
+{
+    /* An unlit Necromancer sees further with level (update_view_one). */
+    if (borg_uses_unlight())
+        return MIN(1 + borg.trait[BI_CLEVEL] / 6 - borg.light_strength,
+            z_info->max_sight);
+
+    return MAX(borg.trait[BI_LIGHT] - 1, 0);
+}
+
 /*
  * Update the set of grids "illuminated" by the player's lite.
  *
@@ -86,7 +106,7 @@ void borg_update_light(void)
     borg_light_n = 0;
 
     /* Player has no lite */
-    if (borg_items[INVEN_LIGHT].iqty <= 0)
+    if (borg_items[INVEN_LIGHT].iqty <= 0 && !borg_uses_unlight())
         return;
 
     /*** Collect the new "lite" grids ***/
@@ -94,27 +114,14 @@ void borg_update_light(void)
     /* Player grid */
     borg_cave_light_hack(borg.c.y, borg.c.x);
 
-    /* The engine lights one grid less than the light's strength:
-     * calc_lighting() uses radius = ABS(light) - 1 and add_light()
-     * lights every grid with distance() no greater than that radius
-     * which has line of sight from the player (see cave-view.c).
-     * Using the strength itself made the borg expect to see monsters
-     * standing in the dark ring just outside its real light, and
-     * forget them when they were not on screen.  A Necromancer
-     * standing in unlight sees by the unlight instead, so keep the
-     * radius the borg always used for that case.
+    /* The engine lights every grid with distance() no greater than the
+     * radius which has line of sight from the player (see cave-view.c).
+     * A larger radius made the borg expect to see monsters standing in
+     * the dark ring just outside its real light, and forget them when
+     * they were not on screen.  A smaller one made a Necromancer go on
+     * believing in monsters it could see had left.
      */
-    radius = borg.trait[BI_LIGHT] - 1;
-
-    /* Never below zero */
-    if (radius < 0)
-        radius = 0;
-
-    /* Necromancers see by unlight */
-    if (borg.trait[BI_CLASS] == CLASS_NECROMANCER
-        && borg.trait[BI_LIGHT] <= 1) {
-        radius = borg.trait[BI_LIGHT];
-    }
+    radius = borg_sight_radius();
 
     /* Only collect grids within sight. The coordinate list has fixed capacity. */
     radius = MIN(radius, z_info->max_sight);

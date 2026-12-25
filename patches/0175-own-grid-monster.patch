@@ -1,0 +1,31 @@
+From 5f07238c79e03f6608e8a7816d1c627a18fe9945 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 23:58:19 +0000
+Subject: [PATCH] borg: forget a remembered monster on the borg's own grid
+
+A monster the borg could not see was never forgotten, even when the borg
+stood on the very grid where it remembered it.  The borg then kept hunting
+a poltergeist that was not there.
+
+(cherry picked from commit a42206c72410bec07aad23e9e35ee9299037e176)
+---
+ src/borg/borg-flow-kill.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/borg/borg-flow-kill.c b/src/borg/borg-flow-kill.c
+index a8725fe6b..d0d339257 100644
+--- a/src/borg/borg-flow-kill.c
++++ b/src/borg/borg-flow-kill.c
+@@ -575,6 +575,12 @@ void borg_follow_kill(int i)
+     ox = kill->pos.x;
+     oy = kill->pos.y;
+ 
++    /* Not here, even if I could not have seen it */
++    if (ox == borg.c.x && oy == borg.c.y) {
++        borg_delete_kill(i);
++        return;
++    }
++
+     /* Out of sight */
+     if (!borg_follow_kill_aux(i, oy, ox))
+         return;

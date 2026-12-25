@@ -1,0 +1,151 @@
+From 949a9149a1b316bc48aa503906e75daab21e7568 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 23:50:42 +0000
+Subject: [PATCH] borg: keep the replaced item when judging a swap
+
+When working out the danger with a swap item worn, the item it replaces was
+left out of the pack.  The lighter load could make the borg a point faster in
+its imagination and the danger disappear, so it swapped the same two items
+back and forth.
+
+(cherry picked from commit dd64c326317fc9d1745b2b7a1d0b5a6562ba1ae3)
+---
+ src/borg/borg-item-wear.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/src/borg/borg-item-wear.c b/src/borg/borg-item-wear.c
+index d00254a2a..7fe591afa 100644
+--- a/src/borg/borg-item-wear.c
++++ b/src/borg/borg-item-wear.c
+@@ -589,8 +589,11 @@ bool borg_backup_swap(int p)
+         /* Only a single item */
+         borg_items[slot].iqty = 1;
+ 
+-        /* Reduce the inventory quantity by one */
+-        borg_items[i].iqty--;
++        /* The item it replaces takes its place in the pack */
++        if (borg_items[i].iqty == 1)
++            memcpy(&borg_items[i], &safe_items[slot], sizeof(borg_item));
++        else
++            borg_items[i].iqty--;
+ 
+         /* Fix later */
+         fix = true;
+@@ -654,8 +657,11 @@ bool borg_backup_swap(int p)
+         /* Only a single item */
+         borg_items[slot].iqty = 1;
+ 
+-        /* Reduce the inventory quantity by one */
+-        borg_items[i].iqty--;
++        /* The item it replaces takes its place in the pack */
++        if (borg_items[i].iqty == 1)
++            memcpy(&borg_items[i], &safe_items[slot], sizeof(borg_item));
++        else
++            borg_items[i].iqty--;
+ 
+         /* Fix later */
+         fix = true;
+From a80dcdafae4b6f558660fccdb78cb944b2571023 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:49:31 +0000
+Subject: [PATCH] borg: also keep the replaced item when a stack is left
+
+If the swap item was one of a stack, the replaced item was still left out
+of the pack, so the borg could go on swapping two equal items for ever.  Put
+it into an empty slot, as the game does.
+
+(cherry picked from commit da9dd4cc7e4d532e1d1e99ea805354cabcdce4b7)
+---
+ src/borg/borg-item-wear.c | 44 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
+
+diff --git a/src/borg/borg-item-wear.c b/src/borg/borg-item-wear.c
+index 7fe591afa..5c1203bb8 100644
+--- a/src/borg/borg-item-wear.c
++++ b/src/borg/borg-item-wear.c
+@@ -519,6 +519,31 @@ bool borg_wear_rings(void)
+     return false;
+ }
+ 
++/*
++ * Pretend that the item in an equipment slot was replaced by one from pack slot
++ * "i", and went into the pack.  If a stack is left in "i" it needs an empty
++ * slot, which is returned so that it can be cleared again (otherwise -1).
++ */
++static int borg_swap_to_pack(int i, int slot)
++{
++    int hole = -1;
++
++    if (borg_items[i].iqty == 1) {
++        memcpy(&borg_items[i], &safe_items[slot], sizeof(borg_item));
++        return -1;
++    }
++
++    borg_items[i].iqty--;
++
++    /* With a full pack it is dropped */
++    if (safe_items[slot].iqty)
++        hole = borg_first_empty_inventory_slot();
++    if (hole >= 0)
++        memcpy(&borg_items[hole], &safe_items[slot], sizeof(borg_item));
++
++    return hole;
++}
++
+ /*
+  * Place our "swap" if needed.   We check both the armour and the weapon
+  * then wear the one that give the best result (lowest danger).
+@@ -535,6 +560,7 @@ bool borg_backup_swap(int p)
+ {
+     int slot;
+     int swap;
++    int hole;
+ 
+     int32_t b_p  = 0L;
+     int32_t b_p1 = 9999L;
+@@ -589,11 +615,8 @@ bool borg_backup_swap(int p)
+         /* Only a single item */
+         borg_items[slot].iqty = 1;
+ 
+-        /* The item it replaces takes its place in the pack */
+-        if (borg_items[i].iqty == 1)
+-            memcpy(&borg_items[i], &safe_items[slot], sizeof(borg_item));
+-        else
+-            borg_items[i].iqty--;
++        /* The item it replaces goes into the pack */
++        hole = borg_swap_to_pack(i, slot);
+ 
+         /* Fix later */
+         fix = true;
+@@ -609,6 +632,8 @@ bool borg_backup_swap(int p)
+ 
+         /* Restore the new item */
+         memcpy(&borg_items[i], &safe_items[i], sizeof(borg_item));
++        if (hole >= 0)
++            memcpy(&borg_items[hole], &safe_items[hole], sizeof(borg_item));
+ 
+         /* Examine the critical skills */
+         if ((save_rconf) && borg.trait[BI_RCONF] == 0)
+@@ -657,11 +682,8 @@ bool borg_backup_swap(int p)
+         /* Only a single item */
+         borg_items[slot].iqty = 1;
+ 
+-        /* The item it replaces takes its place in the pack */
+-        if (borg_items[i].iqty == 1)
+-            memcpy(&borg_items[i], &safe_items[slot], sizeof(borg_item));
+-        else
+-            borg_items[i].iqty--;
++        /* The item it replaces goes into the pack */
++        hole = borg_swap_to_pack(i, slot);
+ 
+         /* Fix later */
+         fix = true;
+@@ -688,6 +710,8 @@ bool borg_backup_swap(int p)
+ 
+         /* Restore the new item */
+         memcpy(&borg_items[i], &safe_items[i], sizeof(borg_item));
++        if (hole >= 0)
++            memcpy(&borg_items[hole], &safe_items[hole], sizeof(borg_item));
+ 
+         /* Restore bonuses */
+         if (fix)

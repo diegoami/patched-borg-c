@@ -3151,10 +3151,10 @@
       ],
       "patch": "patches/0169-necromancer-sight.patch",
       "patch_active": true,
-      "evidence_ref": "66343dc2006e94eaf05836e8a921e56a07992626",
+      "evidence_ref": "8f58b967573a9c1754ff555699dc368fd15cbf9e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit necrosight-692, five profiles: 10 of 30 cases go from wrong to right, the rest as expected in both phases. The product already has its own light scan (carry 0150). Only the sight radius is taken; the source's ring-by-ring code is not. The source update after its external review (spell failure on lit grids) is already in the product as carry 0099, so nothing was added. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit necrosight-692, five profiles: 10 of 35 cases go from wrong to right, the rest as expected in both phases. The product already has its own light scan (carry 0150). Only the sight radius is taken; the source's ring-by-ring code is not. The source update after its external review (spell failure on lit grids) is already in the product as carry 0099, so nothing was added. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
     },
     {
       "id": "DARKFRONTIER-693",
@@ -3170,10 +3170,111 @@
       ],
       "patch": "patches/0170-dark-frontier-radius.patch",
       "patch_active": true,
-      "evidence_ref": "66343dc2006e94eaf05836e8a921e56a07992626",
+      "evidence_ref": "8f58b967573a9c1754ff555699dc368fd15cbf9e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
       "verification_status": "Unchanged source kit necrosight-692, five profiles: 5 of 10 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "SELLREFUSED-713",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/615",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/713",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/717",
+      "source_head": "426c0e67c99897d8ca27f6db77549e3442ce2ba5",
+      "source_commits": [
+        "ce40609cb09097ef5ba7575a9ac2b8e7bbd298a9",
+        "426c0e67c99897d8ca27f6db77549e3442ce2ba5"
+      ],
+      "applied_commits": [
+        "7adaa2bcbc908ea2df3545780a9e177d8bfa4e23",
+        "e698712be62522e89f68deecba7fc6acc8152af5"
+      ],
+      "patch": "patches/0171-refused-sale.patch",
+      "patch_active": true,
+      "evidence_ref": "134222314a6c02cbbf4449271d1e32dc9130501a",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit sellrefused-713, five profiles: 0 of 15 cases go from wrong to right, the rest as expected in both phases. The kit already passes on the unchanged product, which prices the amulet right. The sweep `tools/sell-refused-sweep.c` shows the remaining defect: a badly damaged lantern (artificial) was still planned for sale; 3 planned sales of worthless items before, 0 after. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "SWAPWEIGHT-714",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/616",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/714",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/718",
+      "source_head": "da9dd4cc7e4d532e1d1e99ea805354cabcdce4b7",
+      "source_commits": [
+        "dd64c326317fc9d1745b2b7a1d0b5a6562ba1ae3",
+        "da9dd4cc7e4d532e1d1e99ea805354cabcdce4b7"
+      ],
+      "applied_commits": [
+        "949a9149a1b316bc48aa503906e75daab21e7568",
+        "a80dcdafae4b6f558660fccdb78cb944b2571023"
+      ],
+      "patch": "patches/0172-swap-pack-weight.patch",
+      "patch_active": true,
+      "evidence_ref": "146ad3c35acc98fccb61447a71fc174669395d07",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit swapweight-714, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "CORRIDORREST-715",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/617",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/715",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/719",
+      "source_head": "7debb5cc04151672e63d841b11b0514ef3dee9b7",
+      "source_commits": [
+        "7debb5cc04151672e63d841b11b0514ef3dee9b7"
+      ],
+      "applied_commits": [
+        "1de493b003f4fe49f4f8272cca1f73b10b570439"
+      ],
+      "patch": "patches/0173-corridor-rest.patch",
+      "patch_active": true,
+      "evidence_ref": "0d291b67e849327bf797721b6c3fc86a1086a0e4",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit corridorrest-715, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "DESPERATESTAIR-716",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/618",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/716",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/720",
+      "source_head": "fc96d0ee02c3b6146f134de846605911ddd67726",
+      "source_commits": [
+        "3aa15737dd9f5c346841762d60c514f33bbb0134",
+        "fc96d0ee02c3b6146f134de846605911ddd67726"
+      ],
+      "applied_commits": [
+        "a8bfc375a3bd39087837159ac176d914488f9e8a",
+        "44671c935783608adeddbdf153236440d5128dab"
+      ],
+      "patch": "patches/0174-desperate-stairs-taken.patch",
+      "patch_active": true,
+      "evidence_ref": "3cad40972a737edca8f7dd805a284c143eeb7581",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit desperatestair-716, five profiles: 10 of 20 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+    },
+    {
+      "id": "OWNFOE-721",
+      "consumer_issue": "https://github.com/diegoami/patched-borg-c/issues/619",
+      "source_issue": "https://github.com/diegoami/neo-angband-tracker/issues/721",
+      "source_pr": "https://github.com/diegoami/neo-angband-tracker/pull/722",
+      "source_head": "a42206c72410bec07aad23e9e35ee9299037e176",
+      "source_commits": [
+        "a42206c72410bec07aad23e9e35ee9299037e176"
+      ],
+      "applied_commits": [
+        "5f07238c79e03f6608e8a7816d1c627a18fe9945"
+      ],
+      "patch": "patches/0175-own-grid-monster.patch",
+      "patch_active": true,
+      "evidence_ref": "ff66a9c9a26e53e552b8ceadae13284fdb8fba33",
+      "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
+      "credit": "diegoami/neo-angband-tracker",
+      "verification_status": "Unchanged source kit ownfoe-721, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
     }
   ],
   "upstream_import": {

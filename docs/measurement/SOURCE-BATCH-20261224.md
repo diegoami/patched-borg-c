@@ -1,11 +1,11 @@
-# Fifteen source fixes, 2026-12-24
+# Twenty source fixes, 2026-12-24 and 25
 
-Carries `0156` to `0170`, applied on branch `claude/focused-dijkstra-shhji7` from
+Carries `0156` to `0175`, applied on branch `claude/focused-dijkstra-shhji7` from
 `main` at `220eeb19b`. Not merged.
 
 ## Result
 
-- Every fix does what its source kit says: 207 of 430 cases go from wrong to right, and none goes the other way.
+- Every fix does what its source kit says: 237 of 515 cases go from wrong to right, and none goes the other way.
 - Nothing else in the regression matrix changes outcome.
 - No survival gain is shown. In 320 games on a neutral date deaths went from 60 to 46 (p = 0.15), so there is no sign of a regression, but one is not excluded (see below).
 
@@ -24,8 +24,13 @@ Carries `0156` to `0170`, applied on branch `claude/focused-dijkstra-shhji7` fro
 | `0166` | [663](https://github.com/diegoami/neo-angband-tracker/issues/663) | [#609](https://github.com/diegoami/patched-borg-c/issues/609) | Danger and retreat checks used a monster's base speed even while it was hasted or slowed. | 20 of 30 |
 | `0167` | [652](https://github.com/diegoami/neo-angband-tracker/issues/652) | [#610](https://github.com/diegoami/patched-borg-c/issues/610) | Exploration walked to a vein it would not dig and then did nothing. | 10 of 30 |
 | `0168` | [649](https://github.com/diegoami/neo-angband-tracker/issues/649) | [#611](https://github.com/diegoami/patched-borg-c/issues/611) | Messages such as "3 wolves die." were blamed on a player ghost and the dead monsters stayed on the map. | 25 of 30 |
-| `0169` | [692](https://github.com/diegoami/neo-angband-tracker/issues/692) | [#612](https://github.com/diegoami/patched-borg-c/issues/612) | An unlit Necromancer went on believing in monsters that it could see had left. | 10 of 30 |
+| `0169` | [692](https://github.com/diegoami/neo-angband-tracker/issues/692) | [#612](https://github.com/diegoami/patched-borg-c/issues/612) | An unlit Necromancer went on believing in monsters that it could see had left. | 10 of 35 |
 | `0170` | [693](https://github.com/diegoami/neo-angband-tracker/issues/693) | [#613](https://github.com/diegoami/patched-borg-c/issues/613) | Nearby exploration skipped the first dark grid beyond a torch's light. | 5 of 10 |
+| `0171` | [713](https://github.com/diegoami/neo-angband-tracker/issues/713) | [#615](https://github.com/diegoami/patched-borg-c/issues/615) | The Borg could try forever to sell an item that the shops value at nothing. | 0 of 15 |
+| `0172` | [714](https://github.com/diegoami/neo-angband-tracker/issues/714) | [#616](https://github.com/diegoami/patched-borg-c/issues/616) | In danger, the Borg swapped the same two items back and forth, because it forgot the weight of the replaced one. | 10 of 15 |
+| `0173` | [715](https://github.com/diegoami/neo-angband-tracker/issues/715) | [#617](https://github.com/diegoami/patched-borg-c/issues/617) | The Borg rested in a corridor while a monster next to it attacked. | 5 of 15 |
+| `0174` | [716](https://github.com/diegoami/neo-angband-tracker/issues/716) | [#618](https://github.com/diegoami/patched-borg-c/issues/618) | The Borg fled to a staircase and stepped off it again. | 10 of 20 |
+| `0175` | [721](https://github.com/diegoami/neo-angband-tracker/issues/721) | [#619](https://github.com/diegoami/patched-borg-c/issues/619) | The Borg kept hunting an invisible monster that it remembered on its own square. | 5 of 15 |
 
 The kit `necrosight-692` covers both `0169` and `0170`.
 
@@ -46,9 +51,20 @@ External reviews on the source board changed four of these fixes.
 | --- | --- | --- |
 | 650 | The first version skipped places calm enough to recharge a rod. | Carried in `0161` as `622ca9cc5` |
 | 652 | The first version no longer walked to distant vaults. | Carried in `0167` as `df3168cde` |
-| 692, 693 | The first version added the lit-grid spell penalty in the dark. | Not needed: carry `0099` already asks the game whether the grid is lit |
+| 692, 693 | The first version added the lit-grid spell penalty in the dark. | Not needed: carry `0099` already asks the game whether the grid is lit, with a bounds check |
 
-The revised kits cover all of these. The whole games below ran before the updates, on `753fc1ec`.
+The source later replaced that light test for squares the Borg only imagines
+(`f1a2c5bd8`, because its version could crash). It is not carried. It rates every
+imagined square as lit when the character carries a light, which fails the
+`necrolight-crash` control here, and this product already has the bounds check.
+
+Carries `0171` to `0175` were added after the source board recorded their external
+review as applied. For `0171`, the source kit already passes on the unchanged
+product, which prices the amulet right. `tools/sell-refused-sweep.c` tries every
+stock item: 3 planned sales of worthless items before (a badly damaged lantern, an
+artificial item), 0 after.
+
+The revised kits cover all of these. The whole games below ran before the updates and before `0171` to `0175`, on `753fc1ec`.
 
 ## Not carried
 
@@ -63,7 +79,7 @@ The revised kits cover all of these. The whole games below ran before the update
 ## Fixtures
 
 Each kit's unchanged `scenario.c` ran on both builds with the product's settings and with
-the unrestricted, munchkin, Lunal and normal profiles. All 430 cases per build match the
+the unrestricted, munchkin, Lunal and normal profiles. All 515 cases per build match the
 expectation. Control logs are byte-identical, except `restwalk-650` `refuge`, which stops
 one step earlier, as the source records.
 

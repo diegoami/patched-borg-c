@@ -1,0 +1,172 @@
+From 7adaa2bcbc908ea2df3545780a9e177d8bfa4e23 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 23:50:42 +0000
+Subject: [PATCH] borg: do not try to sell what the shops refuse
+
+The borg's own estimate missed the speed penalty on an Amulet of Inertia,
+so it planned to sell an amulet that no shop takes, again and again without
+any game time passing.  Ask for the game's price, as the shops do.
+
+(cherry picked from commit ce40609cb09097ef5ba7575a9ac2b8e7bbd298a9)
+---
+ src/borg/borg-item-analyze.c | 8 ++++++++
+ src/borg/borg-item.h         | 2 ++
+ src/borg/borg-store-sell.c   | 4 ++++
+ 3 files changed, 14 insertions(+)
+
+diff --git a/src/borg/borg-item-analyze.c b/src/borg/borg-item-analyze.c
+index 0edf6d830..98cb528dc 100644
+--- a/src/borg/borg-item-analyze.c
++++ b/src/borg/borg-item-analyze.c
+@@ -26,6 +26,7 @@
+ #include "../obj-knowledge.h"
+ #include "../obj-power.h"
+ #include "../obj-slays.h"
++#include "../obj-tval.h"
+ #include "../obj-util.h"
+ 
+ #include "borg-item-activation.h"
+@@ -651,6 +652,13 @@ void borg_item_analyze(
+     /* If it's not The One Ring, then it's worthless if cursed */
+     if (item->cursed && !item->one_ring)
+         item->value = 0L;
++
++    /* The estimate can be wrong, but the shops go by the game's price.  See
++     * store_will_buy() in store.c */
++    if (item->value > 0 && object_value(real_item, 1) <= 0
++        && !(OPT(player, birth_no_selling) && tval_has_variable_power(real_item)
++            && !object_runes_known(real_item)))
++        item->no_sale = true;
+ }
+ 
+ /*
+diff --git a/src/borg/borg-item.h b/src/borg/borg-item.h
+index 4d691f2d5..8e2c63b1a 100644
+--- a/src/borg/borg-item.h
++++ b/src/borg/borg-item.h
+@@ -130,6 +130,8 @@ struct borg_item {
+ 
+     int32_t value; /* Value (estimated) */
+ 
++    bool no_sale; /* The shops will not take it */
++
+     bool cursed; /* Item is cursed */
+     bool uncursable; /* Item can be uncursed */
+     bool curses[BORG_CURSE_MAX];
+diff --git a/src/borg/borg-store-sell.c b/src/borg/borg-store-sell.c
+index 76bd5ecbf..3f9e6b488 100644
+--- a/src/borg/borg-store-sell.c
++++ b/src/borg/borg-store-sell.c
+@@ -833,6 +833,10 @@ static bool borg_good_sell(borg_item *item, int who)
+             return false;
+     }
+ 
++    /* The shops refuse some items that look valuable */
++    if (item->no_sale)
++        return false;
++
+     /* make sure we are in the shop that buys this */
+     if (!borg_store_buys(item, who))
+         return false;
+From e698712be62522e89f68deecba7fc6acc8152af5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:49:32 +0000
+Subject: [PATCH] borg: ask for the shop price only when selling
+
+The price was worked out for every item each time the pack was examined.  Do
+it when a sale is considered.
+
+(cherry picked from commit 426c0e67c99897d8ca27f6db77549e3442ce2ba5)
+---
+ src/borg/borg-item-analyze.c |  8 --------
+ src/borg/borg-item.h         |  2 --
+ src/borg/borg-store-sell.c   | 23 +++++++++++++++++++++--
+ 3 files changed, 21 insertions(+), 12 deletions(-)
+
+diff --git a/src/borg/borg-item-analyze.c b/src/borg/borg-item-analyze.c
+index 98cb528dc..0edf6d830 100644
+--- a/src/borg/borg-item-analyze.c
++++ b/src/borg/borg-item-analyze.c
+@@ -26,7 +26,6 @@
+ #include "../obj-knowledge.h"
+ #include "../obj-power.h"
+ #include "../obj-slays.h"
+-#include "../obj-tval.h"
+ #include "../obj-util.h"
+ 
+ #include "borg-item-activation.h"
+@@ -652,13 +651,6 @@ void borg_item_analyze(
+     /* If it's not The One Ring, then it's worthless if cursed */
+     if (item->cursed && !item->one_ring)
+         item->value = 0L;
+-
+-    /* The estimate can be wrong, but the shops go by the game's price.  See
+-     * store_will_buy() in store.c */
+-    if (item->value > 0 && object_value(real_item, 1) <= 0
+-        && !(OPT(player, birth_no_selling) && tval_has_variable_power(real_item)
+-            && !object_runes_known(real_item)))
+-        item->no_sale = true;
+ }
+ 
+ /*
+diff --git a/src/borg/borg-item.h b/src/borg/borg-item.h
+index 8e2c63b1a..4d691f2d5 100644
+--- a/src/borg/borg-item.h
++++ b/src/borg/borg-item.h
+@@ -130,8 +130,6 @@ struct borg_item {
+ 
+     int32_t value; /* Value (estimated) */
+ 
+-    bool no_sale; /* The shops will not take it */
+-
+     bool cursed; /* Item is cursed */
+     bool uncursable; /* Item can be uncursed */
+     bool curses[BORG_CURSE_MAX];
+diff --git a/src/borg/borg-store-sell.c b/src/borg/borg-store-sell.c
+index 3f9e6b488..5fa016dbd 100644
+--- a/src/borg/borg-store-sell.c
++++ b/src/borg/borg-store-sell.c
+@@ -21,6 +21,9 @@
+ 
+ #ifdef ALLOW_BORG
+ 
++#include "../obj-knowledge.h"
++#include "../obj-power.h"
++#include "../obj-tval.h"
+ #include "../obj-util.h"
+ #include "../ui-menu.h"
+ 
+@@ -814,6 +817,22 @@ static bool borg_store_buys(borg_item *item, int who)
+     return false;
+ }
+ 
++/*
++ * Will the shops refuse this pack item as worthless?  See store_will_buy() in
++ * store.c.
++ */
++static bool borg_shops_refuse(const borg_item *item)
++{
++    const struct object *obj = player->upkeep->inven[item - borg_items];
++
++    if (!obj || object_value(obj, 1) > 0)
++        return false;
++
++    /* Without selling, they take unknown runes for nothing */
++    return !(OPT(player, birth_no_selling) && tval_has_variable_power(obj)
++             && !object_runes_known(obj));
++}
++
+ /*
+  * Determine if an item should be sold
+  */
+@@ -833,8 +852,8 @@ static bool borg_good_sell(borg_item *item, int who)
+             return false;
+     }
+ 
+-    /* The shops refuse some items that look valuable */
+-    if (item->no_sale)
++    /* The shops go by the game's price, not by my estimate */
++    if (item->value > 0 && borg_shops_refuse(item))
+         return false;
+ 
+     /* make sure we are in the shop that buys this */

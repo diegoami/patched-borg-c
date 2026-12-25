@@ -47,9 +47,9 @@ KITS = {
                     "litroom darkroom corridor", "litroom darkroom"),
     "restwalk-650": ("44cf3f3e3b4ee5b7e5f4286ca3c563bad16d0560", "FIX",
                      "uneasy refuge safe rod hurt", "uneasy hurt"),
-    "necrosight-692": ("66343dc2006e94eaf05836e8a921e56a07992626", "NS692",
-                       # faillit is already corrected here by carry 0099
-                       "sweep gone fail faillit torch gonetorch frontier known",
+    "necrosight-692": ("8f58b967573a9c1754ff555699dc368fd15cbf9e", "NS692",
+                       # faillit and failoff already pass here with carry 0099
+                       "sweep gone fail faillit failoff torch gonetorch frontier known",
                        "sweep gone frontier"),
     "killspeed-663": ("6d2c69f1790d917b3359f748dc5826c29b1faabb", "MP663",
                       "hasted_new hasted_refresh slowed persists_offscreen "
@@ -63,6 +63,18 @@ KITS = {
                       "weak weak_clum sickly dull"),
     "veinmode-280": ("7129434494a5be14a12fcf87087a2eb38bef9961", "V280",
                      "mixed magma-only capable", "mixed"),
+    "sellrefused-713": ("134222314a6c02cbbf4449271d1e32dc9130501a", "FIX",
+                        # the amulet is already priced right here; see
+                        # tools/sell-refused-sweep.c for what still changes
+                        "inertia dagger spear", ""),
+    "swapweight-714": ("146ad3c35acc98fccb61447a71fc174669395d07", "FIX",
+                       "loaded stack light", "loaded stack"),
+    "corridorrest-715": ("0d291b67e849327bf797721b6c3fc86a1086a0e4", "FIX",
+                         "adjacent distant asleep", "adjacent"),
+    "desperatestair-716": ("3cad40972a737edca8f7dd805a284c143eeb7581", "FIX",
+                           "danger down later calm", "danger down"),
+    "ownfoe-721": ("ff66a9c9a26e53e552b8ceadae13284fdb8fba33", "FIX",
+                   "under elsewhere visible", "under"),
 }
 
 # The Borg skips these checks on purpose in Lunal mode, so the outcome is the

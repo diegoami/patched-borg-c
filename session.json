@@ -2,6 +2,12 @@
   "schema": "angband/session@1",
   "repository": "diegoami/patched-borg-c",
   "role": "native-c-consumer",
+  "import_df767401": {
+    "issue": "https://github.com/diegoami/patched-borg-c/issues/623",
+    "record": "docs/measurement/IMPORT-DF767401.md",
+    "merge": "578c22524",
+    "state": "imported with the Borg changes, borg-messages.c kept; gate 986/986 + 5/5, matrix 371/371 logs identical to v18; not in the v18 release"
+  },
   "source_batch_20261224": {
     "carries": "0156-0175",
     "issues": "599-613, 615-619",
@@ -34,7 +40,7 @@
   "upstreams": {
     "angband": "angband/angband",
     "source-tracker": "diegoami/neo-angband-tracker",
-    "imported_head": "87994255bc60265f8176d23d2da5ed655e7a6c3d",
+    "imported_head": "df767401d73577d5164d635fe8203eb5c95d0470",
     "last_checked_note": "Imported official 87994255b (16 commits past 57ec343de) preferring our Borg under #591: src/borg kept as product version, eaf5912fd + 84bf248d3 audited and skipped (0148 kept), 0151-0153 retired, 0150 and 0154 kept. Ledger 151 entries, 137 active. Follow-up 2026-12-14: carry 0155 (official 84bf248d3, Crush judged on the monster's current HP once; adapted; #595) adds one active unit and 0108 is retired against 84bf248d3 (PR #596 merged as d73fb1219 on the owner's decision; 152 entries, 137 active); it is a trade, see docs/measurement/CRUSH-INJURY-84BF248.md and RETIRE-0108.md. Review #594 (2026-12-15): approve with corrections F1-F7, applied as records and tooling only (a committed reproduction script for the Finding A report, the arithmetic check, two munchkin-path cases for 0155, and corrected citations and mode statements); Finding A's source-tracker report follows the verdict, see #594. See UPSTREAM.md and docs/measurement/IMPORT-87994255.md."
   },
   "verification": "python3 tools/verify-native.py",
@@ -322,6 +328,6 @@
     "matrix_summary": "docs/measurement/impact-v18/regression-summary.json",
     "ledger": "172 entries, 157 active; 0155-0175 added, 0108 and 0151-0153 retired",
     "review_state": "Reviewed 2026-12-25: approve with corrections (M18-F1 to M18-F4, documentation and ledger only), https://github.com/diegoami/patched-borg-c/issues/620#issuecomment-8068620283; corrections applied",
-    "tag_state": "4.2.6-impact-v18 not placed; release notes ready"
+    "tag_state": "4.2.6-impact-v18 tag object 881443da1 pushed by the owner 2026-12-25 on 2b8350958; release published by the release workflow (run 51821082295); patch and source assets rebuilt byte-identical"
   }
 }

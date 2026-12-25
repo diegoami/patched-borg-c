@@ -255,6 +255,12 @@ are `6f414b6` (Phase Door waste) and `05e89a3` (message block). Both need the
 usual import audit. See
 [the source batch record](docs/measurement/SOURCE-BATCH-20261224.md).
 
+## Import of official master df767401d (2026-12-25)
+
+Merged the 31 commits after `87994255b` as `578c22524` ([#623](https://github.com/diegoami/patched-borg-c/issues/623)),
+including the new Borg commits. Only `src/borg/borg-messages.c` keeps the product version. No
+carry is retired. See [the import record](docs/measurement/IMPORT-DF767401.md).
+
 ## Later Rust adoption path
 
 The owner confirmed a second-stage path: canonical native C tracker reports and

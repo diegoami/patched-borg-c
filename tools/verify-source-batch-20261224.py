@@ -35,8 +35,9 @@ KITS = {
     "staledive-655": ("3a57bef16421eaf223ad0870786b9b82a977189b", "FIX",
                       "lowfood hungry unprepared fit noup flee scary danger",
                       "lowfood hungry unprepared"),
-    "darkvein-652": ("1a9a233619e8463ba6f1e52c62f1b6a5a45f1c0e", "FIX",
-                     "vein clean rubble mine", "vein"),
+    "darkvein-652": ("86690a410fac2cd656d1f1c2b4a03ec4d6da1112", "FIX",
+                     "vein clean rubble mine vault vaultmagma",
+                     "vein vaultmagma"),
     "rubbleview-654": ("cbab98cbd3ec543be660e20898b91004469f848e", "FIX",
                        "view project viewfloor viewwall projectfloor "
                        "projectwall danger dangerat", "view project danger"),
@@ -44,10 +45,11 @@ KITS = {
                        "rubble open wall", "rubble"),
     "litroom-658": ("b683df96be8d2b4e4cc18ac3d32ed09f33f1883e", "FIX",
                     "litroom darkroom corridor", "litroom darkroom"),
-    "restwalk-650": ("df63af2353cde6294a7a5b79417de9fd72268d35", "FIX",
-                     "uneasy refuge safe", "uneasy"),
-    "necrosight-692": ("32ea1dfab89f35880b4941be49d647b156b8ba2a", "NS692",
-                       "sweep gone torch gonetorch frontier known",
+    "restwalk-650": ("44cf3f3e3b4ee5b7e5f4286ca3c563bad16d0560", "FIX",
+                     "uneasy refuge safe rod hurt", "uneasy hurt"),
+    "necrosight-692": ("66343dc2006e94eaf05836e8a921e56a07992626", "NS692",
+                       # faillit is already corrected here by carry 0099
+                       "sweep gone fail faillit torch gonetorch frontier known",
                        "sweep gone frontier"),
     "killspeed-663": ("6d2c69f1790d917b3359f748dc5826c29b1faabb", "MP663",
                       "hasted_new hasted_refresh slowed persists_offscreen "
@@ -70,6 +72,8 @@ LUNAL = ("unrestricted", "lunal")
 EXEMPT = {
     ("restwalk-650", "uneasy"): True,
     ("restwalk-650", "refuge"): False,
+    ("restwalk-650", "rod"): False,
+    ("restwalk-650", "hurt"): True,
     ("staledive-655", "lowfood"): False,
     ("staledive-655", "unprepared"): False,
 }

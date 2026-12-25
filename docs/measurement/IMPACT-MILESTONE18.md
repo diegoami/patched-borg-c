@@ -83,7 +83,7 @@ Borg spends four or more turns on spells before going down. Not changed here.
 ## Not measured
 
 - The import and `0155` in whole games: both arms of the zoo ladder contain them.
-- Each of the twenty carries alone, games past 100000 turns, and Lunal beyond 18 starts.
+- Each of the twenty carries alone, games past 100000 turns, and Lunal mode in whole games: the 18-start pilot enabled it, but no game met its entry condition.
 - Munchkin-start Blackguards: 36 of 40 games before and 25 after did not finish (a known stair loop, [borg-zoo#865](https://github.com/diegoami/borg-zoo/issues/865)).
 
 ## Official master

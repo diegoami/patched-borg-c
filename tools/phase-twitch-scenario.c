@@ -53,6 +53,7 @@
 #include "borg/borg-inventory.h"
 #include "borg/borg-io.h"
 #include "borg/borg-item.h"
+#include "borg/borg-power.h"
 #include "borg/borg-prepared.h"
 #include "borg/borg-think-dungeon-util.h"
 #include "borg/borg-trait.h"

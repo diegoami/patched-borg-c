@@ -336,9 +336,9 @@
     "official_head": "df767401d73577d5164d635fe8203eb5c95d0470",
     "package": "docs/measurement/IMPACT-MILESTONE19.md",
     "review_map": "docs/review/MILESTONE19.md",
-    "matrix": "371 cases, zero failed groups; receipt byte-identical to v18; run with the clock at 2026-12-11",
+    "matrix": "371 cases, zero failed groups; receipt identical to v18; run with the clock at 2026-12-11",
     "ledger": "172 entries, 157 active, unchanged",
-    "review_state": "package ready, independent review pending (https://github.com/diegoami/patched-borg-c/issues/625)",
+    "review_state": "Reviewed 2026-12-25: approve with corrections (M19-F1 to M19-F8, records, tooling and wording only), https://github.com/diegoami/patched-borg-c/issues/625; corrections applied",
     "tag_state": "4.2.6-impact-v19 not placed; draft release notes ready"
   }
 }

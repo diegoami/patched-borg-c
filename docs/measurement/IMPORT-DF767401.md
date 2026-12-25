@@ -20,6 +20,11 @@ not contain them.
 over ([tracker #695](https://github.com/diegoami/neo-angband-tracker/issues/695)). A line-by-line
 comparison of the repaired upstream file with ours found no handling that ours lacks.
 
+The block also sits in a different place: ours comes before about 600 lines of other message
+handlers, upstream's repaired one after them. The review checked every message handled in between
+against the block's tables. The order makes no difference, given the "You " guard in our block. The
+next import that touches this block will conflict again.
+
 ## The Phase Door change, `6f414b6f7`
 
 - A stuck Borg no longer reads a Phase Door scroll in its first attempt to get unstuck, unless it has more than 10,000 gold.
@@ -36,12 +41,12 @@ comparison of the repaired upstream file with ours found no handling that ours l
 
 **The change is incomplete upstream.** Later in the same turn `borg_twitchy()`
 (`borg-flow-misc.c`) reads a Phase Door scroll without looking at the gold. In the fixture
-the Borg therefore reads 23 scrolls with or without the change. This is not corrected here.
+the Borg therefore reads 23 scrolls with or without the change. This is not corrected here; it is reported as [tracker #726](https://github.com/diegoami/neo-angband-tracker/issues/726).
 
 ## Tests on `578c22524`
 
 - Native gate: 986/986 unit (19 new upstream tests) and 5/5 frontend, no compiler warnings. Tooling: 148/148.
-- Regression matrix: 371 cases, no failed group, all 371 logs byte-identical to the [v18 receipt](impact-v18/regression-summary.json).
+- Regression matrix: 371 cases, no failed group, all 371 logs identical to the [v18 receipt](impact-v18/regression-summary.json).
 - Source kits of `0156` to `0175`: 515 cases, 0 unexpected.
 - The matrix and kits ran with the clock at 11 December, because of the seasonal monsters.
 - Use a new build directory after this import. An old one keeps the object of the renamed `ui-visuals.c`, and the fixtures then fail to link.

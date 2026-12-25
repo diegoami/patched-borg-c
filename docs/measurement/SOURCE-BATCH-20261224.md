@@ -1,7 +1,7 @@
 # Twenty source fixes, 2026-12-24 and 25
 
 Carries `0156` to `0175`, applied on branch `claude/focused-dijkstra-shhji7` from
-`main` at `220eeb19b`. Not merged.
+`main` at `220eeb19b`. Merged as `7aba8060a` (PR #614) on 2026-12-25.
 
 ## Result
 
@@ -94,7 +94,7 @@ Mode limits:
 - Native gate: 967/967 unit and 5/5 frontend on both builds, no compiler warnings. Tooling: 148/148.
 - Regression matrix: 371 cases with the same outcomes on both builds, 370 logs byte-identical. The other, `granitesim-68` `rubble`, now reports that a shot through passable rubble is blocked, which is `0158`.
 - `deskstair-153`, the control that blocked source 629, passes.
-- The four `knockout` cases do not match their recorded counts on this machine. They fail the same way on the unchanged `main`: the kobold starts with 12 HP, not 10. The cause was not found.
+- The four `knockout` cases depend on the date. On 24 to 26 December the game's seasonal monsters change its random numbers, so the kobold starts with 12 HP instead of 10 and the recorded counts do not match, on `main` too. With the clock set back 14 days all four match.
 
 ## Whole games
 
@@ -124,11 +124,21 @@ random-character deaths, so do not use these rows to judge the carries.
 The third row first looked like a regression (p = 0.003). It did not repeat in the
 fourth, and the fourth repeated on a neutral date is the table above.
 
-The test that can exclude a regression is the zoo ladder,
-[borg-zoo#1033](https://github.com/diegoami/borg-zoo/issues/1033).
+### Zoo ladder
 
-Not measured: each carry alone, games past 20000 turns, and larger samples in the
-munchkin and Lunal profiles. The deaths in these samples have no Cemetery records.
+[borg-zoo#1033](https://github.com/diegoami/borg-zoo/issues/1033) compares `220eeb19b` with `a6fa8bb47`, whose game tree is
+the merged one, on a fixed game date (2026-12-11) at 100000 turns, paired by start:
+
+| Profile | Starts | Deaths before | Deaths after | New / avoided | McNemar p | Reached level 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| normal | 900 | 243 | 218 | 123 / 148 | 0.14 | 353 to 351 |
+| munchkin only | 360 | 139 | 124 | 55 / 70 | 0.21 | 269 to 282 |
+
+In normal mode the death rate changes by -2.8 points, with an upper one-sided 95% limit
+of +0.2. There is no sign of a regression. The agreed rule calls one excluded only after
+all 1800 starts, and 900 have been played. The pilots (18 starts) are not pooled in.
+
+Not measured: each carry alone, games past 100000 turns, and Lunal beyond an 18-start pilot. The deaths in these samples have no Cemetery records.
 
 ## Official master
 

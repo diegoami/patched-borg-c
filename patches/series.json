@@ -2902,7 +2902,7 @@
       "evidence_ref": "f2907a571ed42524042b8a5612d920ec18618eb1",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit cavemsg-704, five profiles: 30 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit cavemsg-704, five profiles: 30 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "SPEEDFLAG-646",
@@ -2921,7 +2921,7 @@
       "evidence_ref": "b8b07f4f286d061763b9f1bc6e0282868bb09267",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit speedflag-646, five profiles: 25 of 35 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit speedflag-646, five profiles: 25 of 35 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "RUBBLEVIEW-654",
@@ -2940,7 +2940,7 @@
       "evidence_ref": "cbab98cbd3ec543be660e20898b91004469f848e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit rubbleview-654, five profiles: 15 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit rubbleview-654, five profiles: 15 of 40 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "BEAMRUBBLE-653",
@@ -2959,7 +2959,7 @@
       "evidence_ref": "b162b0b3a2e41bdfc5d290633458944eb0a8347c",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit beamrubble-653, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit beamrubble-653, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "LITROOM-658",
@@ -2978,7 +2978,7 @@
       "evidence_ref": "b683df96be8d2b4e4cc18ac3d32ed09f33f1883e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit litroom-658, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit litroom-658, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "RESTWALK-650",
@@ -2999,7 +2999,7 @@
       "evidence_ref": "44cf3f3e3b4ee5b7e5f4286ca3c563bad16d0560",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit restwalk-650, five profiles: 6 of 25 cases go from wrong to right, the rest as expected in both phases. Not reachable in Lunal mode: `borg_flow_recover()` returns at once there. Follows the source update after its external review: the first version skipped places calm enough to recharge a rod. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit restwalk-650, five profiles: 6 of 25 cases go from wrong to right, the rest as expected in both phases. Not reachable in Lunal mode: `borg_flow_recover()` returns at once there. Follows the source update after its external review: the first version skipped places calm enough to recharge a rod. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "STALEDIVE-655",
@@ -3018,7 +3018,7 @@
       "evidence_ref": "3a57bef16421eaf223ad0870786b9b82a977189b",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit staledive-655, five profiles: 11 of 40 cases go from wrong to right, the rest as expected in both phases. Partly exempt in Lunal mode: the dive gate does not ask `borg_prepared()` there, so two of the three cases are unchanged. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit staledive-655, five profiles: 11 of 40 cases go from wrong to right, the rest as expected in both phases. Partly exempt in Lunal mode: the dive gate does not ask `borg_prepared()` there, so two of the three cases are unchanged. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "VEINMODE-280",
@@ -3037,7 +3037,7 @@
       "evidence_ref": "7129434494a5be14a12fcf87087a2eb38bef9961",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit veinmode-280, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit veinmode-280, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "STATCURSE-645",
@@ -3056,7 +3056,7 @@
       "evidence_ref": "b76ab4e30fa36eb4c4de0e1a850733b41f96c817",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit statcurse-645, five profiles: 20 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit statcurse-645, five profiles: 20 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "LANTERN-657",
@@ -3075,7 +3075,7 @@
       "evidence_ref": "13ba2ecdab2ffe0a40ef2ea72b742917774605a7",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit lantern-657, five profiles: 10 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit lantern-657, five profiles: 10 of 25 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "KILLSPEED-663",
@@ -3095,7 +3095,7 @@
       "evidence_ref": "6d2c69f1790d917b3359f748dc5826c29b1faabb",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit killspeed-663, five profiles: 20 of 30 cases go from wrong to right, the rest as expected in both phases. Two code comments lose their tracker number. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit killspeed-663, five profiles: 20 of 30 cases go from wrong to right, the rest as expected in both phases. Two code comments lose their tracker number. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "DARKVEIN-652",
@@ -3116,7 +3116,7 @@
       "evidence_ref": "86690a410fac2cd656d1f1c2b4a03ec4d6da1112",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit darkvein-652, five profiles: 10 of 30 cases go from wrong to right, the rest as expected in both phases. Conflict in one comment only: the product wording from carry `0127` (no \"visible trap\") is kept. Follows the source update after its external review: the first version no longer walked to distant vaults. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit darkvein-652, five profiles: 10 of 30 cases go from wrong to right, the rest as expected in both phases. Conflict in one comment only: the product wording from carry `0127` (no \"visible trap\") is kept. Follows the source update after its external review: the first version no longer walked to distant vaults. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "GROUPMSG-649",
@@ -3135,7 +3135,7 @@
       "evidence_ref": "af89cd74c29c3ecda2e20b2a81fd3e12678f3689",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit groupmsg-649, five profiles: 25 of 30 cases go from wrong to right, the rest as expected in both phases. Conflict in one condition: the product's exact match on \"It\" (carry `0007`) is kept and the group test is added to it. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit groupmsg-649, five profiles: 25 of 30 cases go from wrong to right, the rest as expected in both phases. Conflict in one condition: the product's exact match on \"It\" (carry `0007`) is kept and the group test is added to it. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "NECROSIGHT-692",
@@ -3154,7 +3154,7 @@
       "evidence_ref": "8f58b967573a9c1754ff555699dc368fd15cbf9e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit necrosight-692, five profiles: 10 of 35 cases go from wrong to right, the rest as expected in both phases. The product already has its own light scan (carry 0150). Only the sight radius is taken; the source's ring-by-ring code is not. The source update after its external review (spell failure on lit grids) is already in the product as carry 0099, so nothing was added. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit necrosight-692, five profiles: 10 of 35 cases go from wrong to right, the rest as expected in both phases. The product already has its own light scan (carry 0150). Only the sight radius is taken; the source's ring-by-ring code is not. The source update after its external review (spell failure on lit grids) is already in the product as carry 0099, so nothing was added. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "DARKFRONTIER-693",
@@ -3173,7 +3173,7 @@
       "evidence_ref": "8f58b967573a9c1754ff555699dc368fd15cbf9e",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit necrosight-692, five profiles: 5 of 10 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit necrosight-692, five profiles: 5 of 10 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured; batch result in the record. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "SELLREFUSED-713",
@@ -3194,7 +3194,7 @@
       "evidence_ref": "134222314a6c02cbbf4449271d1e32dc9130501a",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit sellrefused-713, five profiles: 0 of 15 cases go from wrong to right, the rest as expected in both phases. The kit already passes on the unchanged product, which prices the amulet right. The sweep `tools/sell-refused-sweep.c` shows the remaining defect: a badly damaged lantern (artificial) was still planned for sale; 3 planned sales of worthless items before, 0 after. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit sellrefused-713, five profiles: 0 of 15 cases go from wrong to right, the rest as expected in both phases. The kit already passes on the unchanged product, which prices the amulet right. The sweep `tools/sell-refused-sweep.c` shows the remaining defect: a badly damaged lantern (artificial) was still planned for sale; 3 planned sales of worthless items before, 0 after. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "SWAPWEIGHT-714",
@@ -3215,7 +3215,7 @@
       "evidence_ref": "146ad3c35acc98fccb61447a71fc174669395d07",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit swapweight-714, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit swapweight-714, five profiles: 10 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "CORRIDORREST-715",
@@ -3234,7 +3234,7 @@
       "evidence_ref": "0d291b67e849327bf797721b6c3fc86a1086a0e4",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit corridorrest-715, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit corridorrest-715, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "DESPERATESTAIR-716",
@@ -3255,7 +3255,7 @@
       "evidence_ref": "3cad40972a737edca8f7dd805a284c143eeb7581",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit desperatestair-716, five profiles: 10 of 20 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit desperatestair-716, five profiles: 10 of 20 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Merged in 7aba8060a (PR #614)."
     },
     {
       "id": "OWNFOE-721",
@@ -3274,7 +3274,7 @@
       "evidence_ref": "ff66a9c9a26e53e552b8ceadae13284fdb8fba33",
       "verification": "docs/measurement/SOURCE-BATCH-20261224.md",
       "credit": "diegoami/neo-angband-tracker",
-      "verification_status": "Unchanged source kit ownfoe-721, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Applied on branch claude/focused-dijkstra-shhji7, not merged."
+      "verification_status": "Unchanged source kit ownfoe-721, five profiles: 5 of 15 cases go from wrong to right, the rest as expected in both phases. Native 967/967 + 5/5. Effect of this carry alone on whole games not measured. Merged in 7aba8060a (PR #614)."
     }
   ],
   "upstream_import": {

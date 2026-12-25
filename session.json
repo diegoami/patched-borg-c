@@ -7,7 +7,7 @@
     "issues": "599-613, 615-619",
     "branch": "claude/focused-dijkstra-shhji7",
     "record": "docs/measurement/SOURCE-BATCH-20261224.md",
-    "state": "applied and verified on the branch, not merged; official df767401d checked, not imported"
+    "state": "merged as 7aba8060a (PR 614); official df767401d checked, not imported"
   },
   "zoo_stall_investigation": {
     "issue": "https://github.com/diegoami/patched-borg-c/issues/204",
@@ -311,5 +311,17 @@
     "review_verdict": "approve with corrections (independent reviewer MCode, posted on #584 2026-12-05). Findings: M17-F1 upstream relocation defect unreported (filed as tracker #695), M17-F2 carry 0029 redundant with d6649b9 (retired), M17-F3 zoo citation and no request for I-003 (borg-zoo#989 cited, #992 filed), M17-F4 official_head stale (updated), M17-F5 0018 artifact no longer reverse-applies (noted in patches/README.md), M17-F6 guard fixes tracker #647 (linked), M17-F7 eleven log differences over 371 cases (receipt refreshed to the full matrix)",
     "tag_state": "4.2.6-impact-v17 tag object 965335cd9 pushed by the owner 2026-12-05 on e08c901ee (the #587 merge: game tree identical to snapshot 4e9d1fd5e, with the review corrections); release published by the manual release workflow (run 47477494055, success): patch asset bc74b2fb\u2026, source asset 88d980a1\u2026, binary a536a8ad\u2026 (rebuilt byte-identical; patch reproduces the tree on 57ec343de). Review issue #584 and milestone 14 closed.",
     "release": "4.2.6-impact-v17 covers v16 and v17 windows relative to v15; v16 carries its own tag on 9a360134c"
+  },
+  "milestone18_state": {
+    "base_snapshot": "4e9d1fd5ef419dcea8c7890572c861a07fa363a9",
+    "runtime_snapshot": "7aba8060a75e8602ad82443ebc857999afdab065",
+    "official_head": "87994255bc60265f8176d23d2da5ed655e7a6c3d",
+    "package": "docs/measurement/IMPACT-MILESTONE18.md",
+    "review_map": "docs/review/MILESTONE18.md",
+    "matrix": "121 groups / 371 cases, zero failed groups; 370 logs byte-identical to v17, one attributed difference (granitesim-68/rubble: 0158); run with the clock at 2026-12-11",
+    "matrix_summary": "docs/measurement/impact-v18/regression-summary.json",
+    "ledger": "172 entries, 157 active; 0155-0175 added, 0108 and 0151-0153 retired",
+    "review_state": "Awaiting an independent reviewer chosen by the owner (issue #620)",
+    "tag_state": "4.2.6-impact-v18 not placed; release notes drafted with a pending verdict line"
   }
 }

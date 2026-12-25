@@ -321,7 +321,7 @@
     "matrix": "121 groups / 371 cases, zero failed groups; 370 logs byte-identical to v17, one attributed difference (granitesim-68/rubble: 0158); run with the clock at 2026-12-11",
     "matrix_summary": "docs/measurement/impact-v18/regression-summary.json",
     "ledger": "172 entries, 157 active; 0155-0175 added, 0108 and 0151-0153 retired",
-    "review_state": "Awaiting an independent reviewer chosen by the owner (issue #620)",
-    "tag_state": "4.2.6-impact-v18 not placed; release notes drafted with a pending verdict line"
+    "review_state": "Reviewed 2026-12-25: approve with corrections (M18-F1 to M18-F4, documentation and ledger only), https://github.com/diegoami/patched-borg-c/issues/620#issuecomment-8068620283; corrections applied",
+    "tag_state": "4.2.6-impact-v18 not placed; release notes ready"
   }
 }

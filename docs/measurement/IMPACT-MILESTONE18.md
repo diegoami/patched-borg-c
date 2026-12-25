@@ -9,8 +9,8 @@
 | Previous milestone | v17 product snapshot `4e9d1fd5ef419dcea8c7890572c861a07fa363a9` (same game tree as the `4.2.6-impact-v17` tag) |
 | Product snapshot | `7aba8060a75e8602ad82443ebc857999afdab065` |
 | Official base | `87994255bc60265f8176d23d2da5ed655e7a6c3d`, 16 commits after `57ec343de` |
-| Size | 11 first-parent merges: 5 runtime or ledger PRs, 6 docs or tooling |
-| Ledger | 172 entries, 157 active (v17: 151 and 140) |
+| Size | 11 first-parent merges. #585 and #587 belong to the v17 package and its corrections. Of the nine after the `4.2.6-impact-v17` tag (`e08c901ee`), five change runtime or ledger (#592, #596, #597, #598, #614) and four are docs or tooling |
+| Ledger | 172 entries, 157 active. At the v17 tag: 151 and 140. At the v17 snapshot: 151 and 141, because #587 then retired `0029` |
 
 [Compare v17 to the snapshot](https://github.com/diegoami/patched-borg-c/compare/4e9d1fd5ef419dcea8c7890572c861a07fa363a9...7aba8060a75e8602ad82443ebc857999afdab065)
 
@@ -71,6 +71,14 @@ The zoo played the twenty carries against the `main` before them ([borg-zoo#1033
 There is no sign of a regression, and no proven gain. In normal mode the change is -2.8
 points, with an upper one-sided 95% limit of +0.2. The rule fixed in advance calls a
 regression excluded only after 1800 starts; the last 900 have not been played.
+
+## Review
+
+Independent review on 2026-12-25: [approve with corrections](https://github.com/diegoami/patched-borg-c/issues/620#issuecomment-8068620283). No defect was found in
+the game changes. The four findings, M18-F1 to M18-F4, concern records and are corrected.
+
+The reviewer also noted, as no defect, that `0174` could forget its wish for stairs if the
+Borg spends four or more turns on spells before going down. Not changed here.
 
 ## Not measured
 

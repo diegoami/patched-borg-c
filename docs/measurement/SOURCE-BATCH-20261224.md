@@ -143,7 +143,7 @@ of a known stair loop ([borg-zoo#865](https://github.com/diegoami/borg-zoo/issue
 25 of 40 after (15 and 10). Without Blackguards that row is 320 starts, 139 to 122 deaths,
 53 new and 70 avoided, p = 0.15.
 
-Not measured: each carry alone, games past 100000 turns, and Lunal beyond an 18-start pilot. The deaths in these samples have no Cemetery records.
+Not measured: each carry alone, games past 100000 turns, and Lunal mode in whole games: the 18-start pilot enabled it, but no game met its entry condition. The deaths in these samples have no Cemetery records.
 
 ## Official master
 

@@ -44,6 +44,7 @@ For the "before" side of the last one, build a worktree at `2b8350958` and pass 
 
 Results are on the `results` branch of borg-zoo: `results/bbc-import-df767401-modes-pilot` for
 the import, and `results/bbc-carries-0156-0175-small`, `-medium`, `-big` and `-full` for v18.
+The Priest test is in `results/bbc-priests-600-pilot`, `-medium` and `-full`.
 Recompute deaths paired by seed.
 
 ## Review prompt
@@ -57,7 +58,7 @@ df767401d. Check the conflict resolution in borg-messages.c, the Phase Door
 change 6f414b6 and its fixture, and whether any active carry became redundant.
 Reproduce the gate, the matrix, the source kits and the Phase Door fixture.
 Recompute the zoo figures and check that the wording claims no more than they
-support, in particular for the import pilot and for the Priest finding.
+support, in particular for the import pilot and for the Priest test.
 
 Post a verdict of approve, approve with corrections, or do not approve. Use
 M19-F1 onward for findings, with severity, file and line, concrete evidence and

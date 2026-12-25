@@ -51,11 +51,20 @@ from the import is neither shown nor excluded.
 -0.9 points with an upper one-sided 95% limit of +1.2, so by the rule fixed in advance (below 4)
 a regression is excluded. No gain is shown.
 
-**Priests are an open question.** Read per class afterwards, Priest deaths went from 39 to 61 in
-200 starts (+45 / -23, p = 0.010; about 0.09 corrected for nine classes). Not established, no
-known cause, and this version contains the same fixes.
+**Priests: checked and cleared.** Read per class afterwards, Priest deaths in that study went from
+39 to 61 in 200 starts (p = 0.010, one of nine classes). A test on 600 new Priest starts, with its
+rule fixed first, did not repeat it ([borg-zoo#1039](https://github.com/diegoami/borg-zoo/issues/1039#issuecomment-8075370715)):
+
+| Comparison | Deaths | New / avoided | p | Upper 95% limit |
+| --- | --- | --- | --- | --- |
+| before the twenty fixes to v18 (primary) | 144 to 132 | 92 / 104 | 0.43 | +1.8 points |
+| before the twenty fixes to this version | 144 to 127 | 93 / 110 | 0.26 | +1.1 points |
+| v18 to this version | 132 to 127 | 17 / 22 | 0.52 | +0.9 points |
+
+The harm is excluded by the rule (upper limit below 4 points). The last row is also the largest
+comparison of the import itself, but for Priests only and descriptive.
 
 ## Not measured
 
-- The import beyond the pilot, and games past 100,000 turns.
+- The import beyond the pilot and the Priest starts, and games past 100,000 turns.
 - The engine commits one by one.

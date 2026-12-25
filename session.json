@@ -6,7 +6,7 @@
     "issue": "https://github.com/diegoami/patched-borg-c/issues/623",
     "record": "docs/measurement/IMPORT-DF767401.md",
     "merge": "578c22524",
-    "state": "imported with the Borg changes, borg-messages.c kept; gate 986/986 + 5/5, matrix 371/371 logs identical to v18; not in the v18 release"
+    "state": "imported with the Borg changes, borg-messages.c kept; gate 986/986 + 5/5, matrix 371/371 logs identical to v18; released in v19"
   },
   "source_batch_20261224": {
     "carries": "0156-0175",
@@ -339,6 +339,7 @@
     "matrix": "371 cases, zero failed groups; receipt identical to v18; run with the clock at 2026-12-11",
     "ledger": "172 entries, 157 active, unchanged",
     "review_state": "Reviewed 2026-12-25: approve with corrections (M19-F1 to M19-F8, records, tooling and wording only), https://github.com/diegoami/patched-borg-c/issues/625; corrections applied",
-    "tag_state": "4.2.6-impact-v19 not placed; draft release notes ready"
+    "tag_state": "4.2.6-impact-v19 tag object db1d7acc5 pushed by the owner 2026-12-25 on c06ea8086; release published by the release workflow (run 51855190264); patch and source assets rebuilt byte-identical",
+    "borg_rs_brief": "docs/measurement/BORG-RS-MILESTONE19.md"
   }
 }
